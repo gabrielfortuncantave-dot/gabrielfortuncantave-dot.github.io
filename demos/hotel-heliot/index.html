@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Hôtel Héliot, Toulouse centre · Maquette</title>
+<meta name="description" content="Maquette de démonstration pour l'Hôtel Héliot, hôtel 3 étoiles à Toulouse centre.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600&family=Gloock&display=swap" rel="stylesheet">
+<style>
+:root{
+  --vert:#0d3a30;      /* la moquette de la maison */
+  --vert-2:#16503f;
+  --vert-3:#082820;
+  --platre:#f2ebdc;    /* les murs */
+  --platre-2:#e7dcc6;
+  --laiton:#b88d3d;    /* la boule de la rampe, la sonnette */
+  --laiton-clair:#dcb565;
+  --noyer:#4b2c1d;     /* les boiseries */
+  --encre:#1c1b16;
+  --gris:#5d5a4f;
+  --display:"Gloock", "Times New Roman", serif;
+  --texte:"Albert Sans", system-ui, sans-serif;
+  --w:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--texte);font-size:17px;line-height:1.6;color:var(--encre);background:var(--platre)}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.08;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(2.1rem,4.6vw,3.5rem)}
+h3{font-size:clamp(1.5rem,2.6vw,2rem)}
+p{margin:0 0 1em}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 28px}
+:focus-visible{outline:3px solid var(--laiton-clair);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;padding:10px 14px;z-index:99}
+.skip:focus{left:8px}
+
+/* boutons */
+.btn{display:inline-block;font:600 1rem var(--texte);text-decoration:none;padding:15px 26px;border:0;cursor:pointer;background:var(--laiton);color:#14110a;transition:background .15s}
+.btn:hover{background:var(--laiton-clair)}
+.btn.ligne{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.btn.ligne:hover{background:rgba(184,141,61,.18)}
+
+/* en-tête */
+.entete{position:absolute;top:0;left:0;right:0;z-index:20;color:#fff}
+.entete .wrap{display:flex;align-items:center;gap:28px;padding-top:22px;padding-bottom:22px}
+.marque{font-family:var(--display);font-size:1.55rem;text-decoration:none;white-space:nowrap}
+.marque small{display:block;font:500 .72rem var(--texte);letter-spacing:.04em;color:var(--laiton-clair);margin-top:2px}
+.nav{display:flex;gap:26px;margin-left:auto;font-size:.96rem}
+.nav a{text-decoration:none;opacity:.92}
+.nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--laiton-clair)}
+.langues{display:flex;border:1px solid rgba(255,255,255,.4)}
+.langues button{font:600 .82rem var(--texte);background:none;border:0;color:#fff;padding:7px 11px;cursor:pointer}
+.langues button[aria-pressed="true"]{background:#fff;color:var(--vert)}
+.entete .btn{padding:11px 20px;font-size:.95rem}
+@media (max-width:980px){.nav{display:none}.langues{margin-left:auto}}
+@media (max-width:520px){.entete .btn{display:none}.marque{font-size:1.3rem}}
+
+/* ouverture */
+.ouverture{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;background:var(--vert-3);overflow:hidden}
+.ouverture .fond{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 40%;animation:monte 1.8s cubic-bezier(.2,.7,.2,1) both}
+.ouverture::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,40,32,.93) 0%,rgba(8,40,32,.72) 38%,rgba(8,40,32,.12) 70%),linear-gradient(0deg,rgba(8,40,32,.85) 0%,rgba(8,40,32,0) 42%)}
+@keyframes monte{from{transform:scale(1.12) rotate(-2.5deg);opacity:.2}to{transform:none;opacity:1}}
+.ouverture .wrap{position:relative;z-index:2;width:100%;padding-top:150px;padding-bottom:40px}
+.ouverture h1{font-size:clamp(2.7rem,7.4vw,5.8rem);max-width:13ch}
+.ouverture .chapo{font-size:clamp(1.05rem,1.6vw,1.25rem);max-width:34ch;margin:22px 0 44px;color:#efe7d6}
+
+.resa{display:grid;grid-template-columns:1.1fr 1.1fr .9fr auto;background:var(--platre);color:var(--encre);max-width:900px}
+.resa > *{min-width:0}
+.resa label{display:block;padding:14px 20px 12px;border-right:1px solid var(--platre-2)}
+.resa span{display:block;font-size:.8rem;font-weight:600;color:var(--gris)}
+.resa input,.resa select{width:100%;min-width:0;border:0;background:transparent;font:500 1.05rem var(--texte);color:var(--encre);padding:4px 0 0}
+.resa .btn{height:100%;padding:0 30px}
+.rassure{display:flex;flex-wrap:wrap;gap:8px 30px;list-style:none;margin:18px 0 0;padding:0;font-size:.95rem;color:#efe7d6}
+.rassure li::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--laiton-clair);margin-right:10px;vertical-align:2px}
+@media (max-width:760px){.resa{grid-template-columns:1fr 1fr}.resa label:nth-child(3){grid-column:1/-1;border-top:1px solid var(--platre-2)}.resa .btn{grid-column:1/-1;padding:16px}.resa label:nth-child(2){border-right:0}}
+
+/* sections */
+section{padding:clamp(72px,10vw,130px) 0}
+.sombre{background:var(--vert);color:#f1ead9}
+.sombre h2,.sombre h3{color:#fff}
+.intro{max-width:56ch;font-size:1.1rem;color:var(--gris);margin-top:20px}
+.sombre .intro{color:#cfd8cf}
+
+/* avis */
+.avis{padding:64px 0;border-bottom:1px solid var(--platre-2)}
+.avis .wrap{display:grid;grid-template-columns:auto 1fr;gap:56px;align-items:start}
+.note{font-family:var(--display);font-size:4.6rem;line-height:1;color:var(--vert)}
+.note sub{font:500 1rem var(--texte);vertical-align:baseline;color:var(--gris);margin-left:6px}
+.note + p{font-size:.95rem;color:var(--gris);margin:8px 0 0;max-width:20ch}
+.paroles{display:grid;grid-template-columns:repeat(3,1fr);gap:34px}
+.paroles blockquote{margin:0;padding-top:16px;border-top:2px solid var(--laiton)}
+.paroles p{font-family:var(--display);font-size:1.18rem;line-height:1.35;margin-bottom:10px}
+.paroles cite{font-style:normal;font-size:.9rem;color:var(--gris)}
+@media (max-width:900px){.avis .wrap{grid-template-columns:1fr;gap:34px}.paroles{grid-template-columns:1fr}}
+
+/* cadres : comme les tableaux des couloirs */
+.cadre{position:relative;background:var(--noyer)}
+.cadre img{width:100%;height:100%;object-fit:cover}
+.cadre::after{content:"";position:absolute;inset:10px;border:1px solid rgba(220,181,101,.75);pointer-events:none}
+
+/* chambres */
+.chambre{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(28px,5vw,72px);align-items:center;margin-top:clamp(56px,7vw,96px)}
+.chambre:nth-of-type(even) .cadre{order:2}
+.chambre .cadre{aspect-ratio:3/2}
+.chambre p{color:var(--gris)}
+.chambre ul{list-style:none;padding:0;margin:18px 0 26px;columns:2;column-gap:24px;font-size:.96rem}
+.chambre li{padding:7px 0;border-bottom:1px solid var(--platre-2);break-inside:avoid}
+.capacite{font-weight:600;color:var(--vert);font-size:.95rem;margin:10px 0 14px}
+.commun{margin-top:clamp(56px,7vw,90px);padding:26px 30px;background:var(--platre-2);font-size:1rem}
+@media (max-width:520px){.chambre ul{columns:1}.ouverture .wrap{padding-bottom:96px}.resa label{padding:12px 14px 10px}.resa input,.resa select{font-size:.98rem}}
+@media (max-width:860px){.chambre{grid-template-columns:1fr}.chambre:nth-of-type(even) .cadre{order:0}}
+
+/* la maison */
+.maison .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(32px,6vw,90px);align-items:start}
+.maison .colonne{position:sticky;top:28px}
+.maison .colonne .cadre{aspect-ratio:2/3}
+.dates{list-style:none;margin:44px 0 0;padding:0;border-left:2px solid var(--laiton)}
+.dates li{position:relative;padding:0 0 34px 30px}
+.dates li::before{content:"";position:absolute;left:-8px;top:9px;width:14px;height:14px;border-radius:50%;background:var(--laiton-clair)}
+.dates b{display:block;font-family:var(--display);font-weight:400;font-size:1.7rem;color:var(--laiton-clair);line-height:1.2}
+.dates p{margin:6px 0 0;color:#dfe5dc;max-width:52ch}
+.drakkard{display:grid;grid-template-columns:1fr 1.2fr;gap:28px;align-items:center;margin-top:20px;background:var(--vert-2);padding:22px}
+.drakkard .cadre{aspect-ratio:3/2}
+.drakkard p{margin:0;color:#e9eee6}
+@media (max-width:860px){.maison .wrap{grid-template-columns:1fr}.maison .colonne{position:static}.maison .colonne .cadre{aspect-ratio:3/2}.drakkard{grid-template-columns:1fr}}
+
+/* petit-déjeuner */
+.matin .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(32px,6vw,84px);align-items:center}
+.matin .cadre{aspect-ratio:4/3}
+.faits{display:grid;grid-template-columns:repeat(3,auto);gap:10px 38px;margin:30px 0 0;justify-content:start}
+.faits dt{font-size:.85rem;color:var(--gris);font-weight:600}
+.faits dd{margin:2px 0 0;font-family:var(--display);font-size:1.5rem;color:var(--vert)}
+@media (max-width:860px){.matin .wrap{grid-template-columns:1fr}.faits{grid-template-columns:1fr 1fr}}
+
+/* quartier */
+.quartier .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,72px)}
+.carte{border:0;width:100%;height:100%;min-height:440px;filter:saturate(.75)}
+.acces{list-style:none;padding:0;margin:34px 0 0}
+.acces li{display:grid;grid-template-columns:150px 1fr;gap:18px;padding:16px 0;border-top:1px solid rgba(255,255,255,.18)}
+.acces b{color:var(--laiton-clair);font-weight:600}
+.adresse{font-family:var(--display);font-size:1.6rem;margin:26px 0 0;color:#fff}
+@media (max-width:860px){.quartier .wrap{grid-template-columns:1fr}.acces li{grid-template-columns:1fr;gap:2px}.carte{min-height:320px}}
+
+/* offres */
+.offres ul{list-style:none;padding:0;margin:48px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:2px solid var(--vert)}
+.offres li{padding:28px 30px 30px 0;border-right:1px solid var(--platre-2)}
+.offres li + li{padding-left:30px}
+.offres li:last-child{border-right:0}
+.offres b{display:block;font-family:var(--display);font-weight:400;font-size:3.2rem;line-height:1;color:var(--vert)}
+.offres h3{font-size:1.35rem;margin:14px 0 8px}
+.offres li p{color:var(--gris);margin:0;font-size:1rem}
+@media (max-width:860px){.offres ul{grid-template-columns:1fr}.offres li,.offres li + li{padding:26px 0;border-right:0;border-bottom:1px solid var(--platre-2)}}
+
+/* pratique */
+.pratique{background:var(--platre-2)}
+.pratique dl{display:grid;grid-template-columns:repeat(2,1fr);gap:0 64px;margin:40px 0 0}
+.pratique dl div{display:grid;grid-template-columns:170px 1fr;gap:16px;padding:16px 0;border-top:1px solid rgba(28,27,22,.16)}
+.pratique dt{font-weight:600}
+.pratique dd{margin:0;color:#3d3a31}
+@media (max-width:860px){.pratique dl{grid-template-columns:1fr}.pratique dl div{grid-template-columns:1fr;gap:2px}}
+
+/* fin */
+.fin{position:relative;color:#fff;background:var(--vert-3);text-align:left;overflow:hidden}
+.fin img.fond{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.6}
+.fin .wrap{position:relative}
+.fin .bloc{margin-left:auto;max-width:560px}
+.fin::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(8,40,32,.88) 0%,rgba(8,40,32,.55) 45%,rgba(8,40,32,0) 75%)}
+.fin .wrap{z-index:1}
+.fin .choix{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.pied{background:var(--vert-3);color:#c9d2c8;font-size:.93rem;padding:44px 0 110px}
+.pied .wrap{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:34px}
+.pied b{color:#fff;font-weight:600;display:block;margin-bottom:6px}
+.pied a{text-underline-offset:4px}
+.mention{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.16);padding-top:20px;color:#9fb0a4}
+@media (max-width:760px){.pied .wrap{grid-template-columns:1fr}}
+
+/* assistant */
+.assistant{position:fixed;right:22px;bottom:22px;z-index:50;font-size:.97rem}
+.assistant > button{font:600 1rem var(--texte);background:var(--vert);color:#fff;border:0;padding:15px 22px 15px 18px;cursor:pointer;box-shadow:0 10px 30px rgba(8,40,32,.35);display:flex;align-items:center;gap:10px}
+.assistant > button::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--laiton-clair)}
+.panneau{position:absolute;right:0;bottom:64px;width:min(380px,calc(100vw - 28px));background:#fff;color:var(--encre);box-shadow:0 22px 60px rgba(8,40,32,.35);display:none;flex-direction:column;max-height:min(560px,calc(100svh - 110px))}
+.assistant.ouvert .panneau{display:flex}
+.panneau header{background:var(--vert);color:#fff;padding:16px 18px}
+.panneau header b{font-family:var(--display);font-weight:400;font-size:1.25rem;display:block}
+.panneau header span{font-size:.85rem;color:#cfd8cf}
+.fil{padding:16px 18px;overflow:auto;display:flex;flex-direction:column;gap:10px;min-height:120px}
+.fil p{margin:0;padding:10px 14px;max-width:88%}
+.fil .q{align-self:flex-end;background:var(--vert);color:#fff}
+.fil .r{align-self:flex-start;background:var(--platre)}
+.questions{display:flex;flex-wrap:wrap;gap:8px;padding:12px 18px 14px;border-top:1px solid var(--platre-2)}
+.questions button{font:500 .88rem var(--texte);background:#fff;border:1px solid var(--vert);color:var(--vert);padding:7px 11px;cursor:pointer}
+.questions button:hover{background:var(--vert);color:#fff}
+.humain{display:block;text-align:center;padding:13px;background:var(--platre-2);text-decoration:none;font-weight:600;color:var(--vert)}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ouverture .fond{animation:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#chambres" data-i="skip">Aller au contenu</a>
+
+<header class="entete">
+  <div class="wrap">
+    <a class="marque" href="#haut">Hôtel Héliot<small data-i="marque">3 étoiles, Toulouse centre</small></a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#chambres" data-i="n1">Chambres</a>
+      <a href="#maison" data-i="n2">La maison</a>
+      <a href="#matin" data-i="n3">Petit-déjeuner</a>
+      <a href="#quartier" data-i="n4">Venir</a>
+      <a href="#offres" data-i="n5">Offres</a>
+    </nav>
+    <div class="langues" role="group" aria-label="Langue">
+      <button type="button" data-langue="fr" aria-pressed="true">FR</button>
+      <button type="button" data-langue="en" aria-pressed="false">EN</button>
+    </div>
+    <a class="btn" href="#haut" data-i="reserver">Réserver</a>
+  </div>
+</header>
+
+<main>
+<div class="ouverture" id="haut">
+  <img class="fond" src="photos/escalier-verriere.jpg" alt="" width="1620" height="1080">
+  <div class="wrap">
+    <h1 data-i="h1">Votre pied‑à‑terre à Toulouse</h1>
+    <p class="chapo" data-i="chapo">Douze chambres au calme, dans une maison toulousaine des années 1880, près du métro Jean Jaurès et de la place du Capitole.</p>
+    <form class="resa" id="resa">
+      <label><span data-i="arrivee">Arrivée</span><input type="date" id="deb" required></label>
+      <label><span data-i="depart">Départ</span><input type="date" id="dep" required></label>
+      <label><span data-i="voyageurs">Voyageurs</span>
+        <select id="nb"><option value="1" data-i="p1">1 personne</option><option value="2" selected data-i="p2">2 personnes</option></select>
+      </label>
+      <button class="btn" type="submit" data-i="dispo">Voir les disponibilités</button>
+    </form>
+    <ul class="rassure">
+      <li data-i="r1">Le meilleur prix est ici, en direct</li>
+      <li data-i="r2">Annulation sans frais jusqu'à 14h le jour de l'arrivée</li>
+    </ul>
+  </div>
+</div>
+
+<div class="avis">
+  <div class="wrap">
+    <div>
+      <div class="note">87,3<sub>/ 100</sub></div>
+      <p data-i="note">Note moyenne sur 2 163 avis de clients</p>
+    </div>
+    <div class="paroles">
+      <blockquote><p data-i="a1">« Chambre spacieuse au premier étage donnant sur un jardin. Très calme. »</p><cite>jlferrare</cite></blockquote>
+      <blockquote><p data-i="a2">« Une très bonne alternative aux grandes enseignes. »</p><cite>Rock-n-Sev</cite></blockquote>
+      <blockquote><p data-i="a3">« L'accueil y est très courtois et convivial, et les conseils donnés sur la ville de Toulouse très appréciables. »</p><cite>Florence G</cite></blockquote>
+    </div>
+  </div>
+</div>
+
+<section id="chambres">
+  <div class="wrap">
+    <h2 data-i="c_t">Douze chambres, trois façons d'y dormir</h2>
+    <p class="intro" data-i="c_i">Toutes sont climatisées, avec salle de bain privative, Wi-Fi gratuit, coffre-fort, plateau de courtoisie et télévision avec Chromecast.</p>
+
+    <article class="chambre">
+      <div class="cadre"><img src="photos/chambre-double-lit.jpg" alt="Chambre double : le lit près des fenêtres" data-ialt="alt_double" loading="lazy" width="1631" height="1080"></div>
+      <div>
+        <h3 data-i="d_t">Chambre Double Confort</h3>
+        <p class="capacite" data-i="cap12">1 à 2 personnes</p>
+        <p data-i="d_p">Pour un week-end à deux dans la Ville Rose : une chambre cosy, un grand lit et le calme d'une rue à l'écart.</p>
+        <ul><li data-i="d_1">Lit double en 140 ou en 160</li><li data-i="bureau">Bureau</li><li data-i="sdb">Salle de bain privative</li><li data-i="clim">Air conditionné</li></ul>
+        <a class="btn ligne" href="#haut" data-i="choisir">Choisir mes dates</a>
+      </div>
+    </article>
+
+    <article class="chambre">
+      <div class="cadre"><img src="photos/chambre-twin.jpg" alt="Chambre twin avec deux lits simples côte à côte" data-ialt="alt_twin" loading="lazy" width="1631" height="1080"></div>
+      <div>
+        <h3 data-i="t_t">Chambre Twin Confort</h3>
+        <p class="capacite" data-i="cap12">1 à 2 personnes</p>
+        <p data-i="t_p">Environ 20 m² et deux lits séparés, pour voyager entre amis ou entre collègues. Un lit bébé peut y être installé.</p>
+        <ul><li data-i="t_1">Deux lits simples</li><li data-i="t_2">Douche ou baignoire</li><li data-i="bureau">Bureau</li><li data-i="t_3">Lit bébé possible</li></ul>
+        <a class="btn ligne" href="#haut" data-i="choisir">Choisir mes dates</a>
+      </div>
+    </article>
+
+    <article class="chambre">
+      <div class="cadre"><img src="photos/chambre-superieure.jpg" alt="Chambre double supérieure, lit double et boiseries" data-ialt="alt_sup" loading="lazy" width="1620" height="1080"></div>
+      <div>
+        <h3 data-i="s_t">Chambre Double Supérieure</h3>
+        <p class="capacite" data-i="cap12">1 à 2 personnes</p>
+        <p data-i="s_p">Plus d'espace, avec un coin salon et son canapé pour se poser après une journée en ville.</p>
+        <ul><li data-i="s_1">Lit double</li><li data-i="s_2">Coin salon avec canapé</li><li data-i="s_3">Sèche-cheveux</li><li data-i="sdb">Salle de bain privative</li></ul>
+        <a class="btn ligne" href="#haut" data-i="choisir">Choisir mes dates</a>
+      </div>
+    </article>
+
+    <p class="commun" data-i="c_note">À savoir avant de réserver : la maison a gardé son escalier d'origine sur trois étages et n'a pas d'ascenseur. Elle n'est donc pas adaptée aux personnes à mobilité réduite.</p>
+  </div>
+</section>
+
+<section class="sombre maison" id="maison">
+  <div class="wrap">
+    <div class="colonne">
+      <div class="cadre"><img src="photos/escalier-marches.jpg" alt="L'escalier tournant de l'hôtel et sa rampe en fer" data-ialt="alt_esc" loading="lazy" width="720" height="1080"></div>
+    </div>
+    <div>
+      <h2 data-i="m_t">Une maison toulousaine, tenue par Frédéric depuis 2004</h2>
+      <p class="intro" data-i="m_i">Un esprit de grande maison d'hôtes : des cheminées d'époque, des meubles de famille et des tableaux à chaque étage.</p>
+      <ol class="dates">
+        <li><b>1880 – 1890</b><p data-i="m_1">La maison est construite rue Héliot, une rue qui porte le nom de l'abbé Benoît Héliot.</p></li>
+        <li><b>2004</b><p data-i="m_2">Frédéric reprend l'hôtel. La même année, un chat s'y installe : on l'appelle Héliot, et il devient la mascotte de la maison.</p></li>
+        <li><b>2013</b><p data-i="m_3">Les chambres sont rénovées. La cage d'escalier, les cheminées et l'âme de la bâtisse sont conservées.</p></li>
+        <li><b>2014</b><p data-i="m_4">Un artiste local peint six tableaux de Toulouse pour les couloirs. Ils côtoient des toiles de Dehaspe et de Dubreuil, et des meubles ayant appartenu aux aïeux de Frédéric.</p></li>
+        <li><b>2020</b><p data-i="m_5">Héliot s'en va ; sa photo est toujours à la réception. Depuis, c'est Drakkard qui veille sur l'hôtel.</p></li>
+      </ol>
+      <div class="drakkard">
+        <div class="cadre"><img src="photos/chat-fauteuil.jpg" alt="Un chat noir et blanc installé dans un fauteuil de l'hôtel" data-ialt="alt_chat" loading="lazy" width="1631" height="1080"></div>
+        <p data-i="m_chat">Il y a toujours un chat dans la maison. Aujourd'hui c'est Drakkard, qui accueille les clients à sa manière. Seul bémol : il n'accepte pas les autres animaux.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="matin" id="matin">
+  <div class="wrap">
+    <div class="cadre"><img src="photos/petit-dejeuner.jpg" alt="Table de petit-déjeuner : thé, jus d'orange, viennoiseries" data-ialt="alt_pdj" loading="lazy" width="1620" height="1080"></div>
+    <div>
+      <h2 data-i="p_t">Le matin, on prend son temps</h2>
+      <p class="intro" data-i="p_i">Un petit-déjeuner continental avec du yaourt des Pyrénées, du jus d'orange pressé, des viennoiseries, et la pâte à tartiner, la compote et la confiture artisanales du « Petit-Déjeuner de Philomène ».</p>
+      <dl class="faits">
+        <div><dt data-i="p_1">Par personne</dt><dd>9,50 €</dd></div>
+        <div><dt data-i="p_2">En semaine</dt><dd>7h30 – 10h30</dd></div>
+        <div><dt data-i="p_3">Le week-end</dt><dd>8h – 10h30</dd></div>
+      </dl>
+      <p style="margin-top:22px;color:var(--gris)" data-i="p_4">À réserver la veille auprès de la réception.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sombre quartier" id="quartier">
+  <div class="wrap">
+    <div>
+      <h2 data-i="q_t">Au centre, dans une rue calme</h2>
+      <p class="adresse">3 rue Héliot, 31000 Toulouse</p>
+      <ul class="acces">
+        <li><b data-i="q_1a">Métro</b><span data-i="q_1b">Station Jean Jaurès, à proximité de l'hôtel.</span></li>
+        <li><b data-i="q_2a">Aéroport</b><span data-i="q_2b">Une navette directe passe toutes les 20 minutes.</span></li>
+        <li><b data-i="q_3a">En voiture</b><span data-i="q_3b">Parking privé sur réservation, et parking public à 30 mètres.</span></li>
+        <li><b data-i="q_4a">À vélo</b><span data-i="q_4b">Vélostations à proximité. L'hôtel est labellisé Accueil Vélo.</span></li>
+        <li><b data-i="q_5a">À pied</b><span data-i="q_5b">La place du Capitole, la place Saint-Sernin et le couvent des Jacobins.</span></li>
+      </ul>
+    </div>
+    <iframe class="carte" title="Plan : Hôtel Héliot, 3 rue Héliot, Toulouse" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=1.4426%2C43.6040%2C1.4566%2C43.6100&layer=mapnik&marker=43.6070452%2C1.4496291"></iframe>
+  </div>
+</section>
+
+<section class="offres" id="offres">
+  <div class="wrap">
+    <h2 data-i="o_t">Réserver en direct, c'est moins cher</h2>
+    <p class="intro" data-i="o_i">Le meilleur prix est toujours celui de l'hôtel, sans commission d'agence en ligne.</p>
+    <ul>
+      <li><b>−12 %</b><h3 data-i="o_1t">Séjour éco-responsable</h3><p data-i="o_1p">À partir de 2 nuits, si vous choisissez de ne pas faire refaire la chambre pendant votre séjour.</p></li>
+      <li><b>−15 %</b><h3 data-i="o_2t">Long séjour</h3><p data-i="o_2p">Sur le tarif du jour, pour tout séjour de 5 nuits et plus.</p></li>
+      <li><b>14h</b><h3 data-i="o_3t">Tarif flexible</h3><p data-i="o_3p">Annulation sans frais jusqu'à 14h le jour de votre arrivée.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="pratique" id="pratique">
+  <div class="wrap">
+    <h2 data-i="i_t">Bon à savoir</h2>
+    <dl>
+      <div><dt data-i="i_1a">Réception</dt><dd data-i="i_1b">Ouverte tous les jours de 7h30 à 22h</dd></div>
+      <div><dt data-i="i_2a">Arrivée</dt><dd data-i="i_2b">Entre 13h et 22h</dd></div>
+      <div><dt data-i="i_3a">Départ</dt><dd data-i="i_3b">Avant 11h</dd></div>
+      <div><dt data-i="i_4a">Paiement</dt><dd data-i="i_4b">Espèces, Visa, MasterCard, American Express, chèques vacances</dd></div>
+      <div><dt data-i="i_5a">Animaux</dt><dd data-i="i_5b">Non acceptés (décision de Drakkard)</dd></div>
+      <div><dt data-i="i_6a">Labels</dt><dd data-i="i_6b">Cosy Places, Contact Hôtel, Accueil Vélo, Accueil Compostelle</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="fin">
+  <img class="fond" src="photos/balcon-enseigne.jpg" alt="" loading="lazy" width="1620" height="1080">
+  <div class="wrap"><div class="bloc">
+    <h2 data-i="f_t">On vous garde une chambre ?</h2>
+    <div class="choix">
+      <a class="btn" href="#haut" data-i="choisir">Choisir mes dates</a>
+      <a class="btn ligne" href="tel:+33534413941" data-i="appeler">Appeler le 05 34 41 39 41</a>
+    </div>
+  </div></div>
+</section>
+</main>
+
+<footer class="pied">
+  <div class="wrap">
+    <div><b>Hôtel Héliot</b>3 rue Héliot<br>31000 Toulouse</div>
+    <div><b data-i="pied_c">Contact</b><a href="tel:+33534413941">05 34 41 39 41</a><br><a href="mailto:contact@hotel-heliot.eu">contact@hotel-heliot.eu</a></div>
+    <div><b data-i="pied_s">Suivre l'hôtel</b><a href="https://www.facebook.com/Hotel.Heliot.TOULOUSE" rel="noopener">Facebook</a><br><a href="https://www.instagram.com/hotel_heliot/" rel="noopener">Instagram</a></div>
+    <p class="mention" data-i="mention">Maquette de démonstration préparée par Vigie pour l'Hôtel Héliot. Ce n'est pas le site officiel de l'hôtel. Photos et informations reprises de hotel-heliot.com.</p>
+  </div>
+</footer>
+
+<div class="assistant" id="assistant">
+  <div class="panneau" role="dialog" aria-label="Questions fréquentes">
+    <header><b data-i="as_t">Une question avant de réserver ?</b><span data-i="as_s">Réponse immédiate, en français ou en anglais</span></header>
+    <div class="fil" id="fil" aria-live="polite"><p class="r" data-i="as_0">Bonjour ! Choisissez une question ci-dessous, je vous réponds tout de suite.</p></div>
+    <div class="questions" id="questions"></div>
+    <a class="humain" href="tel:+33534413941" data-i="as_h">Parler à la réception : 05 34 41 39 41</a>
+  </div>
+  <button type="button" id="ouvrir" aria-expanded="false" data-i="as_b">Une question ?</button>
+</div>
+
+<script>
+const EN = {
+  skip:"Skip to content", marque:"3-star hotel, central Toulouse",
+  n1:"Rooms", n2:"The house", n3:"Breakfast", n4:"Getting here", n5:"Offers", reserver:"Book",
+  h1:"Your home base in Toulouse",
+  chapo:"Twelve quiet rooms in an 1880s Toulouse townhouse, near Jean Jaurès metro station and Place du Capitole.",
+  arrivee:"Check-in", depart:"Check-out", voyageurs:"Guests", p1:"1 guest", p2:"2 guests", dispo:"Check availability",
+  r1:"The best price is here, booked direct", r2:"Free cancellation until 2 pm on the day of arrival",
+  note:"Average score from 2,163 guest reviews",
+  a1:"“A spacious first-floor room overlooking a garden. Very quiet.”",
+  a2:"“A very good alternative to the big chains.”",
+  a3:"“A courteous, friendly welcome, and much-appreciated advice about the city of Toulouse.”",
+  c_t:"Twelve rooms, three ways to sleep",
+  c_i:"All rooms have air conditioning, a private bathroom, free Wi-Fi, a safe, a welcome tray and a TV with Chromecast.",
+  cap12:"1 to 2 guests", bureau:"Desk", sdb:"Private bathroom", clim:"Air conditioning", choisir:"Choose my dates",
+  d_t:"Comfort Double Room", d_p:"For a weekend for two in the Pink City: a cosy room, a double bed and the quiet of a side street.", d_1:"140 or 160 cm double bed",
+  t_t:"Comfort Twin Room", t_p:"About 20 m² with two separate beds, for friends or colleagues travelling together. A baby cot can be added.", t_1:"Two single beds", t_2:"Shower or bathtub", t_3:"Baby cot available",
+  s_t:"Superior Double Room", s_p:"More space, with a sitting area and a sofa to unwind after a day in the city.", s_1:"Double bed", s_2:"Sitting area with sofa", s_3:"Hairdryer",
+  c_note:"Good to know before booking: the house has kept its original staircase over three floors and has no lift. It is therefore not suitable for guests with reduced mobility.",
+  m_t:"A Toulouse townhouse, run by Frédéric since 2004",
+  m_i:"The feel of a large guest house: period fireplaces, family furniture and paintings on every floor.",
+  m_1:"The house is built on rue Héliot, a street named after Abbé Benoît Héliot.",
+  m_2:"Frédéric takes over the hotel. That same year a cat moves in: he is named Héliot and becomes the house mascot.",
+  m_3:"The rooms are renovated. The stairwell, the fireplaces and the soul of the building are kept.",
+  m_4:"A local artist paints six views of Toulouse for the corridors. They hang alongside canvases by Dehaspe and Dubreuil, and furniture that belonged to Frédéric's forebears.",
+  m_5:"Héliot passes away; his photo still sits at reception. Since then, Drakkard has watched over the hotel.",
+  m_chat:"There is always a cat in the house. Today it is Drakkard, who welcomes guests in his own way. One catch: he does not accept other animals.",
+  p_t:"Mornings are unhurried",
+  p_i:"A continental breakfast with Pyrenees yoghurt, freshly squeezed orange juice, pastries, and the artisanal spread, compote and jam from “Le Petit-Déjeuner de Philomène”.",
+  p_1:"Per person", p_2:"Weekdays", p_3:"Weekends", p_4:"Please book it with reception the day before.",
+  q_t:"Central, on a quiet street",
+  q_1a:"Metro", q_1b:"Jean Jaurès station, close to the hotel.",
+  q_2a:"Airport", q_2b:"A direct shuttle runs every 20 minutes.",
+  q_3a:"By car", q_3b:"Private car park on reservation, and a public car park 30 metres away.",
+  q_4a:"By bike", q_4b:"Bike stations nearby. The hotel holds the Accueil Vélo label.",
+  q_5a:"On foot", q_5b:"Place du Capitole, Place Saint-Sernin and the Jacobins convent.",
+  o_t:"Booking direct costs less", o_i:"The hotel's own price is always the best one, with no online agency commission.",
+  o_1t:"Eco-friendly stay", o_1p:"From 2 nights, if you choose not to have your room serviced during your stay.",
+  o_2t:"Long stay", o_2p:"Off the daily rate, for any stay of 5 nights or more.",
+  o_3t:"Flexible rate", o_3p:"Free cancellation until 2 pm on the day of your arrival.",
+  i_t:"Good to know",
+  i_1a:"Reception", i_1b:"Open every day from 7:30 am to 10 pm",
+  i_2a:"Check-in", i_2b:"Between 1 pm and 10 pm", i_3a:"Check-out", i_3b:"Before 11 am",
+  i_4a:"Payment", i_4b:"Cash, Visa, MasterCard, American Express, French holiday vouchers",
+  i_5a:"Pets", i_5b:"Not accepted (Drakkard's decision)",
+  i_6a:"Labels", i_6b:"Cosy Places, Contact Hôtel, Accueil Vélo, Accueil Compostelle",
+  f_t:"Shall we keep a room for you?", appeler:"Call +33 5 34 41 39 41",
+  pied_c:"Contact", pied_s:"Follow the hotel",
+  mention:"Demonstration mock-up prepared by Vigie for Hôtel Héliot. This is not the hotel's official website. Photos and information taken from hotel-heliot.com.",
+  as_t:"A question before you book?", as_s:"Instant answer, in French or English",
+  as_0:"Hello! Pick a question below and I'll answer straight away.",
+  as_h:"Talk to reception: +33 5 34 41 39 41", as_b:"A question?",
+  alt_double:"Double room: the bed by the windows", alt_twin:"Twin room with two single beds side by side",
+  alt_sup:"Superior double room with a double bed and wood panelling", alt_esc:"The hotel's winding staircase and its iron handrail",
+  alt_chat:"A black and white cat settled in one of the hotel's armchairs", alt_pdj:"Breakfast table with tea, orange juice and pastries"
+};
+const FAQ = {
+  fr:[
+    ["À quelle heure arriver ?","Vous pouvez arriver entre 13h et 22h. La réception est ouverte tous les jours de 7h30 à 22h, et la chambre est à libérer avant 11h."],
+    ["Y a-t-il un parking ?","Oui : un parking privé, uniquement sur réservation, et un parking public à 30 mètres de l'hôtel."],
+    ["Et le petit-déjeuner ?","Il est servi de 7h30 à 10h30 en semaine et de 8h à 10h30 le week-end, pour 9,50 € par personne. Pensez à le réserver la veille."],
+    ["Y a-t-il un ascenseur ?","Non. La maison a gardé son escalier d'origine sur trois étages, et n'est pas adaptée aux personnes à mobilité réduite."],
+    ["Puis-je annuler ?","Avec le tarif flexible, vous annulez sans frais jusqu'à 14h le jour de votre arrivée."],
+    ["Je viens avec mon chien","Malheureusement non : Drakkard, le chat de la maison, n'accepte pas les autres animaux."]
+  ],
+  en:[
+    ["What time can I arrive?","You can check in between 1 pm and 10 pm. Reception is open every day from 7:30 am to 10 pm, and check-out is before 11 am."],
+    ["Is there parking?","Yes: a private car park, on reservation only, and a public car park 30 metres from the hotel."],
+    ["What about breakfast?","It is served from 7:30 to 10:30 am on weekdays and 8 to 10:30 am at weekends, for €9.50 per person. Please book it the day before."],
+    ["Is there a lift?","No. The house has kept its original staircase over three floors, and is not suitable for guests with reduced mobility."],
+    ["Can I cancel?","With the flexible rate, you can cancel free of charge until 2 pm on the day of your arrival."],
+    ["I'm coming with my dog","Unfortunately not: Drakkard, the house cat, does not accept other animals."]
+  ]
+};
+const FR = {};
+document.querySelectorAll("[data-i]").forEach(el => { FR[el.dataset.i] = el.innerHTML; });
+document.querySelectorAll("[data-ialt]").forEach(el => { FR[el.dataset.ialt] = el.alt; });
+let langue = "fr";
+
+function questions(){
+  const zone = document.getElementById("questions");
+  zone.innerHTML = "";
+  FAQ[langue].forEach(([q, r]) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = q;
+    b.addEventListener("click", () => {
+      const fil = document.getElementById("fil");
+      const pq = document.createElement("p"); pq.className = "q"; pq.textContent = q;
+      const pr = document.createElement("p"); pr.className = "r"; pr.textContent = r;
+      fil.append(pq, pr); fil.scrollTop = fil.scrollHeight;
+    });
+    zone.append(b);
+  });
+}
+function changer(l){
+  langue = l;
+  const dico = l === "en" ? EN : FR;
+  document.documentElement.lang = l;
+  document.querySelectorAll("[data-i]").forEach(el => { if (dico[el.dataset.i] !== undefined) el.innerHTML = dico[el.dataset.i]; });
+  document.querySelectorAll("[data-ialt]").forEach(el => { if (dico[el.dataset.ialt] !== undefined) el.alt = dico[el.dataset.ialt]; });
+  document.querySelectorAll("[data-langue]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.langue === l)));
+  const fil = document.getElementById("fil");
+  fil.querySelectorAll("p:not([data-i])").forEach(p => p.remove());
+  questions();
+}
+document.querySelectorAll("[data-langue]").forEach(b => b.addEventListener("click", () => changer(b.dataset.langue)));
+questions();
+
+/* dates par défaut : demain, une nuit */
+const iso = d => d.toISOString().slice(0, 10);
+const deb = document.getElementById("deb"), dep = document.getElementById("dep");
+const j1 = new Date(Date.now() + 864e5), j2 = new Date(Date.now() + 2 * 864e5);
+deb.value = iso(j1); dep.value = iso(j2); deb.min = iso(new Date()); dep.min = iso(j1);
+deb.addEventListener("change", () => {
+  const n = new Date(new Date(deb.value).getTime() + 864e5);
+  dep.min = iso(n); if (dep.value <= deb.value) dep.value = iso(n);
+});
+/* le formulaire ouvre le moteur de réservation actuel de l'hôtel, avec les dates choisies */
+document.getElementById("resa").addEventListener("submit", e => {
+  e.preventDefault();
+  const f = v => v.split("-").reverse().join("/");
+  const u = "https://www.secure-direct-hotel-booking.com/module_booking_engine/index.php?id_etab=0a724a58f4ee8d6539e6f0458548164f"
+    + "&langue=" + (langue === "en" ? "anglais" : "francais")
+    + "&date_deb=" + f(deb.value) + "&date_dep=" + f(dep.value) + "&nb_adulte=" + document.getElementById("nb").value;
+  window.open(u, "_blank", "noopener");
+});
+
+const as = document.getElementById("assistant"), ouvrir = document.getElementById("ouvrir");
+ouvrir.addEventListener("click", () => { const o = as.classList.toggle("ouvert"); ouvrir.setAttribute("aria-expanded", String(o)); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") { as.classList.remove("ouvert"); ouvrir.setAttribute("aria-expanded", "false"); } });
+</script>
+</body>
+</html>
