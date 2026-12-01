@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Hasdrubal Prestige Thalassa &amp; Spa Djerba · Maquette</title>
+<meta name="description" content="Maquette de démonstration pour l'Hasdrubal Prestige Thalassa & Spa Djerba, resort cinq étoiles de 219 suites sur la plage de Sidi Mahrez.">
+<meta property="og:title" content="Hasdrubal Prestige Thalassa & Spa Djerba">
+<meta property="og:description" content="219 suites face à la Méditerranée. Réservation sur maquette 3D, prix en direct.">
+<meta property="og:image" content="https://gabrielfortun.com/demos/hasdrubal-prestige/img/og.jpg">
+<meta property="og:url" content="https://gabrielfortun.com/demos/hasdrubal-prestige/">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Hanken+Grotesk:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/hero.webp">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<style>
+:root{
+  --blanc:#fff; --noir:#000; --encre:rgba(0,0,0,.74); --gris:rgba(0,0,0,.5); --trait:rgba(0,0,0,.13);
+  --bronze:#8b6c26; --bronze-fonce:#6f561c; --bronze-pale:#f4efe3; --ivoire:#f8f6f1;
+  --nuit:#0a1a2c; --lagune:#2aa5b8;
+  --serif:"Bodoni Moda","Didot","Bodoni 72",serif; --sans:"Hanken Grotesk","Helvetica Neue",Arial,sans-serif;
+  --large:min(1240px,calc(100vw - 48px));
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--blanc);color:var(--noir);font:300 17px/1.65 var(--sans);-webkit-font-smoothing:antialiased;letter-spacing:-.005em}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;letter-spacing:-.015em;line-height:1.08}
+h2{font-size:clamp(2.1rem,4.2vw,3.5rem)}
+h3{font-size:1.65rem}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--bronze);outline-offset:3px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;padding:10px 14px;z-index:99}
+.cap{font-size:12.5px;font-weight:400;letter-spacing:.07em;text-transform:uppercase}
+.wrap{width:var(--large);margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 30px;border-radius:999px;border:1px solid var(--bronze);background:var(--bronze);color:#fff;text-decoration:none;font-size:12.5px;font-weight:400;letter-spacing:.07em;text-transform:uppercase;transition:background .25s,color .25s}
+.btn:hover{background:var(--bronze-fonce);border-color:var(--bronze-fonce)}
+.btn.ligne{background:transparent;color:var(--bronze)}
+.btn.ligne:hover{background:var(--bronze);color:#fff}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+.lien{font-size:12.5px;font-weight:400;letter-spacing:.07em;text-transform:uppercase;text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--bronze);text-decoration-thickness:1px;background:none;border:0;padding:0}
+.lien:hover{color:var(--bronze)}
+
+/* En-tête */
+.haut-a{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:16px 40px;border-bottom:1px solid var(--trait)}
+.langue{display:flex;gap:4px}
+.langue button{background:none;border:0;padding:6px 8px;font-size:12.5px;letter-spacing:.07em;opacity:.45}
+.langue button[aria-pressed=true]{opacity:1;text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--bronze)}
+.marque{font-family:var(--serif);font-size:27px;letter-spacing:-.01em;text-decoration:none;white-space:nowrap}
+.marque em{font-style:italic}
+.haut-a .droite{justify-self:end;display:flex;gap:28px}
+.haut-a .droite a{text-decoration:none}
+.haut-b{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--trait);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px;padding:12px 40px}
+.haut-b .lieu{white-space:nowrap}
+.haut-b nav{display:flex;gap:34px}
+.haut-b nav a{text-decoration:none;padding:8px 0;border-bottom:1px solid transparent}
+.haut-b nav a:hover{border-color:var(--bronze)}
+.haut-b .btn{justify-self:end;min-height:44px;padding:0 26px}
+
+/* Hero */
+.hero{position:relative;height:calc(100svh - 138px);min-height:560px;overflow:hidden;background:#1d2a33}
+.hero img{width:100%;height:100%;object-fit:cover;animation:approche 2.6s cubic-bezier(.2,.6,.2,1) both}
+@keyframes approche{from{transform:scale(1.08)}to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 35%,rgba(4,16,28,.62) 100%)}
+.hero-texte{position:absolute;left:0;right:0;bottom:150px;z-index:2;color:#fff}
+.hero h1{font-size:clamp(2.4rem,5.2vw,4.6rem);max-width:19ch;animation:monte 1.4s .5s cubic-bezier(.2,.6,.2,1) both}
+.hero-texte p{margin-top:18px;font-size:1.12rem;max-width:44ch;animation:monte 1.4s .7s cubic-bezier(.2,.6,.2,1) both}
+@keyframes monte{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.barre{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);z-index:3;width:var(--large);background:#fff;border-radius:8px;display:grid;grid-template-columns:1.1fr 1.1fr .8fr 1.2fr auto;align-items:center;padding:12px 12px 12px 8px;box-shadow:0 18px 50px rgba(3,14,26,.28)}
+.barre label{display:block;padding:8px 22px;border-right:1px solid var(--trait)}
+.barre label span{display:block;font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--gris);font-weight:400}
+.barre input,.barre select{width:100%;border:0;background:transparent;font:300 16px var(--sans);color:#000;padding:4px 0;appearance:none;-webkit-appearance:none}
+.barre .des{padding:8px 22px;font-size:14.5px;line-height:1.35;color:var(--encre)}
+.barre .des b{display:block;font:400 1.35rem var(--serif);color:#000}
+
+/* Sections */
+.bloc{padding:clamp(72px,10vw,136px) 0}
+.intro{text-align:center}
+.intro .phrase{font:400 clamp(1.5rem,2.7vw,2.25rem)/1.32 var(--serif);max-width:26ch;margin:0 auto;max-width:880px;letter-spacing:-.01em}
+.intro .suite-texte{max-width:60ch;margin:28px auto 0;color:var(--encre)}
+.faits{margin:64px auto 0;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--trait);border-bottom:1px solid var(--trait)}
+.faits div{padding:30px 16px;border-left:1px solid var(--trait)}
+.faits div:first-child{border-left:0}
+.faits dt{font:400 2.1rem var(--serif)}
+.faits dd{margin:6px 0 0;font-size:14.5px;color:var(--encre)}
+.tete{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:54px}
+.tete p{max-width:46ch;color:var(--encre)}
+
+/* Suites */
+.suites{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px)}
+.galerie{position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:4px;background:var(--ivoire)}
+.galerie img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}
+.galerie img.vu{opacity:1}
+.galerie .nav{position:absolute;bottom:16px;right:16px;display:flex;gap:8px;z-index:2}
+.galerie .nav button{width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.94);display:grid;place-items:center}
+.galerie .nav svg{width:14px;height:14px}
+.galerie .compte{position:absolute;left:18px;bottom:22px;z-index:2;color:#fff;font-size:13px;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.suite h3{margin-top:26px;font-size:2rem}
+.suite .ligne-faits{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14.5px;color:var(--encre)}
+.suite .desc{margin-top:16px;color:var(--encre);max-width:52ch}
+.suite ul{list-style:none;padding:0;margin:18px 0 0;columns:2;gap:24px;font-size:14.5px}
+.suite li{padding:7px 0;border-top:1px solid var(--trait);break-inside:avoid}
+.suite .pied{margin-top:26px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.suite .prix{font-size:14.5px;color:var(--encre)}
+.suite .prix b{font:400 1.7rem var(--serif);color:#000}
+
+/* Maquette 3D */
+.m3d{background:var(--nuit);color:#fff;padding:clamp(64px,8vw,110px) 0 0}
+.m3d .tete p{color:rgba(255,255,255,.78)}
+.m3d-grille{display:grid;grid-template-columns:minmax(0,1fr) 440px;min-height:820px;border-top:1px solid rgba(255,255,255,.14)}
+.scene{position:sticky;top:69px;align-self:start;height:calc(100vh - 69px);min-height:560px;overflow:hidden;background:#0d2236 url(img/lagune.webp) center/cover}
+.scene canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;outline:none}
+.scene canvas:active{cursor:grabbing}
+.scene.sans3d .outil,.scene.sans3d .reperes{display:none}
+.reperes{position:absolute;inset:0;pointer-events:none}
+.repere{position:absolute;left:0;top:0;pointer-events:auto;display:flex;align-items:center;gap:9px;background:rgba(255,255,255,.95);color:#000;border:0;border-radius:999px;padding:8px 15px 8px 11px;font-size:11.5px;font-weight:400;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap;box-shadow:0 6px 22px rgba(0,0,0,.28);transition:background .2s,color .2s,opacity .3s;will-change:transform}
+.repere i{width:8px;height:8px;border-radius:50%;background:var(--bronze)}
+.repere:hover,.repere.actif{background:var(--bronze);color:#fff}
+.repere:hover i,.repere.actif i{background:#fff}
+.outil{position:absolute;z-index:3;display:flex;background:rgba(8,22,38,.72);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.2);border-radius:999px;overflow:hidden}
+.outil button{background:none;border:0;color:#fff;padding:11px 18px;font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;font-weight:400}
+.outil button[aria-pressed=true]{background:#fff;color:#000}
+.outil.heures{left:24px;bottom:24px}
+.outil.zoom{right:24px;bottom:24px}
+.outil.zoom button{padding:11px 17px;font-size:16px;line-height:1}
+.outil.vue{left:24px;top:24px}
+.aide{position:absolute;right:24px;top:28px;font-size:12.5px;color:rgba(255,255,255,.85);text-shadow:0 1px 8px rgba(0,0,0,.6);z-index:2}
+.fiche{position:absolute;left:24px;bottom:84px;z-index:4;width:min(360px,calc(100% - 48px));background:#fff;color:#000;border-radius:6px;overflow:hidden;box-shadow:0 22px 60px rgba(0,0,0,.4);transform:translateY(16px);opacity:0;pointer-events:none;transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .35s}
+.fiche.ouverte{transform:none;opacity:1;pointer-events:auto}
+.fiche img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.fiche .corps{padding:20px 22px 22px}
+.fiche h3{font-size:1.45rem}
+.fiche p{margin-top:8px;font-size:14.5px;line-height:1.55;color:var(--encre)}
+.fiche .bas{margin-top:14px;display:flex;justify-content:space-between;align-items:center}
+.fiche .fermer{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.94);font-size:18px;line-height:1}
+.note3d{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-size:11px;color:rgba(255,255,255,.6);pointer-events:none}
+
+.panneau{background:#fff;color:#000;padding:34px 34px 30px;display:flex;flex-direction:column;gap:26px}
+.panneau h3{font-size:1.7rem}
+.etape .titre{display:flex;align-items:baseline;gap:12px;margin-bottom:14px}
+.etape .titre b{font:400 1.05rem var(--serif);color:var(--bronze)}
+.etape .titre span{font-size:12.5px;letter-spacing:.07em;text-transform:uppercase;font-weight:400}
+.choix-suite{display:grid;gap:10px}
+.choix-suite button{display:grid;grid-template-columns:78px 1fr auto;gap:14px;align-items:center;text-align:left;background:#fff;border:1px solid var(--trait);border-radius:6px;padding:8px 14px 8px 8px;transition:border-color .2s,background .2s}
+.choix-suite button img{width:78px;height:58px;object-fit:cover;border-radius:3px}
+.choix-suite button strong{display:block;font:400 1.08rem/1.2 var(--serif)}
+.choix-suite button small{font-size:13px;color:var(--encre)}
+.choix-suite button em{font-style:normal;font-size:13px;color:var(--encre);text-align:right;white-space:nowrap}
+.choix-suite button[aria-pressed=true]{border-color:var(--bronze);background:var(--bronze-pale)}
+.cal-tete{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.cal-tete strong{font:400 1.15rem var(--serif);text-transform:capitalize}
+.cal-tete button{width:36px;height:36px;border-radius:50%;border:1px solid var(--trait);background:#fff;display:grid;place-items:center}
+.cal-tete button svg{width:12px;height:12px}
+.cal-tete button[disabled]{opacity:.3;cursor:default}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.cal .js{font-size:11px;text-align:center;color:var(--gris);padding:4px 0;text-transform:uppercase;letter-spacing:.05em}
+.cal button{border:0;background:#fff;border-radius:4px;padding:6px 0 5px;min-height:46px;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:14px;font-weight:400}
+.cal button small{font-size:10px;font-weight:300;color:var(--bronze);letter-spacing:0}
+.cal button:hover:not([disabled]){background:var(--bronze-pale)}
+.cal button[disabled]{color:rgba(0,0,0,.28);cursor:default}
+.cal button[disabled] small{color:rgba(0,0,0,.28)}
+.cal button.dans{background:var(--bronze-pale);border-radius:0}
+.cal button.bout{background:var(--bronze);color:#fff}
+.cal button.bout:hover:not([disabled]){background:var(--bronze)}
+.cal button.bout small{color:rgba(255,255,255,.85)}
+.cal-legende{margin-top:8px;font-size:12px;color:var(--gris);line-height:1.45}
+.pers{display:flex;align-items:center;justify-content:space-between}
+.pers .compteur{display:flex;align-items:center;gap:14px}
+.pers .compteur button{width:38px;height:38px;border-radius:50%;border:1px solid var(--trait);background:#fff;font-size:18px;line-height:1}
+.pers .compteur output{font:400 1.3rem var(--serif);min-width:1.4ch;text-align:center}
+.resultat{border-top:1px solid var(--trait);padding-top:22px;min-height:120px}
+.resultat .resume{font-size:14.5px;color:var(--encre)}
+.resultat .vide{color:var(--encre);font-size:15px}
+.tarif{display:grid;grid-template-columns:auto 1fr auto;gap:4px 12px;align-items:start;padding:14px 0;border-bottom:1px solid var(--trait);cursor:pointer}
+.tarif input{accent-color:var(--bronze);margin-top:5px;width:16px;height:16px}
+.tarif strong{font-weight:400}
+.tarif small{display:block;font-size:13px;color:var(--encre);line-height:1.45}
+.tarif .montant{text-align:right;white-space:nowrap}
+.tarif .montant b{font:400 1.3rem var(--serif)}
+.tarif .montant s{display:block;font-size:12.5px;color:var(--gris)}
+.tarif .montant small{font-size:12px}
+.resultat .btn{width:100%;margin-top:18px}
+.resultat .petit{margin-top:12px;font-size:12px;color:var(--gris);line-height:1.5}
+.direct{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--encre)}
+.direct i{width:7px;height:7px;border-radius:50%;background:#2e9e62;box-shadow:0 0 0 0 rgba(46,158,98,.5);animation:pouls 2.4s infinite}
+@keyframes pouls{70%{box-shadow:0 0 0 7px rgba(46,158,98,0)}100%{box-shadow:0 0 0 0 rgba(46,158,98,0)}}
+
+/* Éditorial */
+.duo{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(32px,6vw,96px);align-items:center}
+.duo.inverse{grid-template-columns:.95fr 1.05fr}
+.duo.inverse .visuel{order:2}
+.visuel{position:relative}
+.visuel .grand{width:100%;aspect-ratio:5/4;object-fit:cover;border-radius:4px}
+.visuel .petit{position:absolute;right:-28px;bottom:-44px;width:44%;aspect-ratio:4/5;object-fit:cover;border-radius:4px;border:8px solid #fff}
+.duo .texte p{margin-top:22px;color:var(--encre);max-width:52ch}
+.liste-faits{margin:30px 0 0;padding:0;list-style:none}
+.liste-faits li{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:13px 0;border-top:1px solid var(--trait);font-size:15px}
+.liste-faits li b{font-weight:400}
+.liste-faits li span{color:var(--encre)}
+.fond-ivoire{background:var(--ivoire)}
+.tables-grille{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(32px,6vw,90px);align-items:start}
+.tables-photo{position:sticky;top:110px}
+.tables-photo img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px}
+.tables-liste{list-style:none;margin:0;padding:0}
+.tables-liste li{display:grid;grid-template-columns:minmax(150px,220px) 1fr;gap:20px;padding:22px 0;border-top:1px solid var(--trait);align-items:baseline}
+.tables-liste li:last-child{border-bottom:1px solid var(--trait)}
+.tables-liste h3{font-size:1.5rem}
+.tables-liste p{color:var(--encre);font-size:15.5px}
+.tables-liste small{display:block;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--bronze);margin-top:4px;font-weight:400}
+.resort{display:grid;grid-template-columns:repeat(3,1fr);gap:44px clamp(20px,3vw,40px)}
+.resort article img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:4px}
+.resort h3{margin-top:20px}
+.resort p{margin-top:8px;color:var(--encre);font-size:15.5px}
+.avis-tete{display:grid;grid-template-columns:auto 1fr;gap:clamp(32px,6vw,90px);align-items:start}
+.note{font:400 clamp(4rem,9vw,7rem)/.9 var(--serif)}
+.note small{font-size:.32em;color:var(--gris)}
+.note-sous{margin-top:14px;font-size:14.5px;color:var(--encre);max-width:24ch}
+.avis{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(24px,4vw,56px)}
+.avis blockquote{margin:0;padding:26px 0;border-top:1px solid var(--trait)}
+.avis blockquote p{font:400 1.32rem/1.4 var(--serif)}
+.avis blockquote footer{margin-top:12px;font-size:13.5px;color:var(--encre)}
+.infos{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px);align-items:center}
+.infos img{width:100%;aspect-ratio:16/11;object-fit:cover;border-radius:4px}
+.infos dl{margin:28px 0 0}
+.infos dl div{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:13px 0;border-top:1px solid var(--trait);font-size:15.5px}
+.infos dt{font-weight:400}.infos dd{margin:0;color:var(--encre)}
+.infos .actions{margin-top:30px;display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+footer.bas{background:var(--nuit);color:#fff;padding:64px 0 40px}
+footer.bas .marque{color:#fff;font-size:32px}
+footer.bas .rang{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap;align-items:end}
+footer.bas .coord{font-size:15px;color:rgba(255,255,255,.8);line-height:1.8}
+footer.bas .coord a{text-decoration:none}
+footer.bas .mention{margin-top:44px;padding-top:22px;border-top:1px solid rgba(255,255,255,.16);font-size:12.5px;color:rgba(255,255,255,.62);max-width:90ch}
+
+/* Fenêtre de réservation */
+dialog.resa{width:min(1100px,96vw);height:min(860px,92vh);border:0;border-radius:8px;padding:0;overflow:hidden}
+dialog.resa::backdrop{background:rgba(4,14,26,.72);backdrop-filter:blur(3px)}
+dialog.resa .entete{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 20px;border-bottom:1px solid var(--trait)}
+dialog.resa .entete strong{font:400 1.2rem var(--serif)}
+dialog.resa .entete div{display:flex;gap:18px;align-items:center}
+dialog.resa iframe{width:100%;height:calc(100% - 62px);border:0}
+
+@media (max-width:1080px){
+  .haut-b{grid-template-columns:minmax(0,1fr) auto;padding:10px 20px}.haut-b nav a{white-space:nowrap}.haut-b .lieu{display:none}
+  .haut-b nav{gap:22px;overflow-x:auto;scrollbar-width:none}.haut-b nav::-webkit-scrollbar{display:none}
+  .haut-a{padding:14px 20px}.haut-a .droite a:first-child{display:none}
+  .m3d-grille{grid-template-columns:1fr}.scene{position:relative;top:0;min-height:0;height:68svh}
+  .panneau{padding:28px 20px}
+  .barre{grid-template-columns:minmax(0,1fr) minmax(0,1fr);row-gap:6px;padding:10px}.barre label{min-width:0;padding:8px 12px}.barre input{min-width:0;font-size:15px}.barre .des{display:none}.barre .btn{grid-column:1/-1}.barre label:nth-of-type(2){border-right:0}
+  .barre label:nth-of-type(3){grid-column:1/-1;border-right:0;border-top:1px solid var(--trait)}
+  .hero-texte{bottom:250px}
+}
+@media (max-width:820px){
+  body{font-size:16px}
+  .suites,.duo,.duo.inverse,.tables-grille,.avis,.infos,.avis-tete{grid-template-columns:1fr}
+  .duo.inverse .visuel{order:0}
+  .visuel .petit{right:12px;bottom:-30px;width:38%}
+  .tables-photo{position:static}.tables-photo img{aspect-ratio:3/2}
+  .resort{grid-template-columns:1fr}
+  .faits{grid-template-columns:1fr 1fr}.faits div:nth-child(3){border-left:0}.faits div:nth-child(n+3){border-top:1px solid var(--trait)}
+  .tete{flex-direction:column;align-items:start;margin-bottom:36px}
+  .tables-liste li{grid-template-columns:1fr;gap:6px}
+  .marque{font-size:22px}
+  .aide{display:none}
+  .outil.heures button{padding:10px 12px}
+  .liste-faits li,.infos dl div{grid-template-columns:1fr;gap:2px}
+  .suite ul{columns:1}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenu" data-i="skip">Aller au contenu</a>
+
+<header>
+  <div class="haut-a">
+    <div class="langue" role="group" aria-label="Langue">
+      <button type="button" data-lang="fr" aria-pressed="true">FR</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <a class="marque" href="#" aria-label="Hasdrubal Prestige">Hasdrubal <em>Prestige</em></a>
+    <div class="droite cap">
+      <a href="tel:+21675759259">+216 75 759 259</a>
+      <a href="#infos" data-i="nav_contact">Contact</a>
+    </div>
+  </div>
+</header>
+<div class="haut-b">
+  <span class="lieu cap" data-i="lieu">Thalassa &amp; Spa, Djerba</span>
+  <nav class="cap" aria-label="Sections">
+    <a href="#suites" data-i="nav_suites">Suites</a>
+    <a href="#maquette" data-i="nav_3d">Réserver en 3D</a>
+    <a href="#thalasso" data-i="nav_thalasso">Thalasso</a>
+    <a href="#tables" data-i="nav_tables">Tables &amp; bars</a>
+    <a href="#resort" data-i="nav_resort">Le resort</a>
+    <a href="#avis" data-i="nav_avis">Avis</a>
+  </nav>
+  <a class="btn" href="#maquette" data-i="reserver">Réserver</a>
+</div>
+
+<main id="contenu">
+<section class="hero">
+  <img src="img/hero.webp" alt="" data-alt="alt_hero" fetchpriority="high">
+  <div class="hero-texte"><div class="wrap">
+    <h1 data-i="h1">Le grand calme, face à la Méditerranée</h1>
+    <p data-i="hero_p">Resort cinq étoiles de 219 suites sur la plage de Sidi Mahrez, à Djerba.</p>
+  </div></div>
+  <form class="barre" id="barre">
+    <label><span data-i="arrivee">Arrivée</span><input type="date" id="b-in" required></label>
+    <label><span data-i="depart">Départ</span><input type="date" id="b-out" required></label>
+    <label><span data-i="adultes">Adultes</span><select id="b-ad"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+    <div class="des"><span data-i="des_avant">Suites à partir de</span> <b id="des-prix">…</b></div>
+    <button class="btn" type="submit" data-i="voir_dispo">Voir les disponibilités</button>
+  </form>
+</section>
+
+<section class="bloc intro"><div class="wrap">
+  <p class="phrase" data-i="intro_phrase">Un hôtel qui allie les traditions de l'hôtellerie de luxe, le raffinement à chaque instant et une discrétion absolue.</p>
+  <p class="suite-texte" data-i="intro_p">En bord de mer, sur sa plage privée, à proximité du casino de Djerba, à dix minutes en voiture du golf 27 trous et à 18 km de l'aéroport international de Djerba-Zarzis.</p>
+  <dl class="faits">
+    <div><dt>219</dt><dd data-i="f1">suites, junior et prestige</dd></div>
+    <div><dt>11 000 m²</dt><dd data-i="f2">de thalassothérapie et de spa</dd></div>
+    <div><dt>10 500 m²</dt><dd data-i="f3">de plage privée de sable doré</dd></div>
+    <div><dt>24 h/24</dt><dd data-i="f4">une réception à votre écoute</dd></div>
+  </dl>
+</div></section>
+
+<section class="bloc" id="suites" style="padding-top:0"><div class="wrap">
+  <div class="tete">
+    <h2 data-i="suites_h">Suites</h2>
+    <p data-i="suites_p">Lumineuses et parfaitement insonorisées, les suites sont décorées pour offrir un cadre somptueux et confortable.</p>
+  </div>
+  <div class="suites">
+    <article class="suite" data-suite="36886">
+      <div class="galerie" data-galerie>
+        <img src="img/junior-1.jpg" class="vu" alt="" data-alt="alt_junior" loading="lazy">
+        <img src="img/junior-2.jpg" alt="" loading="lazy"><img src="img/junior-3.jpg" alt="" loading="lazy"><img src="img/junior-4.jpg" alt="" loading="lazy">
+      </div>
+      <h3 data-i="s1_nom">Suite Junior Vue Jardin</h3>
+      <div class="ligne-faits"><span>96 m²</span><span data-i="s1_f1">Lit king size</span><span data-i="s1_f2">Balcon, vue sur le jardin</span></div>
+      <p class="desc" data-i="s1_desc">Lumineuse et spacieuse, la suite ouvre sur le jardin. Salle de bain avec toilettes séparées, coin salon avec télévision, mini bar et coffre-fort.</p>
+      <ul data-i="s1_liste"><li>Baignoire et cabine de douche</li><li>Climatisation</li><li>Wi-Fi</li><li>Bureau et fauteuils</li></ul>
+      <div class="pied"><p class="prix"><span data-i="des_avant2">À partir de</span> <b data-prix="36886">…</b> <span data-i="la_nuit">la nuit</span></p><button class="btn ligne" type="button" data-choisir="36886" data-i="choisir">Choisir cette suite</button></div>
+    </article>
+    <article class="suite" data-suite="151462">
+      <div class="galerie" data-galerie>
+        <img src="img/famille-1.jpg" class="vu" alt="" data-alt="alt_famille" loading="lazy">
+        <img src="img/famille-2.jpg" alt="" loading="lazy"><img src="img/famille-3.jpg" alt="" loading="lazy"><img src="img/famille-4.jpg" alt="" loading="lazy">
+      </div>
+      <h3 data-i="s2_nom">Suite Familiale</h3>
+      <div class="ligne-faits"><span>96 m²</span><span data-i="s2_f1">Jusqu'à quatre lits</span><span data-i="s2_f2">Terrasse sur le jardin</span></div>
+      <p class="desc" data-i="s2_desc">Lumineuse et spacieuse, la suite familiale donne sur le jardin. Salle de bain avec toilettes séparées, mini bar et coffre-fort.</p>
+      <ul data-i="s2_liste"><li>Baignoire et douche</li><li>Climatisation</li><li>Wi-Fi</li><li>Peignoirs et télévision par satellite</li></ul>
+      <div class="pied"><p class="prix"><span data-i="des_avant2">À partir de</span> <b data-prix="151462">…</b> <span data-i="la_nuit">la nuit</span></p><button class="btn ligne" type="button" data-choisir="151462" data-i="choisir">Choisir cette suite</button></div>
+    </article>
+  </div>
+</div></section>
+
+<section class="m3d" id="maquette">
+  <div class="wrap tete">
+    <h2 data-i="m_h">Composez votre séjour sur la maquette</h2>
+    <p data-i="m_p">Faites tourner le resort, choisissez votre suite et vos dates. Les prix viennent en direct du moteur de réservation de l'hôtel.</p>
+  </div>
+  <div class="m3d-grille">
+    <div class="scene" id="scene">
+      <canvas id="toile" tabindex="0" aria-label="Maquette 3D du resort"></canvas>
+      <div class="reperes" id="reperes"></div>
+      <div class="outil vue"><button type="button" id="vue-ensemble" data-i="vue">Vue d'ensemble</button></div>
+      <p class="aide" data-i="aide">Glissez pour tourner autour du resort</p>
+      <div class="outil heures" role="group" aria-label="Lumière">
+        <button type="button" data-heure="jour" aria-pressed="false" data-i="h_jour">Jour</button>
+        <button type="button" data-heure="dore" aria-pressed="true" data-i="h_dore">Fin de journée</button>
+        <button type="button" data-heure="nuit" aria-pressed="false" data-i="h_nuit">Nuit</button>
+      </div>
+      <div class="outil zoom"><button type="button" id="zoom-moins" aria-label="Reculer">−</button><button type="button" id="zoom-plus" aria-label="Approcher">+</button></div>
+      <aside class="fiche" id="fiche" aria-live="polite">
+        <button class="fermer" type="button" id="fiche-fermer" aria-label="Fermer">×</button>
+        <img id="fiche-img" src="img/lagune.webp" alt="">
+        <div class="corps"><h3 id="fiche-titre"></h3><p id="fiche-texte"></p><div class="bas"><a class="lien" id="fiche-lien" href="#" data-i="en_savoir">En savoir plus</a></div></div>
+      </aside>
+      <p class="note3d" data-i="note3d">Maquette stylisée, emplacements indicatifs.</p>
+    </div>
+    <div class="panneau" id="panneau">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><h3 data-i="p_h">Votre séjour</h3><span class="direct"><i></i><span data-i="direct">Prix en direct</span></span></div>
+      <div class="etape">
+        <div class="titre"><b>1</b><span data-i="e1">Votre suite</span></div>
+        <div class="choix-suite">
+          <button type="button" data-suite-btn="36886" aria-pressed="false"><img src="img/junior-1.jpg" alt=""><span><strong data-i="s1_nom">Suite Junior Vue Jardin</strong><small data-i="s1_court">96 m², lit king size, balcon</small></span><em data-prix-court="36886"></em></button>
+          <button type="button" data-suite-btn="151462" aria-pressed="false"><img src="img/famille-1.jpg" alt=""><span><strong data-i="s2_nom">Suite Familiale</strong><small data-i="s2_court">96 m², jusqu'à quatre lits, terrasse</small></span><em data-prix-court="151462"></em></button>
+        </div>
+      </div>
+      <div class="etape">
+        <div class="titre"><b>2</b><span data-i="e2">Vos dates</span></div>
+        <div class="cal-tete">
+          <button type="button" id="cal-prec" aria-label="Mois précédent"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 1 3 6l5 5"/></svg></button>
+          <strong id="cal-mois"></strong>
+          <button type="button" id="cal-suiv" aria-label="Mois suivant"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="m4 1 5 5-5 5"/></svg></button>
+        </div>
+        <div class="cal" id="cal"></div>
+        <p class="cal-legende" data-i="cal_legende">Sous chaque date, le tarif le plus bas par nuit, en euros.</p>
+      </div>
+      <div class="etape">
+        <div class="pers">
+          <div class="titre" style="margin:0"><b>3</b><span data-i="e3">Adultes</span></div>
+          <div class="compteur"><button type="button" id="ad-moins" aria-label="Moins">−</button><output id="ad-n">2</output><button type="button" id="ad-plus" aria-label="Plus">+</button></div>
+        </div>
+      </div>
+      <div class="resultat" id="resultat" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="bloc" id="thalasso"><div class="wrap duo">
+  <div class="visuel"><img class="grand" src="img/thalasso-bassin.webp" alt="" data-alt="alt_thalasso" loading="lazy"><img class="petit" src="img/hammam.webp" alt="" loading="lazy"></div>
+  <div class="texte">
+    <h2 data-i="t_h">Thalassothérapie &amp; spa</h2>
+    <p data-i="t_p">Des instituts face à la Méditerranée où tout est clarté, bien-être et repos. On y retrouve le calme et l'équilibre, enveloppé par les bienfaits de l'eau de mer et du climat marin.</p>
+    <ul class="liste-faits" data-i="t_liste">
+      <li><b>11 000 m²</b><span>dont 13 unités de spa privatives de 130 m² chacune</span></li>
+      <li><b>Eau de mer</b><span>Piscines couvertes : un bassin ludique, un bassin de rééducation, un parcours phlébologique et deux jacuzzis</span></li>
+      <li><b>Soins</b><span>Hydromassage, douches sous affusion et à jet, algothérapie, 13 cabines de massage et une cabine thaï</span></li>
+      <li><b>Beauté et forme</b><span>14 cabines d'esthétique, deux hammams, saunas, salle de fitness, tisanerie et salon de coiffure</span></li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="bloc fond-ivoire" id="tables"><div class="wrap">
+  <div class="tete">
+    <h2 data-i="ta_h">Tables &amp; bars</h2>
+    <p data-i="ta_p">Neuf adresses, du petit-déjeuner face à la mer au dernier verre de la nuit. Tenue correcte exigée.</p>
+  </div>
+  <div class="tables-grille">
+    <div class="tables-photo"><img src="img/resto-terrasse.webp" alt="" data-alt="alt_tables" loading="lazy"></div>
+    <ul class="tables-liste" data-i="ta_liste">
+      <li><div><h3>L'Odalye</h3><small>Gastronomique</small></div><p>Dans une ambiance élégante et chaleureuse, le chef fait découvrir une cuisine gastronomique raffinée.</p></li>
+      <li><div><h3>Le Riviera</h3><small>À la carte</small></div><p>Les saveurs de la cuisine méditerranéenne, dans un cadre merveilleusement décoré.</p></li>
+      <li><div><h3>L'Hambra</h3><small>Cuisine tunisienne</small></div><p>Les délices de la cuisine traditionnelle tunisienne, dans un décor qui révèle les charmes de l'Orient.</p></li>
+      <li><div><h3>Le Mistral</h3><small>Déjeuner</small></div><p>Une cuisine moderne et variée, dans une ambiance décontractée.</p></li>
+      <li><div><h3>Le Tamaris</h3><small>Petit-déjeuner</small></div><p>Le buffet du matin, pour bien commencer la journée.</p></li>
+      <li><div><h3>Le Café Maure</h3><small>Thé et café</small></div><p>Le thé à la menthe et le café turc, dans le cadre typique du café maure.</p></li>
+      <li><div><h3>Le Lobby Bar</h3><small>Hall principal</small></div><p>Un grand choix de boissons et de cocktails.</p></li>
+      <li><div><h3>Le Laguna Pool Bar</h3><small>Bord de piscine</small></div><p>Boissons, jus de fruits et cocktails au bord de l'eau.</p></li>
+      <li><div><h3>Le Flamingo Bar</h3><small>Bar de nuit</small></div><p>Une ambiance intime et des cocktails chics.</p></li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="bloc" id="resort"><div class="wrap">
+  <div class="tete">
+    <h2 data-i="r_h">Le resort</h2>
+    <p data-i="r_p">Une escapade au cœur d'un cadre prestigieux en bord de mer, entre bassins, plage privée et jardins.</p>
+  </div>
+  <div class="resort" data-i="r_grille">
+    <article><img src="img/piscine.webp" alt="Bassin lagune" loading="lazy"><h3>Piscines</h3><p>Trois bassins extérieurs, d'eau de mer, d'eau douce et d'eau thermale ferrugineuse, un bassin d'eau thermale décantée et une piscine intérieure d'eau douce.</p></article>
+    <article><img src="img/plage.webp" alt="Plage privée" loading="lazy"><h3>Plage privée</h3><p>Sable doré, accès direct et vue sur la mer. 70 transats, 30 parasols et un service de serviettes.</p></article>
+    <article><img src="img/cascade.webp" alt="Jardins et cascade" loading="lazy"><h3>Sport et détente</h3><p>Deux courts de tennis en tartan, une salle de fitness spacieuse et un salon de bridge.</p></article>
+    <article><img src="img/hall.webp" alt="Hall" loading="lazy"><h3>Accueil</h3><p>Une réception ouverte jour et nuit. Arrivée à partir de 14 h, départ jusqu'à 12 h.</p></article>
+    <article><img src="img/conference.webp" alt="Salle de conférence" loading="lazy"><h3>Séminaires</h3><p>Salles de conférence équipées : écran, projecteur, sonorisation et Wi-Fi.</p></article>
+    <article><img src="img/entree.webp" alt="Entrée de l'hôtel" loading="lazy"><h3>Aux alentours</h3><p>Le casino de Djerba à proximité, le golf 27 trous à dix minutes en voiture, l'aéroport à 18 km.</p></article>
+  </div>
+</div></section>
+
+<section class="bloc fond-ivoire" id="avis"><div class="wrap avis-tete">
+  <div>
+    <p class="note"><span id="note-val">8,4</span><small>/10</small></p>
+    <p class="note-sous"><span id="note-nb">1 910</span> <span data-i="av_sous">avis de voyageurs vérifiés, toutes plateformes confondues.</span></p>
+  </div>
+  <div>
+    <h2 data-i="av_h">Ce que disent nos hôtes</h2>
+    <div class="avis" style="margin-top:34px" data-i="av_liste">
+      <blockquote><p>« Le confort, le silence, la bienveillance du personnel. »</p><footer>Catherine G., Booking.com, novembre 2026</footer></blockquote>
+      <blockquote><p>« Nous étions venus chercher le calme et le bien-être, tout était au rendez-vous. »</p><footer>Voyageur TripAdvisor, octobre 2026</footer></blockquote>
+      <blockquote><p>« Cliente fidèle depuis 2018, je viens de passer quinze jours de repos total, une déconnexion bénéfique. »</p><footer>Mireille B., TripAdvisor, octobre 2026</footer></blockquote>
+      <blockquote><p>« L'hôtel est superbe, ma suite était magnifique, et surtout le personnel est attentionné et adorable. »</p><footer>Léa R., Google, novembre 2026</footer></blockquote>
+    </div>
+  </div>
+</div></section>
+
+<section class="bloc" id="infos"><div class="wrap infos">
+  <img src="img/entree.webp" alt="" data-alt="alt_entree" loading="lazy">
+  <div>
+    <h2 data-i="i_h">Nous rejoindre</h2>
+    <dl data-i="i_liste">
+      <div><dt>Adresse</dt><dd>1, plage Sidi Mahrez, BP 120, Triffa, 4180 Djerba, Tunisie</dd></div>
+      <div><dt>Réception</dt><dd>+216 75 759 259, jour et nuit</dd></div>
+      <div><dt>Courriel</dt><dd>prestige@hasdrubal-thalassa.com</dd></div>
+      <div><dt>Aéroport</dt><dd>Djerba-Zarzis, à 18 km</dd></div>
+      <div><dt>Taxe de séjour</dt><dd>Environ 12 dinars (4 €) par nuit et par adulte pour les visiteurs étrangers, réglée sur place. Exonération avant 12 ans.</dd></div>
+    </dl>
+    <div class="actions">
+      <a class="btn" href="#maquette" data-i="reserver">Réserver</a>
+      <a class="lien" href="https://www.google.com/maps/search/?api=1&query=33.859804,10.8978484" target="_blank" rel="noopener" data-i="carte">Voir sur la carte</a>
+      <a class="lien" href="mailto:prestige@hasdrubal-thalassa.com" data-i="ecrire">Écrire à l'hôtel</a>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<footer class="bas"><div class="wrap">
+  <div class="rang">
+    <a class="marque" href="#">Hasdrubal <em>Prestige</em></a>
+    <p class="coord">1, plage Sidi Mahrez, Triffa, Djerba<br><a href="tel:+21675759259">+216 75 759 259</a><br><a href="mailto:prestige@hasdrubal-thalassa.com">prestige@hasdrubal-thalassa.com</a></p>
+  </div>
+  <p class="mention" data-i="mention">Maquette de démonstration préparée par Vigie pour l'Hasdrubal Prestige Thalassa &amp; Spa Djerba. Ce n'est pas le site officiel de l'hôtel. Photos et informations reprises de hasdrubalprestige.tn ; prix et disponibilités lus en direct sur le moteur de réservation de l'hôtel.</p>
+</div></footer>
+
+<dialog class="resa" id="resa">
+  <div class="entete"><strong data-i="d_titre">Finaliser la réservation</strong><div><a class="lien" id="resa-lien" href="#" target="_blank" rel="noopener" data-i="d_ouvrir">Ouvrir sur le site officiel</a><button class="lien" type="button" id="resa-fermer" data-i="fermer">Fermer</button></div></div>
+  <iframe id="resa-cadre" title="Réservation" loading="lazy"></iframe>
+</dialog>
+
+<script src="js/app.js" defer></script>
+<script type="module" src="js/maquette.js"></script>
+</body>
+</html>
