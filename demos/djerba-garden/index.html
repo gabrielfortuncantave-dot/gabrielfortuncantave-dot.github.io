@@ -1,0 +1,828 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Djerba Garden, hôtel club à Aghir, Djerba</title>
+<meta name="description" content="Hôtel club 3 étoiles à Aghir, sur l'île de Djerba. Un jardin de 5,5 hectares, trois piscines avec toboggans, un spa, et la plage à deux minutes à pied.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#10315F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --chaux:#FBF6EA;      /* murs blanchis à la chaux */
+  --chaux-ombre:#EFE6D2;
+  --encre:#10315F;      /* bleu des volets, en plus profond */
+  --cobalt:#2B5FAE;
+  --piscine:#19B3D6;
+  --toboggan:#F6C21B;   /* jaune des toboggans */
+  --palme:#B9D532;      /* vert des garde-corps */
+  --nuit:#0B1638;
+  --titre:"Bricolage Grotesque", "Arial Narrow", sans-serif;
+  --texte:"Onest", system-ui, sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:#79B4E6;color:var(--encre);font-family:var(--texte);font-size:17px;line-height:1.55}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--titre);font-variation-settings:"wdth" 80;font-weight:800;letter-spacing:-.025em;line-height:.95;margin:0}
+p{margin:0}
+:focus-visible{outline:3px solid var(--toboggan);outline-offset:3px;border-radius:6px}
+
+/* scène */
+#scene{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0;opacity:0;transition:opacity 1.2s ease}
+.pret #scene{opacity:1}
+.sans-3d #scene{display:none}
+.sans-3d #jour{background:linear-gradient(rgba(16,49,95,.25),rgba(16,49,95,.25)),url(photos/toboggans.jpg) center/cover fixed}
+
+/* bandeau */
+.bandeau{position:fixed;z-index:20;top:14px;left:50%;transform:translateX(-50%);width:min(1180px,calc(100% - 28px));display:flex;align-items:center;gap:28px;padding:9px 9px 9px 22px;background:rgba(251,246,234,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:999px}
+.marque{font-family:var(--titre);font-variation-settings:"wdth" 80;font-weight:800;font-size:21px;letter-spacing:-.02em;text-decoration:none;margin-right:auto;white-space:nowrap}
+.bandeau nav{display:flex;gap:24px}
+.bandeau nav a{text-decoration:none;font-weight:500;font-size:15px}
+.bandeau nav a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.bouton{display:inline-block;background:var(--toboggan);color:var(--encre);font-weight:600;font-size:15px;text-decoration:none;padding:12px 20px;border-radius:999px;border:0;cursor:pointer;font-family:var(--texte);transition:transform .15s ease, background .15s ease}
+.bouton:hover{background:#FFD23F;transform:translateY(-1px)}
+.bouton:active{transform:translateY(0)}
+
+/* la journée */
+#jour{position:relative;z-index:1}
+.moment{min-height:100vh;min-height:100svh;display:grid;align-items:center;padding:110px clamp(20px,6vw,96px) 90px}
+.moment.droite .carte{justify-self:end}
+.accueil{align-items:start;padding-top:clamp(120px,17vh,190px)}
+.accueil h1{font-size:clamp(64px,12.5vw,196px);line-height:.82;letter-spacing:-.02em;font-variation-settings:"wdth" 78;color:var(--encre)}
+.accueil .chapo{max-width:23em;margin-top:clamp(20px,3vh,34px);font-size:clamp(17px,1.5vw,21px);line-height:1.45;font-weight:500}
+.accueil .actions{display:flex;flex-wrap:wrap;align-items:center;gap:22px;margin-top:26px}
+.lien{font-weight:600;text-underline-offset:5px;text-decoration-thickness:2px}
+
+/* cartes en arche, comme les fenêtres des bâtiments */
+.carte{width:min(380px,100%);background:var(--chaux);border-radius:190px 190px 18px 18px;padding:74px 34px 36px;text-align:center;box-shadow:0 30px 60px -30px rgba(11,22,56,.55)}
+.carte .h{font-family:var(--titre);font-variation-settings:"wdth" 80;font-weight:700;font-size:19px;color:var(--cobalt);font-feature-settings:"tnum"}
+.carte h2{font-size:clamp(30px,3.1vw,40px);margin:10px 0 14px}
+.carte p{font-size:16px}
+.carte .bouton{margin-top:20px}
+
+/* horloge */
+#horloge{position:fixed;z-index:15;left:clamp(14px,2.4vw,34px);bottom:clamp(14px,2.4vw,30px);display:flex;align-items:center;gap:12px;padding:10px 18px 10px 12px;background:rgba(251,246,234,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:999px;transition:opacity .4s ease, transform .4s ease}
+#horloge.cachee{opacity:0;transform:translateY(16px);pointer-events:none}
+#horloge svg{width:74px;height:40px;overflow:visible}
+#heure{font-family:var(--titre);font-variation-settings:"wdth" 80;font-weight:800;font-size:24px;letter-spacing:-.02em;font-feature-settings:"tnum";min-width:4.2em}
+.sans-3d #horloge{display:none}
+
+/* sections pleines */
+.plein{position:relative;z-index:2;padding:clamp(72px,10vw,140px) clamp(20px,6vw,96px)}
+.dedans{max-width:1180px;margin:0 auto}
+.plein h2{font-size:clamp(40px,6vw,84px);max-width:11em}
+.chaux{background:var(--chaux)}
+.bleu{background:var(--encre);color:var(--chaux)}
+
+.chambres .grille{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(28px,5vw,72px);align-items:end;margin-top:clamp(36px,5vw,64px)}
+.chambres figure{margin:0}
+.chambres figure img{width:100%;aspect-ratio:4/3.3;object-fit:cover;object-position:35% 60%;border-radius:260px 260px 18px 18px}
+.types{list-style:none;margin:0;padding:0}
+.types li{display:grid;grid-template-columns:auto 1fr;column-gap:22px;align-items:baseline;padding:22px 0;border-top:2px solid var(--encre)}
+.types li:last-child{border-bottom:2px solid var(--encre)}
+.types .n{font-family:var(--titre);font-variation-settings:"wdth" 78;font-weight:800;font-size:clamp(44px,5vw,68px);line-height:.85;letter-spacing:-.04em;color:var(--cobalt);min-width:2.2ch;font-feature-settings:"tnum"}
+.types h3{font-size:24px}
+.types p{grid-column:2;margin-top:6px;font-size:16px;max-width:30em}
+.note{margin-top:22px;font-size:15px;max-width:34em}
+
+.galerie h2{color:var(--chaux)}
+.mosaique{display:grid;grid-template-columns:repeat(12,1fr);gap:14px;margin-top:clamp(36px,5vw,64px)}
+.mosaique figure{margin:0;position:relative;overflow:hidden;border-radius:16px;background:#0B1F45}
+.mosaique img{width:100%;height:100%;object-fit:cover}
+.mosaique figcaption{position:absolute;left:12px;bottom:12px;background:var(--chaux);color:var(--encre);font-size:14px;font-weight:500;padding:6px 12px;border-radius:999px}
+.mosaique .a{grid-column:span 8;aspect-ratio:16/10.4}
+.mosaique .b{grid-column:span 4}
+.mosaique .c{grid-column:span 4;aspect-ratio:4/3}
+.mosaique .d{grid-column:span 6;aspect-ratio:16/9.6}
+
+.surplace dl{display:grid;grid-template-columns:repeat(2,1fr);gap:0 clamp(28px,5vw,72px);margin:clamp(36px,5vw,64px) 0 0}
+.surplace dl>div{padding:22px 0;border-top:2px solid var(--encre)}
+.surplace dt{font-family:var(--titre);font-variation-settings:"wdth" 80;font-weight:800;font-size:26px;letter-spacing:-.02em}
+.surplace dd{margin:6px 0 0;max-width:32em}
+
+.acces .grille{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);margin-top:clamp(36px,5vw,64px);align-items:start}
+.distances{list-style:none;margin:0;padding:0}
+.distances li{display:flex;justify-content:space-between;gap:20px;align-items:baseline;padding:16px 0;border-top:2px solid rgba(251,246,234,.35);font-size:18px}
+.distances li:last-child{border-bottom:2px solid rgba(251,246,234,.35)}
+.distances b{font-family:var(--titre);font-variation-settings:"wdth" 80;font-weight:800;font-size:26px;white-space:nowrap;color:var(--toboggan)}
+.adresse{font-size:18px}
+.adresse a.bouton{margin-top:22px}
+
+.demande .grille{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,5vw,72px);margin-top:clamp(36px,5vw,64px);align-items:start}
+.demande .tel{font-family:var(--titre);font-variation-settings:"wdth" 80;font-weight:800;font-size:clamp(30px,3.4vw,44px);letter-spacing:-.02em;text-decoration:none;display:inline-block;margin-top:14px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+label.large{grid-column:1/-1}
+input,select,textarea{font:inherit;font-weight:400;font-size:16px;color:var(--encre);background:#fff;border:2px solid var(--encre);border-radius:12px;padding:12px 14px;width:100%}
+textarea{min-height:96px;resize:vertical}
+form .bas{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+#etat{font-size:15px;font-weight:500;min-height:1.5em}
+#etat.erreur{color:#B3261E}
+
+footer{position:relative;z-index:2;background:var(--nuit);color:rgba(251,246,234,.8);padding:34px clamp(20px,6vw,96px);font-size:14px}
+footer .dedans{display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between}
+footer strong{font-family:var(--titre);font-variation-settings:"wdth" 80;font-weight:800;font-size:18px;color:var(--chaux)}
+
+@media (max-width:860px){
+  body{font-size:16px}
+  .bandeau nav{display:none}
+  .bandeau{padding-left:18px}
+  .moment{align-items:end;padding:96px 16px 96px}
+  .moment.droite .carte,.carte{justify-self:center}
+  .carte{border-radius:150px 150px 18px 18px;padding:54px 24px 26px;width:min(340px,100%)}
+  .accueil{align-items:start;padding-top:104px}
+  .accueil h1{font-size:19.5vw}
+  .plein{padding-top:104px}
+  .chambres figure img{aspect-ratio:1;border-radius:160px 160px 18px 18px}
+  .chambres .grille,.acces .grille,.demande .grille{grid-template-columns:1fr}
+  .surplace dl{grid-template-columns:1fr}
+  .mosaique{grid-template-columns:1fr 1fr}
+  .mosaique .a,.mosaique .d{grid-column:1/-1}
+  .mosaique .b,.mosaique .c{grid-column:span 1;aspect-ratio:1}
+  .mosaique figcaption{font-size:12px;left:8px;bottom:8px;padding:5px 9px}
+  form{grid-template-columns:1fr}
+  #horloge svg{width:56px;height:30px}
+  #heure{font-size:19px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  #scene,#horloge,.bouton{transition:none}
+}
+</style>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+
+<canvas id="scene" aria-hidden="true"></canvas>
+
+<header class="bandeau">
+  <a class="marque" href="#accueil">Djerba Garden</a>
+  <nav aria-label="Sections">
+    <a href="#chambres">Chambres</a>
+    <a href="#galerie">Photos</a>
+    <a href="#surplace">Sur place</a>
+    <a href="#acces">Accès</a>
+  </nav>
+  <a class="bouton" href="#demande">Demander un séjour</a>
+</header>
+
+<div id="horloge" aria-hidden="true">
+  <svg viewBox="0 0 74 40">
+    <path d="M5 36 A32 32 0 0 1 69 36" fill="none" stroke="#10315F" stroke-opacity=".25" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="1 7"/>
+    <circle id="astre" cx="5" cy="36" r="7" fill="#F6C21B"/>
+  </svg>
+  <span id="heure">07 h 00</span>
+</div>
+
+<main>
+  <div id="jour">
+    <section class="moment accueil" id="accueil" data-h="7">
+      <div>
+        <h1>Djerba<br>Garden</h1>
+        <p class="chapo">Hôtel club 3 étoiles à Aghir, sur l'île de Djerba. Un jardin de 5,5 hectares, trois piscines, et la plage à deux minutes à pied.</p>
+        <div class="actions">
+          <a class="bouton" href="#demande">Demander un séjour</a>
+          <a class="lien" href="#matin">Passer une journée ici</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="moment droite" id="matin" data-h="9">
+      <div class="carte">
+        <div class="h">09 h 00</div>
+        <h2>Le jardin se réveille</h2>
+        <p>375 chambres dans cinq bâtiments de trois étages, au milieu des palmiers. Chacune a sa climatisation, sa salle de bains, et une vue sur les jardins, les piscines ou la mer.</p>
+      </div>
+    </section>
+
+    <section class="moment" data-h="11.5">
+      <div class="carte">
+        <div class="h">11 h 30</div>
+        <h2>L'heure des toboggans</h2>
+        <p>Une grande piscine à toboggans, la piscine Dolphin et ses pistes de glisse, un mini-club pour les plus jeunes. Les parents surveillent depuis la paillote posée au milieu de l'eau.</p>
+      </div>
+    </section>
+
+    <section class="moment droite" data-h="14">
+      <div class="carte">
+        <div class="h">14 h 00</div>
+        <h2>Deux minutes, et c'est la mer</h2>
+        <p>La plage de sable blanc d'Aghir est au bout du chemin. On y va à pied, serviette sur l'épaule.</p>
+      </div>
+    </section>
+
+    <section class="moment" data-h="17.5">
+      <div class="carte">
+        <div class="h">17 h 30</div>
+        <h2>Le temps ralentit au spa</h2>
+        <p>Hammam, sauna, jacuzzi, massages et hydrothérapie. En hiver, la piscine intérieure est chauffée.</p>
+      </div>
+    </section>
+
+    <section class="moment droite" data-h="20">
+      <div class="carte">
+        <div class="h">20 h 00</div>
+        <h2>À table</h2>
+        <p>Le restaurant Medina sert le dîner dans une salle de 500 places. Dehors, le GymTonic Grill en dresse 80 en plein air.</p>
+      </div>
+    </section>
+
+    <section class="moment" data-h="22">
+      <div class="carte">
+        <div class="h">22 h 00</div>
+        <h2>La soirée commence</h2>
+        <p>Animations le soir, plusieurs bars ouverts, les piscines qui s'allument. Demain, on recommence.</p>
+        <a class="bouton" href="#demande">Demander un séjour</a>
+      </div>
+    </section>
+  </div>
+
+  <section class="plein chaux chambres" id="chambres">
+    <div class="dedans">
+      <h2>375 chambres, trois façons de s'installer</h2>
+      <div class="grille">
+        <figure><img src="photos/paillote.jpg" alt="Un bâtiment de chambres blanc à coupoles et volets bleus, devant la piscine et sa paillote" loading="lazy" width="1800" height="1350"></figure>
+        <div>
+          <ul class="types">
+            <li><span class="n">305</span><h3>Chambres standard</h3><p>Climatisation, salle de bains privative, vue sur les jardins, les piscines ou la mer.</p></li>
+            <li><span class="n">40</span><h3>Chambres familiales</h3><p>Plus de place pour partir avec les enfants.</p></li>
+            <li><span class="n">30</span><h3>Suites</h3><p>Le plus grand format de l'hôtel.</p></li>
+          </ul>
+          <p class="note">Les chambres sont réparties dans cinq bâtiments de trois étages. Dites-nous vos dates et la composition de la famille, nous vous proposons la chambre qui convient.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="plein bleu galerie" id="galerie">
+    <div class="dedans">
+      <h2>L'hôtel, en vrai</h2>
+      <div class="mosaique">
+        <figure class="a"><img src="photos/toboggans.jpg" alt="Toboggans colorés devant un bâtiment blanc à coupoles" loading="lazy"><figcaption>Les toboggans</figcaption></figure>
+        <figure class="b"><img src="photos/entree.jpg" alt="Entrée de l'hôtel, façade claire et coupole bleue derrière les palmiers" loading="lazy"><figcaption>L'entrée</figcaption></figure>
+        <figure class="c"><img src="photos/interieure.jpg" alt="Piscine intérieure entourée de murs blancs et de plantes" loading="lazy"><figcaption>La piscine intérieure</figcaption></figure>
+        <figure class="c"><img src="photos/glisse.jpg" alt="Pistes de glisse jaunes et vertes arrivant dans le bassin" loading="lazy"><figcaption>Les pistes de glisse</figcaption></figure>
+        <figure class="c"><img src="photos/salon-nuit.jpg" alt="Salon extérieur sous un toit de palmes, éclairé la nuit" loading="lazy"><figcaption>Un salon sous les palmes</figcaption></figure>
+        <figure class="d"><img src="photos/aquapark.jpg" alt="Vue d'ensemble du parc aquatique, bassin bleu, toboggans et palmiers" loading="lazy"><figcaption>Le parc aquatique</figcaption></figure>
+        <figure class="d"><img src="photos/nuit.jpg" alt="La piscine éclairée à la tombée de la nuit" loading="lazy"><figcaption>La piscine, le soir</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="plein chaux surplace" id="surplace">
+    <div class="dedans">
+      <h2>Tout est sur place</h2>
+      <dl>
+        <div><dt>Trois piscines</dt><dd>Une grande piscine avec toboggans, la piscine Dolphin avec ses pistes de glisse, et une piscine intérieure chauffée en hiver.</dd></div>
+        <div><dt>Deux restaurants</dt><dd>Le Medina, restaurant principal de 500 places, et le GymTonic Grill, 80 places en extérieur. Plusieurs bars dans l'hôtel.</dd></div>
+        <div><dt>Le spa</dt><dd>Hammam, sauna, jacuzzi, massages, soins et hydrothérapie.</dd></div>
+        <div><dt>Les enfants</dt><dd>Mini-club, jeux, et un service de baby-sitting.</dd></div>
+        <div><dt>Le sport</dt><dd>Deux courts de tennis, un terrain de basket, et des animations en journée comme en soirée.</dd></div>
+        <div><dt>Groupes et séminaires</dt><dd>Une salle de conférence et un auditorium de 250 places.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="plein bleu acces" id="acces">
+    <div class="dedans">
+      <h2>Aghir, au sud-est de l'île</h2>
+      <div class="grille">
+        <ul class="distances">
+          <li><span>La plage</span><b>2 min à pied</b></li>
+          <li><span>Midoun</span><b>6 km</b></li>
+          <li><span>Houmt Souk</span><b>10 km</b></li>
+          <li><span>Aéroport de Djerba-Zarzis</span><b>29 km</b></li>
+        </ul>
+        <div class="adresse">
+          <p>Djerba Garden<br>Zone touristique d'Aghir<br>Midoun, île de Djerba, Tunisie</p>
+          <p style="margin-top:14px">Depuis l'aéroport, comptez environ 30 minutes en voiture.</p>
+          <a class="bouton" href="https://www.google.com/maps/search/?api=1&query=Djerba+Garden+Aghir+Djerba" target="_blank" rel="noopener">Ouvrir dans Google Maps</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="plein chaux demande" id="demande">
+    <div class="dedans">
+      <h2>Demander un séjour</h2>
+      <div class="grille">
+        <div>
+          <p>Indiquez vos dates et qui voyage. La réception vous répond avec les disponibilités et le tarif.</p>
+          <a class="tel" href="tel:+21690277313">+216 90 277 313</a>
+          <p style="margin-top:6px;font-size:15px">Vous pouvez aussi appeler directement.</p>
+        </div>
+        <form id="formulaire" novalidate>
+          <label>Arrivée<input type="date" name="arrivee" required></label>
+          <label>Départ<input type="date" name="depart" required></label>
+          <label>Adultes<select name="adultes"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+          <label>Enfants<select name="enfants"><option selected>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+          <label class="large">Chambre<select name="chambre"><option>Chambre standard</option><option>Chambre familiale</option><option>Suite</option><option>Je ne sais pas encore</option></select></label>
+          <label class="large">Votre nom<input type="text" name="nom" autocomplete="name" required></label>
+          <label class="large">Un mot pour la réception (facultatif)<textarea name="message"></textarea></label>
+          <div class="bas">
+            <button class="bouton" type="submit">Envoyer la demande sur WhatsApp</button>
+            <span id="etat" role="status"></span>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="dedans">
+    <span><strong>Djerba Garden</strong> &nbsp; Zone touristique d'Aghir, Midoun, Djerba</span>
+    <span>Maquette de site proposée à l'hôtel. Photos et informations issues de ses fiches publiques.</span>
+  </div>
+</footer>
+
+<script>
+/* formulaire : prépare un message WhatsApp, rien n'est envoyé sans l'utilisateur */
+(function(){
+  const f=document.getElementById('formulaire'), etat=document.getElementById('etat');
+  const jour=d=>new Date(d+'T00:00').toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});
+  f.addEventListener('submit',e=>{
+    e.preventDefault();
+    const d=Object.fromEntries(new FormData(f));
+    etat.className='';
+    if(!d.arrivee||!d.depart){etat.className='erreur';etat.textContent='Choisissez une date d\'arrivée et une date de départ.';return}
+    if(d.depart<=d.arrivee){etat.className='erreur';etat.textContent='La date de départ doit être après la date d\'arrivée.';return}
+    if(!d.nom.trim()){etat.className='erreur';etat.textContent='Indiquez votre nom pour que la réception puisse vous répondre.';return}
+    const t=['Bonjour, je souhaite séjourner au Djerba Garden.','Arrivée : '+jour(d.arrivee),'Départ : '+jour(d.depart),'Voyageurs : '+d.adultes+' adulte(s), '+d.enfants+' enfant(s)','Chambre : '+d.chambre,'Nom : '+d.nom.trim()];
+    if(d.message.trim())t.push(d.message.trim());
+    window.open('https://wa.me/21690277313?text='+encodeURIComponent(t.join('\n')),'_blank','noopener');
+    etat.textContent='WhatsApp s\'ouvre avec votre demande. Il reste à appuyer sur Envoyer.';
+  });
+})();
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+
+const canvas = document.getElementById('scene');
+const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }); }
+catch (e) { document.documentElement.classList.add('sans-3d'); }
+
+if (renderer) {
+  /* ---------- outils ---------- */
+  let graine = 20260412;
+  const rnd = () => { graine |= 0; graine = graine + 0x6D2B79F5 | 0; let t = Math.imul(graine ^ graine >>> 15, 1 | graine); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const V = (x, y, z) => new THREE.Vector3(x, y, z);
+  const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), E = new THREE.Euler();
+  const C = { mur: 0xFBF6EA, murOmbre: 0xE9DFC8, cobalt: 0x2B5FAE, sable: 0xF1DDB4, dalle: 0xF0D2AC, gazon: 0x86BC4E, gazon2: 0x6FA843, chaume: 0xCBA868, chaume2: 0xA8854C, tronc: 0x9A7B56, lime: 0xB9D532, pont: 0x9E3B33, jaune: 0xF6C21B, vert: 0x8BCB3F, orange: 0xF08A24, bleu: 0x2D7FD3, rouge: 0xD8443A, court: 0xC7673F, margelle: 0xF6E8CF, socle: 0xC9A77D, socle2: 0xB08C62, blanc: 0xFFFFFF, coupole: 0x4FA3D9, merFond: 0x1A6FB0 };
+
+  let lot = [];
+  function put(geo, couleur, x = 0, y = 0, z = 0, ry = 0, rx = 0, rz = 0, s = 1) {
+    const g = geo.index ? geo.toNonIndexed() : geo.clone();
+    for (const k of Object.keys(g.attributes)) if (!['position', 'normal', 'uv'].includes(k)) g.deleteAttribute(k);
+    const n = g.attributes.position.count;
+    if (!g.attributes.uv) g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(n * 2), 2));
+    if (!g.attributes.normal) g.computeVertexNormals();
+    M.compose(V(x, y, z), Q.setFromEuler(E.set(rx, ry, rz, 'YXZ')), typeof s === 'number' ? V(s, s, s) : s);
+    g.applyMatrix4(M);
+    const c = new THREE.Color(couleur), a = new Float32Array(n * 3);
+    for (let i = 0; i < n; i++) { a[i * 3] = c.r; a[i * 3 + 1] = c.g; a[i * 3 + 2] = c.b; }
+    g.setAttribute('color', new THREE.BufferAttribute(a, 3));
+    lot.push(g);
+  }
+  const BOX = new THREE.BoxGeometry(1, 1, 1);
+  const box = (c, x, y, z, sx, sy, sz, ry = 0, rx = 0, rz = 0) => put(BOX, c, x, y, z, ry, rx, rz, V(sx, sy, sz));
+  const cyl = (c, x, y, z, r1, r2, h, seg = 12) => put(new THREE.CylinderGeometry(r1, r2, h, seg), c, x, y, z);
+  const cone = (c, x, y, z, r, h, seg = 14) => put(new THREE.ConeGeometry(r, h, seg), c, x, y, z);
+  const boule = (c, x, y, z, r, seg = 10) => put(new THREE.SphereGeometry(r, seg, Math.max(6, seg - 2)), c, x, y, z);
+  const dome = (c, x, y, z, r) => put(new THREE.SphereGeometry(r, 22, 12, 0, Math.PI * 2, 0, Math.PI / 2), c, x, y, z);
+  const repere = (cx, cz, ry) => { const c = Math.cos(ry), s = Math.sin(ry); return (lx, lz) => [cx + lx * c + lz * s, cz - lx * s + lz * c]; };
+
+  /* formes libres (piscines, pelouses) */
+  function contour(cx, cz, a, b, p1, p2, k = 1) {
+    const r = t => 1 + 0.13 * Math.sin(2 * t + p1) + 0.07 * Math.sin(3 * t + p2);
+    const pts = [];
+    for (let i = 0; i < 72; i++) { const t = i / 72 * Math.PI * 2; pts.push(new THREE.Vector2(cx + a * k * r(t) * Math.cos(t), -(cz + b * k * r(t) * Math.sin(t)))); }
+    return { pts, r, cx, cz, a, b };
+  }
+  function nappe(ct, y) { const g = new THREE.ShapeGeometry(new THREE.Shape(ct.pts)); g.rotateX(-Math.PI / 2); g.translate(0, y, 0); return g; }
+  const dedans = (ct, x, z, marge = 1) => { const u = (x - ct.cx) / ct.a, v = (z - ct.cz) / ct.b; return Math.hypot(u, v) < ct.r(Math.atan2(v, u)) * marge; };
+
+  /* ---------- le terrain ---------- */
+  box(C.socle2, 0, -2.3, -1, 104, 3, 82);              // socle de la maquette
+  box(C.socle, 0, -0.75, -1, 104, 0.12, 82);
+  box(C.dalle, 0, -0.4, -12.15, 104, 0.8, 59.7);       // zone de l'hôtel
+  box(C.sable, 0, -0.4, 19.35, 104, 0.8, 3.3);         // dune
+  { // plage en pente
+    const s = new THREE.Shape([new THREE.Vector2(21, 0), new THREE.Vector2(31.4, -0.8), new THREE.Vector2(21, -0.8)]);
+    const g = new THREE.ExtrudeGeometry(s, { depth: 104, bevelEnabled: false });
+    g.rotateY(-Math.PI / 2); g.translate(52, 0, 0);
+    put(g, C.sable);
+  }
+  box(C.merFond, 0, -0.56, 32.5, 104, 0.5, 15);         // volume d'eau, côté mer
+
+  const bassin = contour(-8, -6, 16, 8.6, 0.6, 1.9);
+  const splash = contour(20.5, 2.5, 8.2, 6.2, 2.1, 0.4);
+  const dolphin = contour(13.5, 12, 5.2, 3.1, 1.2, 2.6);
+  const bassins = [bassin, splash, dolphin];
+  for (const b of bassins) put(nappe(contour(b.cx, b.cz, b.a, b.b, ...phase(b), 1.09), 0.03), C.margelle);
+  function phase(b) { return b === bassin ? [0.6, 1.9] : b === splash ? [2.1, 0.4] : [1.2, 2.6]; }
+
+  const pelouses = [[-30, -8, 6, 9, 0, 1], [-28, 14, 5, 3, 1, 2], [4, -22, 30, 3.2, 2, 0], [30, -24, 5, 3, 0, 3], [-2, 10, 9, 4.5, 3, 1], [33, 12, 3.5, 4.5, 1, 1], [-44, -30, 6, 9, 2, 2], [44, -30, 6, 9, 0, 0], [-10, -37, 5, 3, 1, 3], [8, 15, 4, 2, 2, 1]];
+  pelouses.forEach((p, i) => put(nappe(contour(...p), 0.012 + i * 0.0008), i % 2 ? C.gazon2 : C.gazon));
+
+  /* ---------- bâtiments ---------- */
+  const fenetresAllumees = [];
+  const ARCHE = new THREE.CircleGeometry(0.425, 12, 0, Math.PI);
+  const zones = []; // emprises au sol, pour ne rien planter dedans
+  function batiment(cx, cz, len, dep, etages, ry, { accent = false, domes = 2 } = {}) {
+    const F = repere(cx, cz, ry), fh = 1.7, H = etages * fh;
+    zones.push([cx, cz, len + 3, dep + 3, ry]);
+    box(C.mur, cx, H / 2, cz, len, H, dep, ry);
+    box(C.murOmbre, cx, 0.15, cz, len + 0.3, 0.3, dep + 0.3, ry);
+    const bays = Math.floor((len - 1.6) / 2.1), x0 = -(bays - 1) * 2.1 / 2;
+    for (let f = 0; f < etages; f++) {
+      const y = f * fh;
+      for (const cote of [1, -1]) {
+        const rot = ry + (cote === 1 ? 0 : Math.PI);
+        if (f > 0) {
+          let [x, z] = F(0, cote * (dep / 2 + 0.3)); box(C.mur, x, y + 0.05, z, len - 0.4, 0.1, 0.6, ry);
+          [x, z] = F(0, cote * (dep / 2 + 0.57)); box(C.mur, x, y + 0.36, z, len - 0.4, 0.52, 0.07, ry);
+        }
+        for (let b = 0; b < bays; b++) {
+          const lx = x0 + b * 2.1;
+          let [x, z] = F(lx, cote * (dep / 2 + 0.03));
+          if (rnd() < 0.55) fenetresAllumees.push([x, y + 0.78, z, ry]); else box(C.cobalt, x, y + 0.78, z, 0.85, 1.0, 0.06, ry);
+          [x, z] = F(lx, cote * (dep / 2 + 0.035));
+          put(ARCHE, C.cobalt, x, y + 1.28, z, rot);
+        }
+      }
+    }
+    box(C.mur, cx, H + 0.2, cz, len + 0.12, 0.4, dep + 0.12, ry);
+    for (const cote of [1, -1]) for (let lx = -len / 2 + 0.5; lx <= len / 2 - 0.4; lx += 1.05) { const [x, z] = F(lx, cote * (dep / 2 - 0.12)); boule(C.mur, x, H + 0.4, z, 0.33, 8); }
+    for (let d = 0; d < domes; d++) {
+      const lx = domes === 1 ? 0 : (d - (domes - 1) / 2) * (len * 0.56) / (domes - 1) * 1;
+      const [x, z] = F(lx, 0); const r = Math.min(1.7, dep * 0.3);
+      cyl(C.mur, x, H + 0.6, z, r, r, 0.5, 20); dome(C.mur, x, H + 0.85, z, r); boule(C.cobalt, x, H + 0.85 + r, z, 0.16, 8);
+    }
+    if (accent) {
+      const [x, z] = F(len / 2 + 1.05, 0);
+      box(C.rouge, x, (H + 0.9) / 2, z, 2.1, H + 0.9, dep + 0.5, ry);
+      box(C.bleu, x, H + 1.1, z, 2.3, 0.5, dep + 0.7, ry);
+      for (let f = 0; f < etages; f++) for (const cote of [1, -1]) { const [wx, wz] = F(len / 2 + 1.05, cote * (dep / 2 + 0.27)); box(C.mur, wx, f * fh + 0.85, wz, 0.9, 0.9, 0.06, ry); }
+    }
+  }
+  // cinq bâtiments de chambres, trois étages
+  batiment(-43, -15, 17, 6, 3, Math.PI / 2, { accent: true });
+  batiment(-43, 7, 17, 6, 3, Math.PI / 2);
+  batiment(43, -16, 15, 6, 3, -Math.PI / 2, { accent: true });
+  batiment(43, 7, 17, 6, 3, -Math.PI / 2);
+  batiment(-30, -34, 20, 6, 3, 0);
+
+  { // réception, avec sa coupole bleue
+    const cx = 0, cz = -34; zones.push([cx, cz, 21, 13, 0]);
+    box(C.mur, cx, 2.3, cz, 16, 4.6, 9);
+    box(C.murOmbre, cx, 0.15, cz, 16.4, 0.3, 9.4);
+    box(C.mur, cx, 4.8, cz, 16.2, 0.4, 9.2);
+    for (let lx = -7.6; lx <= 7.6; lx += 1.05) for (const s of [1, -1]) boule(C.mur, cx + lx, 5.0, cz + s * 4.4, 0.33, 8);
+    cyl(C.mur, cx, 5.4, cz, 3.2, 3.2, 1.0, 24); dome(C.coupole, cx, 5.9, cz, 3.1); boule(C.jaune, cx, 9.05, cz, 0.22, 8);
+    for (const s of [1, -1]) { box(C.mur, cx + s * 6.2, 3.2, cz + 4.9, 2.6, 6.4, 2.2); cyl(C.mur, cx + s * 6.2, 6.6, cz + 4.9, 1.0, 1.0, 0.4, 16); dome(C.mur, cx + s * 6.2, 6.8, cz + 4.9, 1.0); }
+    box(C.cobalt, cx, 1.4, cz + 4.53, 2.6, 2.8, 0.08); put(new THREE.CircleGeometry(1.3, 16, 0, Math.PI), C.cobalt, cx, 2.8, cz + 4.57);
+    for (const lx of [-3.6, 3.6]) { fenetresAllumees.push([cx + lx, 1.9, cz + 4.53, 0]); put(ARCHE, C.cobalt, cx + lx, 2.4, cz + 4.54); }
+    box(C.margelle, cx, 0.1, cz + 6.4, 7, 0.2, 3.4); box(C.margelle, cx, 0.22, cz + 5.7, 6, 0.24, 2);
+  }
+  { // spa et piscine intérieure
+    const cx = 23, cz = -34; zones.push([cx, cz, 18, 12, 0]);
+    box(C.mur, cx, 1.9, cz, 14, 3.8, 8.6); box(C.mur, cx, 4.0, cz, 14.2, 0.4, 8.8);
+    for (let lx = -6.6; lx <= 6.6; lx += 1.05) for (const s of [1, -1]) boule(C.mur, cx + lx, 4.2, cz + s * 4.2, 0.33, 8);
+    cyl(C.mur, cx - 3, 4.5, cz, 2.3, 2.3, 0.6, 22); dome(C.mur, cx - 3, 4.8, cz, 2.3); boule(C.cobalt, cx - 3, 7.1, cz, 0.18, 8);
+    cyl(C.mur, cx + 4, 4.4, cz, 1.3, 1.3, 0.4, 18); dome(C.mur, cx + 4, 4.6, cz, 1.3);
+    for (let i = -2; i <= 2; i++) { const x = cx + i * 2.5; if (i % 2) fenetresAllumees.push([x, 1.5, cz + 4.33, 0]); else box(C.cobalt, x, 1.5, cz + 4.33, 1.1, 1.6, 0.06); put(new THREE.CircleGeometry(0.55, 12, 0, Math.PI), C.cobalt, x, 2.3, cz + 4.34); }
+  }
+  { // restaurant Medina et terrasse du grill
+    const cx = -29, cz = 13.5; zones.push([cx, cz, 15, 9, 0]);
+    box(C.mur, cx, 1.8, cz, 12, 3.6, 6.4); box(C.mur, cx, 3.8, cz, 12.2, 0.4, 6.6);
+    for (let lx = -5.6; lx <= 5.6; lx += 1.05) for (const s of [1, -1]) boule(C.mur, cx + lx, 4.0, cz + s * 3.1, 0.33, 8);
+    cyl(C.mur, cx, 4.3, cz, 2.0, 2.0, 0.5, 20); dome(C.mur, cx, 4.55, cz, 2.0);
+    for (let i = 0; i < 3; i++) { const z = cz - 2 + i * 2; fenetresAllumees.push([cx + 6.03, 1.5, z, Math.PI / 2]); put(new THREE.CircleGeometry(0.5, 12, 0, Math.PI), C.cobalt, cx + 6.04, 2.2, z, Math.PI / 2); }
+    // pergola du grill
+    const gx = -16.5, gz = 13.5; zones.push([gx, gz, 11, 8, 0]);
+    box(C.pont, gx, 0.08, gz, 9.5, 0.16, 6.5);
+    for (const sx of [-4.4, 0, 4.4]) for (const sz of [-2.9, 2.9]) box(C.mur, gx + sx, 1.5, gz + sz, 0.25, 3, 0.25);
+    for (let i = -4; i <= 4; i++) box(C.chaume2, gx + i * 1.05, 3.05, gz, 0.14, 0.14, 6.6);
+    for (const sz of [-2.9, 2.9]) box(C.mur, gx, 3.0, gz + sz, 9.4, 0.2, 0.22);
+    for (let i = 0; i < 6; i++) { const x = gx - 3.2 + (i % 3) * 3.2, z = gz - 1.5 + Math.floor(i / 3) * 3; cyl(C.mur, x, 0.62, z, 0.75, 0.75, 0.08, 14); cyl(C.tronc, x, 0.35, z, 0.08, 0.08, 0.6, 6); }
+  }
+
+  /* ---------- paillote au milieu de la piscine ---------- */
+  const px = -12, pz = -5.5;
+  cyl(C.pont, px, 0.22, pz, 3.3, 3.3, 0.44, 28);
+  put(new THREE.TorusGeometry(3.25, 0.07, 6, 36), C.lime, px, 1.1, pz, 0, Math.PI / 2);
+  put(new THREE.TorusGeometry(3.25, 0.05, 6, 36), C.lime, px, 0.75, pz, 0, Math.PI / 2);
+  for (let i = 0; i < 14; i++) { const t = i / 14 * Math.PI * 2; cyl(C.lime, px + 3.25 * Math.cos(t), 0.77, pz + 3.25 * Math.sin(t), 0.06, 0.06, 0.7, 6); }
+  for (let i = 0; i < 6; i++) { const t = i / 6 * Math.PI * 2 + 0.3; cyl(C.tronc, px + 2.9 * Math.cos(t), 1.6, pz + 2.9 * Math.sin(t), 0.1, 0.1, 2.6, 6); }
+  cone(C.chaume, px, 3.9, pz, 4.4, 2.3, 18); cone(C.chaume2, px, 4.75, pz, 2.4, 1.5, 18);
+  for (let i = 0; i < 3; i++) { const t = i / 3 * Math.PI * 2; cyl(C.mur, px + 1.4 * Math.cos(t), 0.95, pz + 1.4 * Math.sin(t), 0.55, 0.55, 0.06, 12); }
+  box(C.pont, px, 0.3, pz - 6.3, 1.5, 0.16, 6.4);                     // passerelle
+  for (const s of [-0.7, 0.7]) { box(C.lime, px + s, 0.95, pz - 6.3, 0.06, 0.06, 6.4); for (let i = 0; i < 5; i++) box(C.lime, px + s, 0.62, pz - 3.6 - i * 1.4, 0.06, 0.66, 0.06); }
+
+  /* ---------- toboggans ---------- */
+  const tx = 31, tz = -3.5;
+  for (const sx of [-1.5, 1.5]) for (const sz of [-1.5, 1.5]) box(C.mur, tx + sx, 3.9, tz + sz, 0.24, 7.8, 0.24);
+  box(C.lime, tx, 5.1, tz, 3.6, 0.2, 3.6); box(C.lime, tx, 7.1, tz, 3.6, 0.2, 3.6);
+  for (const y of [5.75, 7.75]) for (const [sx, sz, w, d] of [[0, 1.75, 3.5, 0.07], [0, -1.75, 3.5, 0.07], [1.75, 0, 0.07, 3.5], [-1.75, 0, 0.07, 3.5]]) box(C.jaune, tx + sx, y, tz + sz, w, 0.07, d);
+  cone(C.chaume, tx, 9.1, tz, 3.2, 1.8, 14);
+  box(C.margelle, tx + 3.4, 2.55, tz, 1.2, 0.16, 6.2, 0, 0.72, 0);   // escalier
+  box(C.margelle, tx + 4.3, 6.1, tz + 0.2, 1.2, 0.16, 3.4, 0, -0.66, 0);
+
+  function gouttiere(pts, r, couleur, n = 110) {
+    const courbe = new THREE.CatmullRomCurve3(pts.map(p => V(...p)), false, 'catmullrom', 0.5);
+    const pos = [], idx = [], K = 6, haut = V(0, 1, 0);
+    for (let i = 0; i <= n; i++) {
+      const u = i / n, c = courbe.getPointAt(u), T = courbe.getTangentAt(u);
+      const S = V(0, 0, 0).crossVectors(T, haut).normalize(), N = V(0, 0, 0).crossVectors(S, T).normalize();
+      for (let k = 0; k <= K; k++) { const a = Math.PI * (1.08 + 0.84 * k / K); pos.push(c.x + S.x * Math.cos(a) * r + N.x * Math.sin(a) * r, c.y + S.y * Math.cos(a) * r + N.y * Math.sin(a) * r + r, c.z + S.z * Math.cos(a) * r + N.z * Math.sin(a) * r); }
+    }
+    for (let i = 0; i < n; i++) for (let k = 0; k < K; k++) { const a = i * (K + 1) + k, b = a + K + 1; idx.push(a, b, a + 1, b, b + 1, a + 1); }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
+    put(g, couleur);
+    for (let i = 1; i < 7; i++) { const c = courbe.getPointAt(i / 7.4); if (c.y > 1.2 && !bassins.some(b => dedans(b, c.x, c.z, 1.02))) cyl(C.mur, c.x, c.y / 2, c.z, 0.09, 0.09, c.y, 6); }
+    return courbe;
+  }
+  const glisses = [
+    gouttiere([[tx - 1, 7.2, tz - 1.6], [27, 6.5, -8], [22.5, 5.5, -6], [21.5, 4.5, -1], [26, 3.5, 2.5], [29, 2.5, -0.5], [26, 1.6, -3], [22.5, 0.75, -0.5], [21.5, 0.3, 2]], 0.62, C.jaune),
+    gouttiere([[tx + 0.5, 7.2, tz + 1.6], [34.5, 6.3, 2], [33, 4.8, 8.5], [27, 3.2, 10.5], [22.5, 1.7, 8.5], [21, 0.7, 6], [20.5, 0.3, 4.5]], 0.62, C.vert),
+    gouttiere([[tx - 1.6, 5.2, tz], [27.5, 4.5, 0], [24, 3.4, -3.5], [19.5, 2.3, -5.5], [15.8, 1.3, -2.5], [16.5, 0.6, 1], [18, 0.3, 2.5]], 0.62, C.orange),
+  ];
+  const ptsGlisses = glisses.flatMap(g => g.getSpacedPoints(40));
+  // pistes de glisse de la piscine Dolphin
+  { const L = Math.hypot(5.6, 2.9), a = Math.atan2(2.9, 5.6);
+    [C.jaune, C.vert, C.jaune, C.vert].forEach((c, i) => { const z = 10.35 + i * 1.1; box(c, 21.6, 1.95, z, L, 0.14, 1.0, 0, 0, a); box(C.blanc, 21.6, 2.08, z + 0.52, L, 0.22, 0.07, 0, 0, a); });
+    box(C.lime, 25.4, 3.35, 12, 2.2, 0.18, 4.8); for (const sz of [-2.2, 2.2]) for (const sx of [-0.9, 0.9]) box(C.mur, 25.4 + sx, 1.7, 12 + sz, 0.2, 3.4, 0.2);
+    box(C.margelle, 27.6, 1.7, 12, 3.6, 0.16, 1.4, 0, 0, -0.75);
+  }
+
+  /* ---------- sport ---------- */
+  for (const x of [-20, -9.5]) { const z = -23.5; zones.push([x, z, 10, 6, 0]); box(C.gazon2, x, 0.035, z, 9.4, 0.05, 5.2); box(C.court, x, 0.05, z, 7.9, 0.06, 3.7);
+    for (const s of [-1, 1]) { box(C.blanc, x, 0.085, z + s * 1.82, 7.9, 0.02, 0.07); box(C.blanc, x + s * 3.92, 0.085, z, 0.07, 0.02, 3.7); box(C.blanc, x + s * 2.1, 0.085, z, 0.07, 0.02, 2.8); }
+    box(C.blanc, x, 0.085, z, 4.2, 0.02, 0.07); box(C.blanc, x, 0.3, z, 0.05, 0.5, 3.9); }
+  { const x = 6, z = -23.5; zones.push([x, z, 8, 6, 0]); box(C.bleu, x, 0.05, z, 6.4, 0.06, 3.8);
+    for (const s of [-1, 1]) { box(C.blanc, x, 0.085, z + s * 1.86, 6.4, 0.02, 0.07); box(C.blanc, x + s * 3.17, 0.085, z, 0.07, 0.02, 3.8); cyl(C.mur, x + s * 3.3, 1.1, z, 0.06, 0.06, 2.2, 6); box(C.blanc, x + s * 3.1, 2.1, z, 0.06, 0.7, 1.0); }
+    box(C.blanc, x, 0.085, z, 0.07, 0.02, 3.8); }
+
+  /* ---------- muret et chemin de la plage ---------- */
+  for (const [x, w] of [[-27.6, 48.8], [27.6, 48.8]]) box(C.mur, x, 0.45, 17.5, w, 0.9, 0.4);
+  for (const s of [-1, 1]) { box(C.mur, s * 3.2, 1.0, 17.5, 0.9, 2.0, 0.9); dome(C.mur, s * 3.2, 2.0, 17.5, 0.5); }
+  for (let i = 0; i < 9; i++) cyl(C.margelle, (rnd() - 0.5) * 1.6, 0.02 - i * 0.045, 18.8 + i * 0.75, 0.55, 0.55, 0.05, 9);
+
+  /* ---------- parasols et transats ---------- */
+  function parasol(x, z, y0 = 0, ry = 0) {
+    cyl(C.tronc, x, y0 + 1.15, z, 0.06, 0.06, 2.3, 6); cone(C.chaume, x, y0 + 2.45, z, 1.55, 0.85, 12); cone(C.chaume2, x, y0 + 2.85, z, 0.8, 0.6, 12);
+    for (const s of [-0.75, 0.75]) { const lx = x + s * Math.cos(ry), lz = z - s * Math.sin(ry); box(C.blanc, lx, y0 + 0.22, lz, 0.62, 0.1, 1.75, ry); box(C.blanc, lx - Math.sin(ry) * 0.7, y0 + 0.4, lz - Math.cos(ry) * 0.7, 0.62, 0.1, 0.6, ry, 0.6, 0); }
+  }
+  const libre = (x, z, m = 0) => Math.abs(x) < 50.5 - m && z > -40.5 + m && z < 16.5 - m && !bassins.some(b => dedans(b, x, z, 1.13)) && !zones.some(([cx, cz, w, d, ry]) => { const c = Math.cos(ry), s = Math.sin(ry), dx = x - cx, dz = z - cz; return Math.abs(dx * c - dz * s) < w / 2 + m && Math.abs(dx * s + dz * c) < d / 2 + m; });
+  const proche = (x, z, d) => Math.hypot(x - tx, z - tz) < d + 2.5 || Math.hypot(x - px, z - (pz - 6.3)) < d * 0.8 || (x > 17 && x < 30 && z > 8.5 && z < 15.5);
+  for (const [b, pas] of [[bassin, 0.33], [splash, 0.6], [dolphin, 0.9]]) for (let t = 0; t < Math.PI * 2; t += pas) {
+    const k = 1 + 3.0 / Math.min(b.a, b.b) * 0.95, x = b.cx + b.a * k * b.r(t) * Math.cos(t), z = b.cz + b.b * k * b.r(t) * Math.sin(t);
+    if (libre(x, z, 0.6) && !proche(x, z, 1.5) && !ptsGlisses.some(p => Math.hypot(p.x - x, p.z - z) < 2)) { parasol(x, z, 0, Math.atan2(b.cx - x, b.cz - z)); zones.push([x, z, 2.6, 2.6, 0]); }
+  }
+  for (let i = 0; i < 11; i++) { const x = -44 + i * 8.6 + (rnd() - 0.5) * 2; if (Math.abs(x) > 3) parasol(x, 22.4 + (rnd() - 0.5), -0.12, Math.PI + (rnd() - 0.5) * 0.3); }
+
+  /* ---------- fusion de tout le décor fixe ---------- */
+  const matiere = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.92, metalness: 0, side: THREE.DoubleSide });
+  const scene = new THREE.Scene();
+  const decor = new THREE.Mesh(mergeGeometries(lot), matiere);
+  decor.castShadow = decor.receiveShadow = true; scene.add(decor);
+
+  /* ---------- palmiers (instances, pour qu'ils bougent) ---------- */
+  lot = [];
+  { const top = [0.0, 0];
+    for (let i = 0; i < 6; i++) { const r = 0.25 - i * 0.022, x = 0.04 * i * i; cyl(i % 2 ? C.tronc : 0x8A6C49, x, 0.5 + i * 0.98, 0, r - 0.02, r, 1.0, 7); top[0] = x; top[1] = 0.5 + i * 0.98 + 0.5; }
+    const palme = (L, chute, w) => { const seg = 7, pos = [], idx = [];
+      for (let i = 0; i <= seg; i++) { const t = i / seg, x = t * L, y = 0.9 * t * L / 3.2 - chute * t * t, h = w * Math.pow(Math.sin(Math.PI * Math.min(1, t * 0.9 + 0.1)), 0.7); pos.push(x, y - 0.14, -h, x, y + 0.06, 0, x, y - 0.14, h); }
+      for (let i = 0; i < seg; i++) { const a = i * 3, b = a + 3; idx.push(a, b, a + 1, b, b + 1, a + 1, a + 1, b + 1, a + 2, b + 1, b + 2, a + 2); }
+      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); return g; };
+    const bas = palme(3.4, 2.5, 0.46), hautes = palme(2.6, 0.9, 0.38);
+    for (let k = 0; k < 11; k++) put(bas, k % 2 ? 0x4C9E48 : 0x62B052, top[0], top[1], 0, k / 11 * Math.PI * 2 + 0.2);
+    for (let k = 0; k < 6; k++) put(hautes, 0x7CC25A, top[0], top[1] + 0.1, 0, k / 6 * Math.PI * 2, 0, 0.5);
+  }
+  const palmGeo = mergeGeometries(lot);
+  const lieux = [];
+  let essais = 0;
+  while (lieux.length < 62 && essais++ < 4000) {
+    const x = (rnd() - 0.5) * 100, z = -40 + rnd() * 57;
+    if (!libre(x, z, 0.8) || proche(x, z, 2.5) || lieux.some(l => Math.hypot(l.x - x, l.z - z) < 3.2)) continue;
+    if (ptsGlisses.some(p => Math.hypot(p.x - x, p.z - z) < 2.4)) continue;
+    lieux.push({ x, z, y: 0, ry: rnd() * 6.28, s: 0.62 + rnd() * 0.36, ph: rnd() * 6.28 });
+  }
+  for (const xp of [-46, -34, 8, 19, 32, 46]) lieux.push({ x: xp + rnd() * 2, z: 19.3 + rnd() * 1.2, y: 0, ry: rnd() * 6.28, s: 0.65 + rnd() * 0.3, ph: rnd() * 6.28 });
+  const palmiers = new THREE.InstancedMesh(palmGeo, matiere, lieux.length);
+  palmiers.castShadow = true; palmiers.receiveShadow = true; scene.add(palmiers);
+  const poserPalmiers = t => { lieux.forEach((l, i) => { M.compose(V(l.x, l.y, l.z), Q.setFromEuler(E.set(Math.sin(t * 0.9 + l.ph) * 0.035, l.ry, Math.cos(t * 0.7 + l.ph) * 0.035, 'YXZ')), V(l.s, l.s, l.s)); palmiers.setMatrixAt(i, M); }); palmiers.instanceMatrix.needsUpdate = true; };
+  poserPalmiers(0);
+
+  /* ---------- fenêtres et guirlandes qui s'allument le soir ---------- */
+  const matFenetre = new THREE.MeshStandardMaterial({ color: C.cobalt, emissive: 0xFFC56B, emissiveIntensity: 0, roughness: 0.6 });
+  const fenetres = new THREE.InstancedMesh(new THREE.BoxGeometry(0.85, 1.0, 0.06), matFenetre, fenetresAllumees.length);
+  fenetresAllumees.forEach(([x, y, z, ry], i) => { M.compose(V(x, y, z), Q.setFromEuler(E.set(0, ry, 0)), V(1, 1, 1)); fenetres.setMatrixAt(i, M); });
+  scene.add(fenetres);
+  const ampoules = [];
+  for (let i = 0; i < 20; i++) { const t = i / 20 * Math.PI * 2; ampoules.push([px + 4.3 * Math.cos(t), 2.75, pz + 4.3 * Math.sin(t)]); }
+  for (let i = 0; i <= 12; i++) for (const sz of [-2.9, 2.9]) ampoules.push([-21 + i * 0.75, 2.75 - Math.sin(i / 12 * Math.PI) * 0.25, 13.5 + sz]);
+  for (let i = 0; i <= 10; i++) ampoules.push([-21 + i * 0.9, 2.8, 13.5]);
+  for (let i = 0; i < 12; i++) { const t = i / 12 * Math.PI * 2; ampoules.push([tx + 3.1 * Math.cos(t), 8.25, tz + 3.1 * Math.sin(t)]); }
+  for (let i = 0; i < 9; i++) ampoules.push([-3 + i * 0.75, 0.6, 17.9]);
+  const matAmpoule = new THREE.MeshBasicMaterial({ color: 0x8A7A5A });
+  const guirlandes = new THREE.InstancedMesh(new THREE.SphereGeometry(0.11, 6, 5), matAmpoule, ampoules.length);
+  ampoules.forEach(([x, y, z], i) => { M.makeTranslation(x, y, z); guirlandes.setMatrixAt(i, M); });
+  scene.add(guirlandes);
+  const lampes = [[px, 2.6, pz, 520], [-16.5, 2.7, 13.5, 420], [0, 3, -27.5, 380], [tx, 6.5, tz, 300], [23, 3, -28, 260]].map(([x, y, z, p]) => { const l = new THREE.PointLight(0xFFB868, 0, 34, 1.7); l.position.set(x, y, z); l.userData.p = p; scene.add(l); return l; });
+
+  /* ---------- eau ---------- */
+  const eauVert = `varying vec3 vW; void main(){ vec4 w = modelMatrix * vec4(position,1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`;
+  const eauFrag = `
+    uniform float uT, uJour, uLueur, uEchelle, uZ0, uZ1, uEcume; uniform vec3 uA, uB; varying vec3 vW;
+    void main(){
+      vec2 p = vW.xz * uEchelle;
+      float w = (sin(p.x*1.3+uT*1.1) + sin(p.y*1.7-uT*0.9) + sin((p.x+p.y)*0.9+uT*0.7) + sin(length(p*0.6)*2.0-uT*1.3)) * 0.25;
+      float c = smoothstep(0.62, 0.98, abs(sin(p.x*2.1+w*2.4) * cos(p.y*2.3-w*1.9)));
+      float loin = smoothstep(uZ0, uZ1, vW.z);
+      vec3 col = mix(uA, uB, clamp(loin*0.9 + 0.22 - 0.22*w, 0.0, 1.0));
+      col += c * 0.16 * (1.0 - loin*0.6);
+      float ecume = 1.0 - smoothstep(0.0, 0.55, vW.z - uZ0 - 0.35*sin(vW.x*0.7+uT*0.9) - 0.45 - 0.25*sin(uT*0.6));
+      col = mix(col, vec3(1.0), ecume * 0.85 * uEcume);
+      col *= mix(0.1, 1.0, uJour);
+      col += uLueur * uA * 0.6 * (0.85 + 0.25*w + c*0.5);
+      gl_FragColor = vec4(col, 1.0);
+      #include <tonemapping_fragment>
+      #include <colorspace_fragment>
+    }`;
+  const eau = (a, b, extra) => new THREE.ShaderMaterial({ vertexShader: eauVert, fragmentShader: eauFrag, uniforms: Object.assign({ uT: { value: 0 }, uJour: { value: 1 }, uLueur: { value: 0 }, uEchelle: { value: 1.6 }, uZ0: { value: 1e4 }, uZ1: { value: 1e4 + 1 }, uEcume: { value: 0 }, uA: { value: new THREE.Color(a) }, uB: { value: new THREE.Color(b) } }, extra) });
+  const eauPiscine = eau(0x35CDE8, 0x129FCB);
+  const eauMer = eau(0x45C6DD, 0x1669B0, { uEchelle: { value: 0.7 }, uZ0: { value: 24.9 }, uZ1: { value: 38 }, uEcume: { value: 1 } });
+  for (const b of bassins) scene.add(new THREE.Mesh(nappe(b, 0.07), eauPiscine));
+  { const g = new THREE.PlaneGeometry(104, 15.6); g.rotateX(-Math.PI / 2); g.translate(0, -0.3, 32.2); scene.add(new THREE.Mesh(g, eauMer)); }
+
+  /* ---------- baigneurs sur les toboggans, bouées dans l'eau ---------- */
+  const teintes = [0xE8503A, 0x2D7FD3, 0xF6C21B, 0xEE6FA8, 0xFBF6EA, 0x3FA66B];
+  const glisseurs = [];
+  glisses.forEach((g, gi) => { for (let i = 0; i < 2; i++) { const m = new THREE.Mesh(new THREE.SphereGeometry(0.34, 10, 8), new THREE.MeshStandardMaterial({ color: teintes[(gi * 2 + i) % teintes.length], roughness: 0.7 })); m.castShadow = true; scene.add(m); glisseurs.push({ m, g, u: i * 0.5 + gi * 0.17, v: 0.085 + gi * 0.012 }); } });
+  const bouees = [];
+  for (let i = 0; i < 9; i++) { const b = i < 6 ? bassin : splash; let x, z, n = 0; do { x = b.cx + (rnd() - 0.5) * b.a * 1.6; z = b.cz + (rnd() - 0.5) * b.b * 1.6; } while ((!dedans(b, x, z, 0.8) || Math.hypot(x - px, z - pz) < 5 || (Math.abs(x - px) < 1.6 && z < pz)) && n++ < 50);
+    const m = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.17, 8, 16), new THREE.MeshStandardMaterial({ color: teintes[i % teintes.length], roughness: 0.6 })); m.rotation.x = Math.PI / 2; m.position.set(x, 0.16, z); m.castShadow = true; scene.add(m); bouees.push({ m, x, z, ph: rnd() * 6.28 }); }
+
+  /* ---------- ciel, lumière ---------- */
+  const ciel = new THREE.Mesh(new THREE.SphereGeometry(900, 32, 16), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false,
+    uniforms: { uHaut: { value: new THREE.Color() }, uBas: { value: new THREE.Color() }, uSoleil: { value: V(0, 1, 0) }, uHalo: { value: new THREE.Color() }, uH: { value: 1 } },
+    vertexShader: `varying vec3 vD; void main(){ vD = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
+    fragmentShader: `uniform vec3 uHaut, uBas, uHalo, uSoleil; uniform float uH; varying vec3 vD;
+      void main(){ vec3 d = normalize(vD); float h = gl_FragCoord.y / uH;
+        vec3 col = mix(uBas, uHaut, smoothstep(0.05, 0.95, h));
+        float s = max(dot(d, normalize(uSoleil)), 0.0);
+        col += uHalo * (pow(s, 8.0)*0.12 + pow(s, 260.0)*1.2);
+        gl_FragColor = vec4(col, 1.0);
+        #include <colorspace_fragment>
+      }` }));
+  scene.add(ciel);
+  const etoilesGeo = new THREE.BufferGeometry();
+  { const p = []; for (let i = 0; i < 700; i++) { const a = rnd() * Math.PI * 2, e = Math.asin(Math.min(1, rnd() * 1.5 - 0.5)); p.push(Math.cos(a) * Math.cos(e) * 850, Math.sin(e) * 850, Math.sin(a) * Math.cos(e) * 850); } etoilesGeo.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); }
+  const etoiles = new THREE.Points(etoilesGeo, new THREE.PointsMaterial({ color: 0xFFFFFF, size: 1.8, sizeAttenuation: false, transparent: true, opacity: 0, depthWrite: false }));
+  scene.add(etoiles);
+
+  const soleil = new THREE.DirectionalLight(0xffffff, 3);
+  soleil.castShadow = true; soleil.shadow.mapSize.set(2048, 2048);
+  Object.assign(soleil.shadow.camera, { left: -72, right: 72, top: 62, bottom: -62, near: 10, far: 420 });
+  soleil.shadow.bias = -0.0004; soleil.shadow.normalBias = 0.06;
+  scene.add(soleil, soleil.target);
+  const ambiance = new THREE.HemisphereLight(0xffffff, 0xE6BE96, 1);
+  scene.add(ambiance);
+
+  const heures = [
+    { h: 7,    haut: '#7DB9EE', bas: '#FFE1BF', sol: '#FFDDB5', i: 2.5, a: 1.15 },
+    { h: 9,    haut: '#4A9CE6', bas: '#DDF0FF', sol: '#FFF1DA', i: 3.0, a: 1.05 },
+    { h: 11.5, haut: '#2A8BE6', bas: '#C9E8FF', sol: '#FFFFFF', i: 3.3, a: 1.1 },
+    { h: 14,   haut: '#2987E2', bas: '#CFEBFF', sol: '#FFFDF2', i: 3.3, a: 1.1 },
+    { h: 17.5, haut: '#4A84D4', bas: '#FFD3A0', sol: '#FFB866', i: 2.9, a: 0.9 },
+    { h: 20,   haut: '#2A2C6A', bas: '#FF8A62', sol: '#FF7446', i: 1.3, a: 0.55 },
+    { h: 22,   haut: '#060A22', bas: '#1A2658', sol: '#9DB4FF', i: 0.7, a: 0.33 },
+  ].map(k => ({ ...k, haut: new THREE.Color(k.haut), bas: new THREE.Color(k.bas), sol: new THREE.Color(k.sol) }));
+  const lisse = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+  const cH = new THREE.Color(), cB = new THREE.Color(), cS = new THREE.Color(), dirS = V(0, 1, 0), dirL = V(-0.35, 0.8, 0.45).normalize();
+  function eclairer(h) {
+    let i = 0; while (i < heures.length - 2 && h > heures[i + 1].h) i++;
+    const A = heures[i], B = heures[i + 1], t = Math.min(1, Math.max(0, (h - A.h) / (B.h - A.h)));
+    cH.lerpColors(A.haut, B.haut, t); cB.lerpColors(A.bas, B.bas, t); cS.lerpColors(A.sol, B.sol, t);
+    const nuit = lisse(18.6, 21.6, h);
+    const ang = (h - 5.6) / (20.4 - 5.6) * Math.PI;
+    dirS.set(Math.cos(ang) * 0.95, Math.max(0.2, Math.sin(ang)), 0.42).normalize();
+    const dir = dirS.clone().lerp(dirL, lisse(19.6, 21.4, h)).normalize();
+    soleil.position.copy(dir).multiplyScalar(170); soleil.color.copy(cS); soleil.intensity = A.i + (B.i - A.i) * t;
+    ambiance.color.copy(cH).lerp(new THREE.Color(0xffffff), 0.55 * (1 - nuit)); ambiance.groundColor.set(0xE6BE96).lerp(cB, 0.4).multiplyScalar(1 - nuit * 0.75); ambiance.intensity = A.a + (B.a - A.a) * t;
+    ciel.material.uniforms.uHaut.value.copy(cH); ciel.material.uniforms.uBas.value.copy(cB); ciel.material.uniforms.uSoleil.value.copy(dir); ciel.material.uniforms.uHalo.value.copy(cS).multiplyScalar(1 - nuit * 0.55);
+    etoiles.material.opacity = nuit * 0.9;
+    matFenetre.emissiveIntensity = nuit * 1.5;
+    matAmpoule.color.set(0x8A7A5A).lerp(new THREE.Color(0xFFD98A), nuit).multiplyScalar(1 + nuit * 1.6);
+    lampes.forEach(l => l.intensity = l.userData.p * nuit);
+    eauPiscine.uniforms.uJour.value = 1 - nuit * 0.9; eauPiscine.uniforms.uLueur.value = nuit;
+    eauMer.uniforms.uJour.value = 1 - nuit * 0.82; eauMer.uniforms.uLueur.value = nuit * 0.06;
+    document.body.style.backgroundColor = '#' + cB.getHexString();
+  }
+
+  /* ---------- caméra : une vue par moment de la journée ---------- */
+  const camera = new THREE.PerspectiveCamera(32, 1, 2, 2400);
+  //            position            regard          décalage écran (x, y)   mobile (y)
+  const vues = [
+    { p: [-34, 84, 148], r: [0, 0, -3],     dx: 0.2,   dy: 0.09 },
+    { p: [-2, 13, 6],    r: [-43, 3.5, -5], dx: -0.16, dy: 0 },
+    { p: [4, 13, 27],    r: [25, 3, -1],    dx: 0.17,  dy: 0 },
+    { p: [-40, 7, 50],   r: [-8, 1, 16],    dx: -0.15, dy: 0 },
+    { p: [3, 17, 5],     r: [22, 3, -33],   dx: 0.15,  dy: 0 },
+    { p: [-5, 13, 32],   r: [-18, 1.5, 12.5], dx: -0.15, dy: 0 },
+    { p: [52, 62, 132],  r: [0, 0, -5],     dx: 0.16,  dy: 0.03 },
+  ];
+  const chemin = new THREE.CatmullRomCurve3(vues.map(v => V(...v.p)), false, 'catmullrom', 0.35);
+  const regards = new THREE.CatmullRomCurve3(vues.map(v => V(...v.r)), false, 'catmullrom', 0.35);
+  const moments = [...document.querySelectorAll('#jour .moment')];
+  const hMoments = moments.map(m => parseFloat(m.dataset.h));
+  let centres = [], W = 1, H = 1, etroit = false;
+  function mesurer() {
+    W = innerWidth; H = innerHeight; etroit = W < 860;
+    renderer.setPixelRatio(Math.min(devicePixelRatio, etroit ? 1.5 : 1.75)); renderer.setSize(W, H, false); ciel.material.uniforms.uH.value = renderer.domElement.height;
+    camera.aspect = W / H; camera.updateProjectionMatrix();
+    centres = moments.map(m => m.offsetTop + m.offsetHeight / 2 - H / 2); centres[0] = 0;
+  }
+  function avancement() {
+    const y = scrollY; let i = 0;
+    while (i < centres.length - 2 && y > centres[i + 1]) i++;
+    return i + Math.min(1, Math.max(0, (y - centres[i]) / (centres[i + 1] - centres[i])));
+  }
+  let pos = 0, souris = { x: 0, y: 0, vx: 0, vy: 0 }, entree = calme ? 1 : 0;
+  addEventListener('pointermove', e => { souris.x = e.clientX / W - 0.5; souris.y = e.clientY / H - 0.5; }, { passive: true });
+  const pC = V(0, 0, 0), pR = V(0, 0, 0);
+  function cadrer(q) {
+    const i = Math.min(vues.length - 2, Math.floor(q)), f = lisse(0.18, 0.82, q - i), u = (i + f) / (vues.length - 1);
+    chemin.getPoint(u, pC); regards.getPoint(u, pR);
+    pC.y = Math.max(pC.y, 5.5);
+    const A = vues[i], B = vues[i + 1];
+    let dx = A.dx + (B.dx - A.dx) * f, dy = A.dy + (B.dy - A.dy) * f;
+    const recul = Math.min(2.1, Math.max(1, 1.25 / camera.aspect));
+    if (etroit) { dx = 0; dy = 0.16 - 0.33 * lisse(0, 1, Math.min(1, q)); }
+    pC.sub(pR).multiplyScalar(recul).add(pR);
+    const e = 1 - Math.pow(1 - entree, 3);
+    pC.y += (1 - e) * 26; pC.z += (1 - e) * 34;
+    const lat = V(0, 0, 0).subVectors(pC, pR).cross(V(0, 1, 0)).normalize();
+    pC.addScaledVector(lat, souris.vx * 3.2); pC.y += souris.vy * 1.6;
+    camera.position.copy(pC); camera.lookAt(pR);
+    camera.setViewOffset(W, H, -dx * W, -dy * H, W, H);
+    return hMoments[i] + (hMoments[i + 1] - hMoments[i]) * f;
+  }
+
+  /* ---------- horloge ---------- */
+  const elHeure = document.getElementById('heure'), astre = document.getElementById('astre'), horloge = document.getElementById('horloge');
+  let derniere = '';
+  function afficherHeure(h) {
+    const m = Math.round(h * 12) * 5, t = String(Math.floor(m / 60)).padStart(2, '0') + ' h ' + String(m % 60).padStart(2, '0');
+    if (t !== derniere) { elHeure.textContent = derniere = t; }
+    const a = Math.PI * (1 - (h - 7) / 15);
+    astre.setAttribute('cx', (37 + 32 * Math.cos(a)).toFixed(1)); astre.setAttribute('cy', (36 - 32 * Math.sin(a)).toFixed(1));
+    astre.setAttribute('fill', h > 20.6 ? '#C9D6FF' : h > 18.5 ? '#F08A24' : '#F6C21B');
+  }
+
+  /* ---------- boucle ---------- */
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 1.0;
+  mesurer(); addEventListener('resize', mesurer); if (document.fonts) document.fonts.ready.then(mesurer);
+  pos = avancement();
+  let visible = true, avant = performance.now(), temps = 0, premiere = true;
+  const elJour = document.getElementById('jour');
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(elJour);
+  const veille = () => horloge.classList.toggle('cachee', elJour.getBoundingClientRect().bottom < innerHeight * 0.9);
+  addEventListener('scroll', veille, { passive: true }); veille();
+  function image(now) {
+    const dt = Math.min(0.05, Math.max(0, (now - avant) / 1000)); avant = now;
+    if (!visible && !premiere && !window.__force) return;
+    if (!calme) temps += dt;
+    entree = Math.min(1, entree + dt / 2.6);
+    const cible = avancement();
+    pos = calme ? cible : pos + (cible - pos) * (1 - Math.exp(-dt * 4.5));
+    souris.vx += ((calme ? 0 : souris.x) - souris.vx) * (1 - Math.exp(-dt * 3)); souris.vy += ((calme ? 0 : souris.y) - souris.vy) * (1 - Math.exp(-dt * 3));
+    const h = cadrer(pos);
+    eclairer(h); afficherHeure(h);
+    eauPiscine.uniforms.uT.value = eauMer.uniforms.uT.value = temps;
+    if (!calme) poserPalmiers(temps);
+    for (const g of glisseurs) { g.u = (g.u + dt * g.v) % 1; const p = g.g.getPointAt(calme ? (glisseurs.indexOf(g) * 0.13 + 0.2) % 1 : g.u); g.m.position.set(p.x, p.y + 0.42, p.z); }
+    for (const b of bouees) { b.m.position.x = b.x + Math.sin(temps * 0.25 + b.ph) * 0.5; b.m.position.z = b.z + Math.cos(temps * 0.2 + b.ph) * 0.5; b.m.position.y = 0.16 + Math.sin(temps * 1.4 + b.ph) * 0.03; b.m.rotation.z = temps * 0.15 + b.ph; }
+    renderer.render(scene, camera);
+    if (premiere) { premiere = false; document.documentElement.classList.add('pret'); }
+  }
+  renderer.setAnimationLoop(image);
+  window.__dg = { scene, camera, vues, image, saut: () => { pos = avancement(); entree = 1; } };
+}
+</script>
+</body>
+</html>
