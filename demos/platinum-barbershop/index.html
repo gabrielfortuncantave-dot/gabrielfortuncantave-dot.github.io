@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Platinum Barbershop, barbier à Villeneuve-la-Garenne (92390)</title>
+<meta name="description" content="Coupes, barbe, locks, tresses, soins du visage et coloration au 107 Voie Promenade, Villeneuve-la-Garenne. Ouvert tous les jours de 10h à 20h. Réservation en ligne.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="The Platinum Barbershop, Villeneuve-la-Garenne">
+<meta property="og:description" content="Coupes, barbe, locks, tresses et soins. Ouvert tous les jours de 10h à 20h.">
+<meta property="og:image" content="https://gabrielfortun.com/demos/platinum-barbershop/img/og.jpg">
+<meta property="og:url" content="https://gabrielfortun.com/demos/platinum-barbershop/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#171717">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Rozha+One&display=swap" rel="stylesheet">
+<script>(function(){var d=document.documentElement,ok=false;try{var c=document.createElement('canvas');ok=!!(window.WebGLRenderingContext&&(c.getContext('webgl2')||c.getContext('webgl')));}catch(e){}
+if(!ok||matchMedia('(prefers-reduced-motion: reduce)').matches||(navigator.connection&&navigator.connection.saveData))d.classList.add('no3d');})();</script>
+<style>
+:root{--plafond:#171717;--mur:#f1eadb;--chene:#b9966e;--chene-fonce:#7c6450;--chrome:#d6d8dc;--cuir:#4a3236;--led:#fffdf5;--texte:#1d1b18;
+  --display:"Rozha One",Georgia,serif;--sans:"Montserrat",system-ui,-apple-system,"Segoe UI",sans-serif;--wrap:1180px;--bord:max(20px,calc((100vw - var(--wrap))/2))}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;overflow-x:clip;background:var(--mur);color:var(--texte);font-family:var(--sans);font-size:17px;line-height:1.55}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--chene);outline-offset:3px;border-radius:4px}
+.wrap{width:min(var(--wrap),100% - 40px);margin-inline:auto}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.02;margin:0;letter-spacing:.005em}
+h2{font-size:clamp(38px,5vw,64px)}
+p{margin:0}
+section[id]{scroll-margin-top:104px}
+#reserver{--primary-200:#7c6450;--font-1:"Montserrat",system-ui,sans-serif}
+
+/* en-tête fixe */
+.entete{position:fixed;inset:0 0 auto 0;z-index:30;color:var(--mur);transition:background .25s}
+.entete.plein{background:rgba(23,23,23,.95)}
+.entete::before{content:"";position:absolute;inset:0 0 -40px 0;background:linear-gradient(rgba(9,9,9,.78),rgba(9,9,9,0));pointer-events:none;z-index:-1}
+.entete.plein::before{display:none}
+.demo{background:var(--cuir);color:#f3e9e2;font-size:12.5px;text-align:center;padding:5px 16px}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:14px 0}
+.nav .logo img{height:42px;width:auto}
+.nav ul{display:flex;gap:30px;list-style:none;margin:0;padding:0;font-size:15px;font-weight:500}
+.nav ul a{text-decoration:none;opacity:.88}
+.nav ul a:hover{opacity:1;text-decoration:underline;text-underline-offset:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;border:2px solid transparent;cursor:pointer;font-family:inherit;transition:transform .15s cubic-bezier(.25,.46,.45,.94)}
+.btn:active{transform:scale(.97)}
+.btn-clair{background:var(--mur);color:var(--plafond)}
+.btn-clair:hover{background:#fff}
+.btn-ligne{border-color:rgba(241,234,219,.5);color:var(--mur);background:rgba(15,15,15,.35)}
+.btn-ligne:hover{border-color:var(--mur)}
+.btn-noir{background:var(--plafond);color:var(--mur)}
+.btn-noir:hover{background:#000}
+.btn-petit{min-height:44px;padding:0 20px;font-size:15px}
+
+/* visite 3D */
+.walk{height:560vh;background:#090909;color:var(--mur);position:relative}
+.walk-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.poster,#scene3d{position:absolute;inset:0;width:100%;height:100%}
+.poster{object-fit:cover;filter:brightness(.55)}
+#scene3d{display:block;opacity:0;transition:opacity .9s}
+.pret3d #scene3d{opacity:1}
+.voile{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(9,9,9,.82),rgba(9,9,9,.35) 46%,rgba(9,9,9,0) 70%),linear-gradient(0deg,rgba(9,9,9,.5),rgba(9,9,9,0) 30%);opacity:var(--voile,1)}
+.stop{position:absolute;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .35s,transform .35s cubic-bezier(.25,.46,.45,.94),visibility 0s .35s}
+.stop.on{opacity:1;visibility:visible;transform:none;transition:opacity .35s,transform .35s cubic-bezier(.25,.46,.45,.94)}
+.stop-intro{left:var(--bord);bottom:11vh;max-width:min(680px,calc(100% - 40px))}
+.etat{display:inline-flex;align-items:center;gap:10px;font-size:15px;font-weight:600;color:var(--chrome);margin-bottom:22px}
+.etat i{width:10px;height:10px;border-radius:50%;background:#7fd08a;flex:none}
+.etat.ferme i{background:#d98a7a}
+h1{font-size:clamp(38px,4.8vw,70px);color:var(--led)}
+h1 span{white-space:nowrap}
+.lead{font-size:clamp(17px,1.5vw,20px);max-width:31em;margin-top:22px;color:#e2dbcb}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.note{margin-top:26px;font-size:15px;color:var(--chrome)}
+.note strong{color:var(--led);font-weight:700}
+.carton{top:50%;width:min(400px,calc(100% - 40px));margin-top:-170px;padding:30px 30px 28px;background:rgba(14,14,14,.8);border-top:3px solid var(--led);box-shadow:0 0 44px rgba(255,248,225,.1)}
+.carton.droite{right:var(--bord)}
+.carton.gauche{left:var(--bord)}
+.carton h2{font-size:clamp(32px,3.2vw,44px);color:var(--led)}
+.carton ul{list-style:none;margin:18px 0 22px;padding:0}
+.carton li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid rgba(241,234,219,.16);font-size:16px}
+.carton li span:last-child{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.stop-fin{left:0;right:0;bottom:0;text-align:center;padding:150px 20px 12vh;background:linear-gradient(0deg,rgba(9,9,9,.92),rgba(9,9,9,.7) 45%,rgba(9,9,9,0))}
+.stop-fin h2{color:var(--led);text-shadow:0 2px 30px rgba(0,0,0,.8)}
+.stop-fin .cta{justify-content:center}
+.indice{position:absolute;right:var(--bord);bottom:11vh;font-size:14px;font-weight:500;color:var(--chrome);opacity:var(--voile,1);max-width:15em;text-align:right}
+.indice b{display:block;color:var(--led);font-weight:600}
+.avance{position:absolute;left:0;right:0;bottom:0;height:5px;background:rgba(255,255,255,.1)}
+.avance i{display:block;height:100%;width:calc(var(--p,0)*100%);background:repeating-linear-gradient(135deg,#f4f1ea 0 9px,#b3262d 9px 18px,#f4f1ea 18px 27px,#27448c 27px 36px)}
+.no3d .walk{height:auto}
+.no3d .walk-pin{position:relative}
+.no3d #scene3d,.no3d .carton,.no3d .stop-fin,.no3d .indice,.no3d .avance{display:none}
+
+/* réservation */
+.resa{padding:104px 0 96px}
+.tete{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:20px 40px;margin-bottom:34px}
+.tete p{max-width:31em;color:#4b463d}
+.resa-cadre{min-height:420px;position:relative}
+.resa-etat{padding:60px 0;font-weight:600;color:#5a5348}
+.resa-cadre.charge .resa-etat{display:none}
+.resa-pied{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;margin-top:30px;padding-top:26px;border-top:1px solid rgba(29,27,24,.2);font-size:15px;color:#4b463d}
+.carte{columns:2;column-gap:72px;margin-top:10px}
+.cat{break-inside:avoid;margin:0 0 54px}
+.cat h3{font-size:32px;padding-bottom:12px;border-bottom:3px solid var(--plafond)}
+.cat-note{font-size:14px;color:#5a5348;margin-top:10px}
+.cat ul{list-style:none;margin:8px 0 0;padding:0}
+.cat li{display:flex;align-items:baseline;gap:10px;padding:11px 0}
+.svc{display:flex;flex-direction:column;max-width:72%}
+.svc-name{font-weight:600}
+.svc-meta{font-size:13.5px;color:#655d50}
+.dots{flex:1;border-bottom:2px dotted rgba(124,100,80,.55);transform:translateY(-4px);min-width:18px}
+.price{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* le salon en photos */
+.arche{position:relative;aspect-ratio:3/5;border-radius:999px 999px 0 0;background:var(--led);padding:5px 5px 0}
+.arche::before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 34px 4px rgba(255,248,225,.3),0 0 8px 1px rgba(255,253,245,.8);pointer-events:none}
+.arche img{width:100%;height:100%;object-fit:cover;border-radius:999px 999px 0 0}
+.salon{background:var(--plafond);color:var(--mur);padding:96px 0 40px;overflow:hidden}
+.salon .tete p{color:#d2cbbb}
+.rangee{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:26px;margin-top:54px;align-items:end}
+.rangee figure{margin:0}
+.rangee figcaption{font-size:14px;font-weight:500;color:var(--chrome);padding:14px 2px 0;text-align:center}
+
+/* équipe et avis */
+.equipe{padding:104px 0}
+.equipe-grille{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:72px;align-items:start}
+.noms{list-style:none;margin:28px 0 0;padding:0;font-family:var(--display);font-size:clamp(30px,3.4vw,46px);line-height:1.12;color:var(--chene-fonce)}
+.scores{margin:40px 0 0;padding:0;display:grid;grid-template-columns:auto auto;gap:6px 28px;justify-content:start;font-size:15px}
+.scores dt{color:#4b463d}
+.scores dd{margin:0;font-weight:700}
+.source{font-size:14px;color:#5a5348;margin-top:14px}
+.avis{margin:0;padding:0;list-style:none}
+.avis li{padding:26px 0;border-bottom:1px solid rgba(29,27,24,.2)}
+.avis li:first-child{padding-top:0}
+.avis blockquote{margin:0;font-size:clamp(19px,1.8vw,23px);line-height:1.4;font-weight:500}
+.avis cite{display:block;font-style:normal;font-size:14px;color:#5a5348;margin-top:10px}
+
+/* venir */
+.venir{background:var(--plafond);color:var(--mur);padding:96px 0}
+.venir-grille{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center}
+.venir address{font-style:normal;font-size:20px;line-height:1.45;margin-top:26px}
+.venir .cta{margin-top:26px}
+.horaires{width:100%;max-width:400px;border-collapse:collapse;margin-top:36px;font-size:16px}
+.horaires th,.horaires td{padding:9px 0;border-bottom:1px solid rgba(241,234,219,.16);text-align:left;font-weight:400;color:#d2cbbb}
+.horaires td{text-align:right;font-variant-numeric:tabular-nums}
+.horaires tr.jour th,.horaires tr.jour td{color:var(--led);font-weight:700}
+.facade{border-radius:6px;width:100%}
+.tiktok{margin-top:26px;font-size:15px;color:#d2cbbb}
+footer{background:#000;color:#bdb6a7;font-size:14px;padding:30px 0 34px}
+footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+footer img{height:34px;width:auto}
+.barre{display:none}
+
+@media (max-width:980px){
+  .nav ul{display:none}
+  .carte{columns:1}
+  .rangee{grid-template-columns:repeat(5,62vw);overflow-x:auto;scroll-snap-type:x mandatory;gap:18px;padding:30px 20px 0;margin:24px -20px 0}
+  .rangee figure{scroll-snap-align:center}
+  .equipe-grille,.venir-grille{grid-template-columns:1fr;gap:48px}
+  .resa,.equipe,.venir{padding:72px 0}
+  .salon{padding-top:72px}
+}
+@media (max-width:760px){
+  body{font-size:16px;padding-bottom:76px}
+  .nav{padding:10px 0}
+  .nav .btn{display:none}
+  .nav .logo img{height:36px}
+  h1{font-size:clamp(27px,8vw,38px)}
+  .voile{background:linear-gradient(0deg,rgba(9,9,9,.9),rgba(9,9,9,.45) 48%,rgba(9,9,9,0) 75%)}
+  .stop-intro{bottom:26px;right:20px}
+  .lead{margin-top:14px}
+  .cta{margin-top:20px;gap:10px}
+  .cta .btn{width:100%}
+  .note{margin-top:16px}
+  .indice{display:none}
+  .carton,.carton.droite,.carton.gauche{top:auto;bottom:26px;left:20px;right:20px;width:auto;margin-top:0;padding:20px 20px 18px}
+  .carton h2{font-size:30px}
+  .carton ul{margin:10px 0 14px}
+  .carton li{padding:7px 0;font-size:15px}
+  .stop-fin{padding-bottom:34px}
+  .svc{max-width:66%}
+  .barre{display:grid;grid-template-columns:1fr 1.3fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(23,23,23,.96);border-top:1px solid rgba(241,234,219,.18)}
+  .barre .btn{min-height:50px;padding:0 10px}
+  .walk-pin{height:calc(100svh - 76px)}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .btn,.stop,.stop.on,#scene3d{transition:none}
+}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.186.0/examples/jsm/"}}</script>
+</head>
+<body>
+<header class="entete" id="entete">
+  <div class="demo">Démo réalisée par Gabriel Fortun : exemple de site, pas le site officiel de l’établissement</div>
+  <div class="wrap nav">
+    <a class="logo" href="#walk" aria-label="The Platinum Barbershop, haut de page"><img src="img/logo.png" width="640" height="129" alt="The Platinum Barbershop"></a>
+    <nav aria-label="Sections"><ul>
+      <li><a href="#reserver">Réserver</a></li>
+      <li><a href="#salon">Le salon</a></li>
+      <li><a href="#equipe">L’équipe</a></li>
+      <li><a href="#venir">Adresse et horaires</a></li>
+    </ul></nav>
+    <a class="btn btn-clair btn-petit" href="#reserver">Prendre rendez-vous</a>
+  </div>
+</header>
+
+<main>
+<section class="walk" id="walk" aria-label="Visite du salon">
+  <div class="walk-pin">
+    <img class="poster" src="img/fauteuils.webp" width="768" height="1280" alt="" fetchpriority="high">
+    <canvas id="scene3d" aria-hidden="true" data-photos="img/allee.webp|img/salon-attente.webp|img/etagere.webp|img/accueil.webp|img/disques.webp|img/fauteuils.webp" data-logo="img/logo.png"></canvas>
+    <div class="voile"></div>
+
+    <div class="stop stop-intro on" data-a="-1" data-b="0.14">
+      <p class="etat" id="etat"><i></i><span>Ouvert tous les jours, de 10h à 20h</span></p>
+      <h1>Le barbershop de <span>Villeneuve-la-Garenne</span></h1>
+      <p class="lead">Coupes, barbe, locks, tresses, soins du visage et coloration. Vous choisissez votre créneau ici, vous payez sur place.</p>
+      <div class="cta">
+        <a class="btn btn-clair" href="#reserver">Prendre rendez-vous</a>
+        <a class="btn btn-ligne" href="tel:+33758852630">Appeler le 07 58 85 26 30</a>
+      </div>
+      <p class="note"><strong>4,9 sur 5</strong> d’après 280 clients sur Planity</p>
+    </div>
+
+    <div class="stop carton droite" data-a="0.19" data-b="0.36">
+      <h2>Les coupes</h2>
+      <ul><li><span>Coupe tondeuse</span><span>18 €</span></li><li><span>Coupe ciseaux</span><span>23 €</span></li><li><span>Coupe enfant</span><span>13 €</span></li><li><span>Coupe transformation</span><span>30 €</span></li></ul>
+      <a class="btn btn-clair btn-petit" href="#reserver">Réserver</a>
+    </div>
+    <div class="stop carton gauche" data-a="0.4" data-b="0.55">
+      <h2>Le barbier</h2>
+      <ul><li><span>Taille de barbe simple</span><span>13 €</span></li><li><span>Barbe sculptée</span><span>18 €</span></li><li><span>Rasage à l’ancienne</span><span>13 €</span></li><li><span>Contours de barbe</span><span>10 €</span></li></ul>
+      <a class="btn btn-clair btn-petit" href="#reserver">Réserver</a>
+    </div>
+    <div class="stop carton droite" data-a="0.59" data-b="0.75">
+      <h2>Locks et tresses</h2>
+      <ul><li><span>Retwist locks</span><span>50 à 100 €</span></li><li><span>Vanilles</span><span>dès 40 €</span></li><li><span>Barrel twist</span><span>50 €</span></li><li><span>Fulani</span><span>50 €</span></li></ul>
+      <a class="btn btn-clair btn-petit" href="#reserver">Réserver</a>
+    </div>
+    <div class="stop carton gauche" data-a="0.79" data-b="0.91">
+      <h2>Soins et coloration</h2>
+      <ul><li><span>Soin gommage</span><span>15 €</span></li><li><span>Black mask</span><span>15 €</span></li><li><span>Soin du visage complet</span><span>40 €</span></li><li><span>Coloration</span><span>dès 35 €</span></li></ul>
+      <a class="btn btn-clair btn-petit" href="#reserver">Réserver</a>
+    </div>
+
+    <div class="stop stop-fin" data-a="0.945" data-b="2">
+      <h2>Votre fauteuil vous attend</h2>
+      <div class="cta">
+        <a class="btn btn-clair" href="#reserver">Choisir mon créneau</a>
+        <a class="btn btn-ligne" href="tel:+33758852630">Appeler le salon</a>
+      </div>
+    </div>
+
+    <p class="indice"><b>Faites défiler pour avancer dans le salon</b>Cliquez sur un fauteuil pour le faire tourner</p>
+    <div class="avance" aria-hidden="true"><i></i></div>
+  </div>
+</section>
+
+<section class="resa" id="reserver">
+  <div class="wrap">
+    <div class="tete">
+      <h2>Réserver</h2>
+      <p>Les créneaux viennent du planning du salon, en direct. Choisissez la prestation, votre barber et l’heure. Confirmation immédiate, paiement sur place.</p>
+    </div>
+    <div class="resa-cadre" id="resa-cadre">
+      <p class="resa-etat" id="resa-etat">Chargement du planning…</p>
+      <div id="planity-ici"></div>
+    </div>
+    <div id="secours" hidden>
+      <div class="carte">
+      <section class="cat" id="coupes" aria-labelledby="h-coupes">
+        <h3 id="h-coupes">Les coupes</h3>
+        <ul>
+          <li><span class="svc"><span class="svc-name">Coupe tondeuse</span><span class="svc-meta">25 min</span></span><span class="dots" aria-hidden="true"></span><span class="price">18 €</span></li>
+          <li><span class="svc"><span class="svc-name">Coupe tondeuse + coiffage + barbe</span><span class="svc-meta">30 min</span></span><span class="dots" aria-hidden="true"></span><span class="price">23 €</span></li>
+          <li><span class="svc"><span class="svc-name">Coupe ciseaux</span><span class="svc-meta">30 min</span></span><span class="dots" aria-hidden="true"></span><span class="price">23 €</span></li>
+          <li><span class="svc"><span class="svc-name">Rasage de crâne</span><span class="svc-meta">20 min</span></span><span class="dots" aria-hidden="true"></span><span class="price">13 €</span></li>
+          <li><span class="svc"><span class="svc-name">Coupe enfant (moins de 10 ans)</span><span class="svc-meta">30 min</span></span><span class="dots" aria-hidden="true"></span><span class="price">13 €</span></li>
+          <li><span class="svc"><span class="svc-name">Contours</span><span class="svc-meta">15 min</span></span><span class="dots" aria-hidden="true"></span><span class="price">13 €</span></li>
+          <li><span class="svc"><span class="svc-name">Coupe transformation</span><span class="svc-meta">45 min</span></span><span class="dots" aria-hidden="true"></span><span class="price">30 €</span></li>
+          <li><span class="svc"><span class="svc-name">Coupe femme cheveux courts</span><span class="svc-meta">30 min</span></span><span class="dots" aria-hidden="true"></span><span class="price">35 €</span></li>
+          <li><span class="svc"><span class="svc-name">Motifs et design</span><span class="svc-meta">30 min, réservation par téléphone</span></span><span class="dots" aria-hidden="true"></span><span class="price">10 €</span></li>
+        </ul>
+      </section>
+
+      <section class="cat" id="barbier" aria-labelledby="h-barbier">
+        <h3 id="h-barbier">Le barbier</h3>
+        <ul>
+          <li><span class="svc"><span class="svc-name">Taille de barbe simple</span><span class="svc-meta">20 min</span></span><span class="dots" aria-hidden="true"></span><span class="price">13 €</span></li>
+          <li><span class="svc"><span class="svc-name">Rasage de barbe à l’ancienne</span><span class="svc-meta">20 min</span></span><span class="dots" aria-hidden="true"></span><span class="price">13 €</span></li>
+          <li><span class="svc"><span class="svc-name">Barbe sculptée</span><span class="svc-meta">30 min</span></span><span class="dots" aria-hidden="true"></span><span class="price">18 €</span></li>
+          <li><span class="svc"><span class="svc-name">Moustache / bouc</span><span class="svc-meta">20 min</span></span><span class="dots" aria-hidden="true"></span><span class="price">13 €</span></li>
+          <li><span class="svc"><span class="svc-name">Contours de barbe</span><span class="svc-meta">15 min</span></span><span class="dots" aria-hidden="true"></span><span class="price">10 €</span></li>
+          <li><span class="svc"><span class="svc-name">Coloration de barbe</span><span class="svc-meta">30 min</span></span><span class="dots" aria-hidden="true"></span><span class="price">15 €</span></li>
+        </ul>
+      </section>
+
+      <section class="cat" id="forfaits" aria-labelledby="h-forfaits">
+        <h3 id="h-forfaits">Les forfaits</h3>
+        <p class="cat-note">Shampooing compris.</p>
+        <ul>
+          <li><span class="svc"><span class="svc-name">Coupe tondeuse et barbe, tarif étudiant</span><span class="svc-meta">30 min</span></span><span class="dots" aria-hidden="true"></span><span class="price">18 €</span></li>
+          <li><span class="svc"><span class="svc-name">Coupe + shampooing</span><span class="svc-meta">30 min</span></span><span class="dots" aria-hidden="true"></span><span class="price">23 €</span></li>
+          <li><span class="svc"><span class="svc-name">Coupe + barbe sculptée</span><span class="svc-meta">30 min</span></span><span class="dots" aria-hidden="true"></span><span class="price">27 €</span></li>
+          <li><span class="svc"><span class="svc-name">Coupe ciseaux + coiffage</span><span class="svc-meta">30 min</span></span><span class="dots" aria-hidden="true"></span><span class="price">30 €</span></li>
+        </ul>
+      </section>
+
+      <section class="cat" id="locks" aria-labelledby="h-locks">
+        <h3 id="h-locks">Locks et tresses</h3>
+        <p class="cat-note">Le prix varie selon les spécificités de la prestation.</p>
+        <ul>
+          <li><span class="svc"><span class="svc-name">Retwist locks</span><span class="svc-meta">2 h 30</span></span><span class="dots" aria-hidden="true"></span><span class="price">50 à 100 €</span></li>
+          <li><span class="svc"><span class="svc-name">Retwist locks + coupe</span><span class="svc-meta">2 h 30</span></span><span class="dots" aria-hidden="true"></span><span class="price">dès 60 €</span></li>
+          <li><span class="svc"><span class="svc-name">Départ de locks en twist</span><span class="svc-meta">3 h</span></span><span class="dots" aria-hidden="true"></span><span class="price">70 à 100 €</span></li>
+          <li><span class="svc"><span class="svc-name">Départ de locks en nœud</span><span class="svc-meta">3 h 30</span></span><span class="dots" aria-hidden="true"></span><span class="price">80 à 150 €</span></li>
+          <li><span class="svc"><span class="svc-name">Vanilles</span><span class="svc-meta">2 h</span></span><span class="dots" aria-hidden="true"></span><span class="price">dès 40 €</span></li>
+          <li><span class="svc"><span class="svc-name">Barrel twist</span><span class="svc-meta">2 h</span></span><span class="dots" aria-hidden="true"></span><span class="price">50 €</span></li>
+          <li><span class="svc"><span class="svc-name">Flat twist</span><span class="svc-meta">1 h</span></span><span class="dots" aria-hidden="true"></span><span class="price">35 €</span></li>
+          <li><span class="svc"><span class="svc-name">Fulani</span><span class="svc-meta">1 h 30</span></span><span class="dots" aria-hidden="true"></span><span class="price">50 €</span></li>
+          <li><span class="svc"><span class="svc-name">Nattes collées simples</span><span class="svc-meta">45 min</span></span><span class="dots" aria-hidden="true"></span><span class="price">30 €</span></li>
+          <li><span class="svc"><span class="svc-name">Nattes collées design</span><span class="svc-meta">1 h</span></span><span class="dots" aria-hidden="true"></span><span class="price">dès 35 €</span></li>
+          <li><span class="svc"><span class="svc-name">Nattes collées + rajouts</span><span class="svc-meta">45 min</span></span><span class="dots" aria-hidden="true"></span><span class="price">50 à 70 €</span></li>
+          <li><span class="svc"><span class="svc-name">Dénatter + shampooing + soins</span><span class="svc-meta">30 min</span></span><span class="dots" aria-hidden="true"></span><span class="price">dès 10 €</span></li>
+        </ul>
+      </section>
+
+      <section class="cat" id="soins" aria-labelledby="h-soins">
+        <h3 id="h-soins">Les soins</h3>
+        <ul>
+          <li><span class="svc"><span class="svc-name">Soin gommage</span><span class="svc-meta">20 min</span></span><span class="dots" aria-hidden="true"></span><span class="price">15 €</span></li>
+          <li><span class="svc"><span class="svc-name">Black mask</span><span class="svc-meta">15 min</span></span><span class="dots" aria-hidden="true"></span><span class="price">15 €</span></li>
+          <li><span class="svc"><span class="svc-name">Vapozone + black mask + gommage</span><span class="svc-meta">30 min</span></span><span class="dots" aria-hidden="true"></span><span class="price">30 €</span></li>
+          <li><span class="svc"><span class="svc-name">Soin du visage complet</span><span class="svc-meta">30 min. Vapozone, black mask, gommage, extraction des points noirs</span></span><span class="dots" aria-hidden="true"></span><span class="price">40 €</span></li>
+          <li><span class="svc"><span class="svc-name">Soin cheveux</span><span class="svc-meta">10 min, réservation par téléphone</span></span><span class="dots" aria-hidden="true"></span><span class="price">10 €</span></li>
+        </ul>
+      </section>
+
+      <section class="cat" id="coloration" aria-labelledby="h-coloration">
+        <h3 id="h-coloration">La coloration</h3>
+        <p class="cat-note">Le prix varie selon les spécificités de la prestation.</p>
+        <ul>
+          <li><span class="svc"><span class="svc-name">Décoloration</span><span class="svc-meta">30 min</span></span><span class="dots" aria-hidden="true"></span><span class="price">dès 30 €</span></li>
+          <li><span class="svc"><span class="svc-name">Coloration</span><span class="svc-meta">30 min</span></span><span class="dots" aria-hidden="true"></span><span class="price">dès 35 €</span></li>
+          <li><span class="svc"><span class="svc-name">Semi-permanent</span><span class="svc-meta">30 min</span></span><span class="dots" aria-hidden="true"></span><span class="price">dès 20 €</span></li>
+        </ul>
+      </section>
+      </div>
+    </div>
+    <div class="resa-pied">
+      <a class="btn btn-noir btn-petit" href="tel:+33758852630">Réserver par téléphone : 07 58 85 26 30</a>
+      <span>Motifs et design, et soin cheveux : par téléphone uniquement.</span>
+      <a id="lien-planity" href="https://www.planity.com/the-platinum-barbershop-vlg-92390-villeneuve-la-garenne" target="_blank" rel="noopener" hidden>Ouvrir la réservation sur Planity</a>
+    </div>
+    <noscript><p>Pour réserver : <a href="https://www.planity.com/the-platinum-barbershop-vlg-92390-villeneuve-la-garenne">la page Planity du salon</a> ou le 07 58 85 26 30.</p></noscript>
+  </div>
+</section>
+
+<section class="salon" id="salon">
+  <div class="wrap">
+    <div class="tete">
+      <h2>Le salon, en vrai</h2>
+      <p>Une rangée de fauteuils face aux miroirs en arche, des canapés Chesterfield pour patienter, des maillots encadrés et des disques de platine au mur.</p>
+    </div>
+    <div class="rangee">
+      <figure><div class="arche"><img src="img/allee.webp" width="600" height="1000" loading="lazy" alt="L’allée des fauteuils"></div><figcaption>L’allée des fauteuils</figcaption></figure>
+      <figure><div class="arche"><img src="img/etagere.webp" width="600" height="1000" loading="lazy" alt="L’étagère en arche"></div><figcaption>L’étagère en arche</figcaption></figure>
+      <figure><div class="arche"><img src="img/salon-attente.webp" width="600" height="1000" loading="lazy" alt="Le coin attente"></div><figcaption>Le coin attente</figcaption></figure>
+      <figure><div class="arche"><img src="img/disques.webp" width="600" height="1000" loading="lazy" alt="Les disques au mur"></div><figcaption>Les disques au mur</figcaption></figure>
+      <figure><div class="arche"><img src="img/accueil.webp" width="600" height="1000" loading="lazy" alt="L’accueil"></div><figcaption>L’accueil</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="equipe" id="equipe">
+  <div class="wrap equipe-grille">
+    <div>
+      <h2>L’équipe</h2>
+      <ul class="noms"><li>Bob</li><li>JR</li><li>William</li><li>Noémie</li><li>Bénédicte</li><li>NT</li><li>Sonia</li></ul>
+      <dl class="scores">
+        <dt>Accueil</dt><dd>4,9</dd>
+        <dt>Propreté</dt><dd>4,9</dd>
+        <dt>Cadre et ambiance</dt><dd>4,9</dd>
+        <dt>Qualité de la prestation</dt><dd>4,9</dd>
+      </dl>
+      <p class="source">Notes sur 5 données par 280 clients après leur rendez-vous, sur Planity.</p>
+    </div>
+    <ul class="avis">
+      <li><blockquote>« Merci à William pour l’écoute et la coupe qui est parfaite »</blockquote><cite>Avis client sur Planity, 9 août 2026</cite></li>
+      <li><blockquote>« Un grand merci à Noémie qui à fais mes vanilles ! Le rendu est superbe »</blockquote><cite>Avis client sur Planity, 10 septembre 2026</cite></li>
+      <li><blockquote>« Bonne ambiance, Accueillant et merci aux coiffeurs pour leur gentillesse et leur professionnalisme »</blockquote><cite>Avis client sur Planity, 15 septembre 2026</cite></li>
+      <li><blockquote>« L’accueil, les prestations et l’ambiance sont aux max du professionnalisme et c’est top »</blockquote><cite>Avis client sur Planity, 29 juin 2026</cite></li>
+    </ul>
+  </div>
+</section>
+
+<section class="venir" id="venir">
+  <div class="wrap venir-grille">
+    <div>
+      <h2>Venir au salon</h2>
+      <address>107 Voie Promenade<br>92390 Villeneuve-la-Garenne</address>
+      <div class="cta">
+        <a class="btn btn-clair" href="https://www.google.com/maps?daddr=48.93428319999999,2.3293592" target="_blank" rel="noopener">Voir l’itinéraire</a>
+        <a class="btn btn-ligne" href="tel:+33758852630">07 58 85 26 30</a>
+      </div>
+      <table class="horaires" id="horaires">
+        <caption style="position:absolute;left:-9999px">Horaires d’ouverture</caption>
+        <tbody><tr data-j="0"><th scope="row">Lundi</th><td>10h à 20h</td></tr><tr data-j="1"><th scope="row">Mardi</th><td>10h à 20h</td></tr><tr data-j="2"><th scope="row">Mercredi</th><td>10h à 20h</td></tr><tr data-j="3"><th scope="row">Jeudi</th><td>10h à 20h</td></tr><tr data-j="4"><th scope="row">Vendredi</th><td>10h à 20h</td></tr><tr data-j="5"><th scope="row">Samedi</th><td>10h à 20h</td></tr><tr data-j="6"><th scope="row">Dimanche</th><td>10h à 20h</td></tr></tbody>
+      </table>
+      <p class="tiktok">Les coupes du moment sont sur TikTok : <a href="https://www.tiktok.com/@theplatinumbarbervlg" target="_blank" rel="noopener">@theplatinumbarbervlg</a></p>
+    </div>
+    <img class="facade" src="img/facade.webp" width="1200" height="860" loading="lazy" alt="La façade du salon, enseigne noire The Platinum Barbershop, au 107 Voie Promenade">
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="img/logo.png" width="640" height="129" alt="The Platinum Barbershop">
+    <p>107 Voie Promenade, 92390 Villeneuve-la-Garenne. Réservation en ligne avec Planity.</p>
+  </div>
+</footer>
+
+<div class="barre">
+  <a class="btn btn-ligne" href="tel:+33758852630">Appeler</a>
+  <a class="btn btn-clair" href="#reserver">Prendre rendez-vous</a>
+</div>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"HairSalon","name":"The Platinum Barbershop VLG","telephone":"+33758852630","address":{"@type":"PostalAddress","streetAddress":"107 Voie Promenade","postalCode":"92390","addressLocality":"Villeneuve-la-Garenne","addressCountry":"FR"},"geo":{"@type":"GeoCoordinates","latitude":48.9342832,"longitude":2.3293592},"openingHours":"Mo-Su 10:00-20:00","priceRange":"€"}
+</script>
+<script>
+(function(){
+  var d=document, root=d.documentElement;
+  /* ouvert / fermé, heure de Paris */
+  try{
+    var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Paris',weekday:'short',hour:'numeric',hourCycle:'h23'}).formatToParts(new Date());
+    var h=0,w='';p.forEach(function(x){if(x.type==='hour')h=parseInt(x.value,10);if(x.type==='weekday')w=x.value;});
+    var j=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].indexOf(w);
+    var e=d.getElementById('etat'),s=e.querySelector('span');
+    if(h>=10&&h<20){s.textContent='Ouvert maintenant, jusqu’à 20h';}
+    else{e.classList.add('ferme');s.textContent=h<10?'Fermé pour l’instant, ouvre à 10h':'Fermé pour l’instant, ouvre demain à 10h';}
+    var r=d.querySelector('#horaires tr[data-j="'+j+'"]');if(r)r.className='jour';
+  }catch(_){}
+
+  /* avancée dans la visite : pilote les cartons et la scène 3D */
+  var walk=d.getElementById('walk'),pin=walk.querySelector('.walk-pin'),stops=[].slice.call(walk.querySelectorAll('.stop')),entete=d.getElementById('entete'),attente=false;
+  function maj(){
+    attente=false;
+    var r=walk.getBoundingClientRect(),total=r.height-pin.offsetHeight;
+    var p=total>0?Math.min(1,Math.max(0,-r.top/total)):0;
+    window.__walkP=p;
+    pin.style.setProperty('--p',p.toFixed(4));
+    pin.style.setProperty('--voile',Math.max(0,1-p/0.12).toFixed(3));
+    if(!root.classList.contains('no3d'))stops.forEach(function(el){el.classList.toggle('on',p>=parseFloat(el.dataset.a)&&p<parseFloat(el.dataset.b));});
+    entete.classList.toggle('plein',r.bottom<160);
+  }
+  function demande(){if(!attente){attente=true;requestAnimationFrame(maj);}}
+  addEventListener('scroll',demande,{passive:true});addEventListener('resize',demande);maj();
+
+  /* réservation : le planning Planity du salon, chargé à l'approche de la section */
+  var lance=false,cadre=d.getElementById('resa-cadre');
+  function secours(){d.getElementById('secours').hidden=false;d.getElementById('lien-planity').hidden=false;d.getElementById('resa-etat').textContent='Le planning ne s’affiche pas ici pour le moment. Voici les tarifs, et la réservation reste possible sur Planity ou par téléphone.';}
+  function charger(){
+    if(lance)return;lance=true;
+    var box=d.getElementById('planity-ici');
+    window.planity={key:'-NoS4qdoioIz8I_n88Yi',primaryColor:'#171717',container:box};
+    var base='https://d2skjte8udjqxw.cloudfront.net/widget/production/2/';
+    function js(u,ok){var s=d.createElement('script');s.src=base+u;s.onload=ok;s.onerror=secours;d.body.appendChild(s);}
+    js('polyfills.latest.js',function(){js('app.latest.js',function(){});});
+    var t=setTimeout(secours,20000);
+    var mo=new MutationObserver(function(){if(box.textContent.length>80){clearTimeout(t);cadre.classList.add('charge');mo.disconnect();}});
+    mo.observe(box,{childList:true,subtree:true});
+  }
+  if('IntersectionObserver' in window){new IntersectionObserver(function(en,o){if(en[0].isIntersecting){charger();o.disconnect();}},{rootMargin:'1400px'}).observe(d.getElementById('reserver'));}else{charger();}
+  [].forEach.call(d.querySelectorAll('a[href="#reserver"]'),function(a){a.addEventListener('click',charger);});
+})();
+</script>
+<script type="module" src="js/salon3d.js"></script>
+</body>
+</html>
