@@ -7,6 +7,11 @@
 <meta name="description" content="Hôtel quatre étoiles à Port El Kantaoui, Sousse. 233 chambres rénovées, trois piscines, un spa, entre la marina et le golf.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0D2B2E">
+<meta property="og:title" content="Golf Résidence, Port El Kantaoui">
+<meta property="og:description" content="233 chambres, trois piscines, un spa, et le golf d'El Kantaoui pour jardin.">
+<meta property="og:image" content="https://gabrielfortun.com/demos/golf-residence/photos/vue-piscine.jpg">
+<meta property="og:url" content="https://gabrielfortun.com/demos/golf-residence/">
+<meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
@@ -16,58 +21,66 @@
   --lagune-2:#143A3D;
   --ivoire:#F5F0E6;
   --chaux:#FFFDF8;      /* les arcades de la façade */
-  --verre:#86D3C7;      /* les vitrages turquoise de l'entrée */
   --dore:#C9A66B;       /* le sable en fin de journée */
+  --bronze:#8A6D3B;
   --titre:"Bodoni Moda","Didot","Bodoni 72",serif;
   --texte:"Jost","Avenir Next",system-ui,sans-serif;
+  --bord:clamp(20px,6vw,96px);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--lagune);color:var(--lagune);font-family:var(--texte);font-weight:300;font-size:18px;line-height:1.65}
 img{display:block;max-width:100%}
 a{color:inherit}
+button{font:inherit;color:inherit}
 h1,h2,h3{font-family:var(--titre);font-weight:400;margin:0;line-height:1;letter-spacing:-.015em}
 p{margin:0}
 :focus-visible{outline:2px solid var(--dore);outline-offset:4px}
 .dedans{max-width:1240px;margin:0 auto}
 
 /* bandeau */
-.bandeau{position:fixed;inset:0 0 auto 0;z-index:30;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px;padding:14px clamp(18px,4vw,56px);color:var(--ivoire);background:rgba(13,43,46,.62);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(245,240,230,.14)}
+.bandeau{position:fixed;inset:0 0 auto 0;z-index:30;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px;padding:12px clamp(18px,4vw,56px);color:var(--ivoire);background:rgba(13,43,46,.62);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(245,240,230,.14)}
 .bandeau nav{display:flex;gap:30px;font-size:15px;font-weight:400}
 .bandeau nav a{text-decoration:none;padding:4px 0;border-bottom:1px solid transparent;transition:border-color .2s}
 .bandeau nav a:hover{border-color:var(--dore)}
 .marque{font-family:var(--titre);font-size:24px;text-decoration:none;white-space:nowrap;letter-spacing:.01em}
 .bandeau .droite{justify-self:end;display:flex;align-items:center;gap:22px;font-size:15px;font-weight:400}
+.bandeau .tel{text-decoration:none}
+#langue{background:none;border:0;padding:6px 2px;cursor:pointer;font-size:15px;font-weight:400;letter-spacing:.06em;border-bottom:1px solid rgba(245,240,230,.4)}
+#langue:hover{border-color:var(--dore)}
 .bouton{display:inline-block;font-family:var(--texte);font-weight:400;font-size:15px;letter-spacing:.04em;text-decoration:none;padding:12px 26px;border:1px solid var(--dore);color:var(--ivoire);background:transparent;cursor:pointer;transition:background .25s,color .25s}
 .bouton:hover{background:var(--dore);color:var(--lagune)}
 .bouton.plein{background:var(--dore);color:var(--lagune)}
 .bouton.plein:hover{background:#D9B981}
-.bouton.sombre{color:var(--lagune)}
-.bouton.sombre:hover{color:var(--lagune)}
 
 /* seuil : l'arche s'ouvre sur l'hôtel */
-#seuil{position:relative;height:240vh;color:var(--ivoire)}
+#seuil{position:relative;height:250vh;color:var(--ivoire)}
 .scene{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--lagune)}
 #eau{position:absolute;inset:0;width:100%;height:100%;display:block}
 .arche{position:absolute;left:50%;top:54%;transform:translate(-50%,-50%);overflow:hidden;border-radius:999px 999px 0 0;will-change:width,height}
 .arche img{width:100%;height:100%;object-fit:cover;will-change:transform}
-.arche::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,43,46,.25),rgba(13,43,46,0) 28%,rgba(13,43,46,0) 42%,rgba(13,43,46,.9));opacity:var(--voile,0)}
+.arche::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,43,46,.25),rgba(13,43,46,0) 28%,rgba(13,43,46,0) 38%,rgba(13,43,46,.92));opacity:var(--voile,0)}
 .seuil-titre{position:absolute;left:0;right:0;top:50%;transform:translateY(-58%);text-align:center;pointer-events:none}
 .seuil-titre h1{font-size:clamp(64px,15.5vw,270px);line-height:.86;letter-spacing:-.03em;text-shadow:0 2px 50px rgba(13,43,46,.55)}
 .seuil-titre h1 i{font-weight:400}
 .seuil-coins{position:absolute;inset:auto clamp(18px,4vw,56px) clamp(22px,4vh,44px);display:flex;justify-content:space-between;align-items:end;font-size:15px;font-weight:400;letter-spacing:.03em}
 .seuil-coins .fil{display:flex;align-items:center;gap:14px}
 .seuil-coins .fil::before{content:"";width:1px;height:46px;background:var(--dore)}
-.legende{position:absolute;left:clamp(18px,6vw,96px);right:clamp(18px,6vw,96px);bottom:clamp(40px,9vh,110px);max-width:21em;font-family:var(--titre);font-style:italic;font-size:clamp(26px,3.3vw,50px);line-height:1.12;opacity:0}
+.arrivee{position:absolute;left:var(--bord);right:var(--bord);bottom:clamp(28px,6vh,64px);display:flex;justify-content:space-between;align-items:flex-end;gap:40px;opacity:0;pointer-events:none}
+.arrivee.la{pointer-events:auto}
+.legende{max-width:17em;font-family:var(--titre);font-style:italic;font-size:clamp(26px,3.1vw,48px);line-height:1.12}
+.barre{display:flex;align-items:stretch;background:rgba(255,253,248,.96);color:var(--lagune);text-decoration:none;flex:0 0 auto}
+.barre span{display:grid;gap:2px;padding:14px 26px;border-right:1px solid rgba(13,43,46,.16);font-size:13px;font-weight:400;letter-spacing:.04em;min-width:128px}
+.barre span b{font-family:var(--titre);font-weight:400;font-size:21px;letter-spacing:0}
+.barre em{font-style:normal;display:flex;align-items:center;padding:0 28px;background:var(--dore);font-size:15px;font-weight:400;letter-spacing:.04em;transition:background .25s}
+.barre:hover em{background:#D9B981}
 
 /* sections */
-.pan{position:relative;z-index:2;padding:clamp(84px,11vw,168px) clamp(20px,6vw,96px)}
+.pan{position:relative;z-index:2;padding:clamp(84px,11vw,168px) var(--bord)}
 .clair{background:var(--ivoire)}
 .sombre-fond{background:var(--lagune);color:var(--ivoire)}
-.pan h2{font-size:clamp(44px,6.6vw,104px)}
-.pan h2 i{font-weight:400}
-.sur{font-family:var(--titre);font-style:italic;font-size:21px;color:#8A6D3B;margin-bottom:18px}
-.sombre-fond .sur{color:var(--dore)}
+.pan h2{font-size:clamp(42px,6.2vw,98px)}
+.note{font-size:16px;color:rgba(245,240,230,.82)}
 
 .maison .grille{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(32px,7vw,120px);align-items:end}
 .maison blockquote{margin:0;font-family:var(--titre);font-style:italic;font-size:clamp(34px,4.7vw,72px);line-height:1.08;letter-spacing:-.015em}
@@ -80,47 +93,80 @@ p{margin:0}
 .reperes dt{font-family:var(--titre);font-size:clamp(24px,2.4vw,34px);line-height:1.1}
 .reperes dd{margin:6px 0 0;font-size:15px;font-weight:400}
 
+/* la journée : les arcades défilent, la lumière change */
+#journee{position:relative;z-index:2}
+.jr-scene{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--ivoire);color:var(--lagune);transition:color .5s}
+.jr-scene.nuit{color:var(--ivoire)}
+.jr-tete{position:absolute;z-index:2;top:calc(64px + 4.5vh);left:var(--bord);right:var(--bord);display:flex;justify-content:space-between;align-items:baseline;gap:24px}
+.jr-tete h2{font-size:clamp(26px,3vw,44px)}
+.jr-tete p{font-size:15px;font-weight:400;letter-spacing:.03em}
+.jr-piste{position:absolute;top:8vh;bottom:0;left:0;display:flex;align-items:center;gap:8vw;padding:0 16vw 0 var(--bord);will-change:transform}
+.moment{flex:0 0 auto;display:grid;grid-template-columns:auto min(21em,32vw);gap:3.2vw;align-items:end}
+.moment .fen{width:min(31vw,47vh);height:63vh;border-radius:999px 999px 0 0;overflow:hidden}
+.moment img{width:100%;height:100%;object-fit:cover}
+.moment h3{font-style:italic;font-size:clamp(44px,5.4vw,88px);line-height:.95;white-space:nowrap}
+.moment p{margin-top:20px;font-weight:400;max-width:19em}
+.jr-fil{position:absolute;left:var(--bord);right:var(--bord);bottom:clamp(20px,4vh,40px);height:1px}
+.jr-fil::before{content:"";position:absolute;inset:-1px 0;background:var(--dore);transform-origin:left;transform:scaleX(var(--p,0))}
+.jr-fil{background:rgba(128,128,128,.35)}
+
 .chambres .tete{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px);align-items:end}
 .chambres .tete p{max-width:28em}
-.ruban{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;margin:clamp(40px,6vw,80px) calc(-1 * clamp(20px,6vw,96px)) 0;padding:0 clamp(20px,6vw,96px) 18px;scrollbar-width:thin;scrollbar-color:var(--dore) transparent}
-.ruban figure{margin:0;flex:0 0 min(64vw,820px);scroll-snap-align:center;overflow:hidden}
-.ruban img{width:100%;aspect-ratio:3/2;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
-.ruban figure:hover img{transform:scale(1.04)}
-.ruban-nav{display:flex;gap:10px;justify-content:flex-end;margin-top:14px}
-.ruban-nav button{width:52px;height:52px;border:1px solid rgba(245,240,230,.4);background:none;color:var(--ivoire);font-family:var(--titre);font-size:22px;cursor:pointer;transition:border-color .2s,background .2s}
-.ruban-nav button:hover{border-color:var(--dore);background:rgba(201,166,107,.15)}
+.visionneuse{margin-top:clamp(40px,6vw,80px)}
+.cadre{position:relative;aspect-ratio:16/9;max-height:78vh;width:100%;overflow:hidden;background:var(--lagune-2)}
+.cadre img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s}
+.cadre img.vue{opacity:1}
+.vis-bas{display:flex;align-items:center;gap:22px;margin-top:16px}
+.compte{font-family:var(--titre);font-size:28px;white-space:nowrap;min-width:4.6em}
+.compte small{font-size:17px;color:rgba(245,240,230,.6)}
+.vignettes{flex:1;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:4px}
+.vignettes::-webkit-scrollbar{display:none}
+.vignettes button{flex:0 0 84px;height:58px;padding:0;border:0;background:none;cursor:pointer;opacity:.45;transition:opacity .25s;outline-offset:2px}
+.vignettes button img{width:100%;height:100%;object-fit:cover}
+.vignettes button:hover{opacity:.8}
+.vignettes button[aria-current="true"]{opacity:1;outline:1px solid var(--dore)}
+.fleches{display:flex;gap:10px}
+.fleches button{width:52px;height:52px;border:1px solid rgba(245,240,230,.4);background:none;color:var(--ivoire);font-family:var(--titre);font-size:22px;cursor:pointer;transition:border-color .2s,background .2s}
+.fleches button:hover{border-color:var(--dore);background:rgba(201,166,107,.15)}
 .categories{list-style:none;margin:clamp(48px,7vw,96px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(245,240,230,.3)}
-.categories li{padding:26px 24px 0 0}
+.categories li{padding:26px 24px 0 0;display:flex;flex-direction:column;align-items:flex-start}
 .categories h3{font-size:clamp(24px,2.3vw,32px);line-height:1.1}
-.categories p{font-size:16px;margin-top:10px;color:rgba(245,240,230,.82)}
-.dotation{margin-top:clamp(36px,5vw,60px);max-width:46em;font-size:16px;color:rgba(245,240,230,.82)}
+.categories p{font-size:16px;margin:10px 0 16px;color:rgba(245,240,230,.82);flex:1}
+.lien{background:none;border:0;border-bottom:1px solid var(--dore);padding:2px 0;font-size:15px;font-weight:400;letter-spacing:.03em;cursor:pointer;text-decoration:none}
+.lien:hover{color:var(--dore)}
+.dotation{margin-top:clamp(36px,5vw,60px);max-width:46em}
 .dotation b{font-weight:400;color:var(--dore)}
 
 .bassins{padding:0;background:var(--lagune);color:var(--ivoire)}
-.bassins .grand{position:relative;min-height:min(92vh,900px);display:flex;align-items:flex-end}
-.bassins .grand img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.bassins .grand::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,43,46,0) 35%,rgba(13,43,46,.82))}
-.bassins .mot{position:relative;z-index:1;padding:clamp(28px,6vw,96px);max-width:900px}
+.bassins .grand{position:relative;height:min(96vh,940px);overflow:hidden;display:flex;align-items:flex-end}
+.bassins .grand img{position:absolute;left:0;top:-12%;width:100%;height:124%;object-fit:cover;will-change:transform}
+.bassins .grand::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,43,46,0) 35%,rgba(13,43,46,.86))}
+.bassins .mot{position:relative;z-index:1;padding:var(--bord);max-width:980px}
 .bassins .mot p{max-width:30em;margin-top:22px;font-weight:400}
-.bassins .duo{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:18px clamp(20px,6vw,96px) clamp(84px,11vw,168px)}
-.bassins .duo figure{margin:0;overflow:hidden}
-.bassins .duo img{width:100%;aspect-ratio:16/10;object-fit:cover}
-.bassins figcaption,.table figcaption{font-size:14px;margin-top:10px;font-weight:400}
+.bassins .suite{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,6vw,96px);align-items:center;padding:clamp(48px,6vw,96px) var(--bord) clamp(84px,11vw,168px)}
+.bassins .suite img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.trois{margin:0;padding:0}
+.trois div{padding:24px 0;border-top:1px solid rgba(245,240,230,.25)}
+.trois div:last-child{border-bottom:1px solid rgba(245,240,230,.25)}
+.trois dt{font-family:var(--titre);font-size:clamp(26px,2.6vw,36px)}
+.trois dd{margin:6px 0 0;color:rgba(245,240,230,.82)}
 
-.table .grille{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(32px,6vw,96px);align-items:start;margin-top:clamp(40px,6vw,80px)}
-.table .texte p+p{margin-top:18px}
-.table .photos{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.table .photos figure{margin:0}
-.table .photos figure:first-child{grid-column:1/-1}
-.table .photos img{width:100%;aspect-ratio:16/10;object-fit:cover}
-.table .photos figure:first-child img{aspect-ratio:16/9}
+.table .haut{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px);align-items:end}
+.table .haut p+p{margin-top:16px}
+.mosaique{display:grid;grid-template-columns:1.5fr 1fr 1fr;grid-template-rows:auto auto;gap:18px;margin-top:clamp(40px,6vw,80px)}
+.mosaique figure{margin:0;position:relative;overflow:hidden}
+.mosaique img{width:100%;height:100%;object-fit:cover}
+.mosaique figure:nth-child(1){grid-row:1/3}
+.mosaique figure:nth-child(1) img{position:absolute;inset:0}
+.mosaique figure:nth-child(2){grid-column:2/4}
+.mosaique figcaption{position:absolute;left:0;bottom:0;padding:8px 14px;background:var(--ivoire);font-size:14px;font-weight:400}
 .soins{display:grid;grid-template-columns:repeat(2,1fr);gap:0 clamp(32px,6vw,96px);margin:clamp(56px,8vw,110px) 0 0;padding:0;border-top:1px solid rgba(13,43,46,.35)}
 .soins div{padding:24px 0}
 .soins dt{font-family:var(--titre);font-size:clamp(26px,2.6vw,36px)}
 .soins dd{margin:8px 0 0;max-width:30em}
 
 .autour .grille{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,7vw,120px);margin-top:clamp(40px,6vw,80px);align-items:start}
-.distances{list-style:none;margin:0;padding:0}
+.distances{list-style:none;margin:0 0 26px;padding:0}
 .distances li{display:flex;justify-content:space-between;gap:20px;align-items:baseline;padding:18px 0;border-top:1px solid rgba(245,240,230,.25)}
 .distances li:last-child{border-bottom:1px solid rgba(245,240,230,.25)}
 .distances span{font-weight:400}
@@ -134,46 +180,99 @@ p{margin:0}
 .adresses strong{display:block;font-family:var(--titre);font-weight:400;font-size:26px}
 .adresses li span{font-size:16px;color:rgba(245,240,230,.82)}
 
-.reserver .grille{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(32px,7vw,120px);margin-top:clamp(40px,6vw,80px);align-items:start}
-.reserver .contact a{display:block;font-family:var(--titre);font-size:clamp(26px,2.8vw,38px);text-decoration:none;margin-top:8px}
-.reserver .contact a:hover{color:#8A6D3B}
-.reserver .contact p{margin-top:22px}
-form{display:grid;grid-template-columns:1fr 1fr;gap:22px 20px;background:var(--chaux);padding:clamp(24px,4vw,48px);border-radius:240px 240px 0 0;padding-top:clamp(70px,9vw,120px)}
-label{display:grid;gap:6px;font-size:14px;font-weight:400;letter-spacing:.03em}
-label.large{grid-column:1/-1}
-input,select,textarea{font:inherit;font-weight:400;font-size:17px;color:var(--lagune);background:transparent;border:0;border-bottom:1px solid rgba(13,43,46,.5);border-radius:0;padding:8px 0;width:100%}
-input:focus,select:focus,textarea:focus{outline:0;border-bottom-color:#8A6D3B;box-shadow:0 1px 0 #8A6D3B}
-textarea{min-height:70px;resize:vertical}
-form .bas{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:18px;margin-top:6px}
+/* réserver */
+.reserver .haut{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px);align-items:end}
+.reserver .haut p{max-width:28em}
+.sejour{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(24px,3vw,48px);margin-top:clamp(40px,6vw,80px);align-items:start}
+.cal{background:var(--chaux);padding:clamp(20px,3vw,40px)}
+.cal-tete{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.cal-tete button{width:44px;height:44px;border:1px solid rgba(13,43,46,.3);background:none;cursor:pointer;font-family:var(--titre);font-size:20px}
+.cal-tete button:hover:not(:disabled){border-color:var(--bronze);background:rgba(201,166,107,.18)}
+.cal-tete button:disabled{opacity:.3;cursor:default}
+.cal-tete p{font-size:15px;font-weight:400}
+.mois{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,44px)}
+.mois h3{font-size:26px;text-align:center;margin-bottom:14px;text-transform:capitalize}
+.semaine,.jours{display:grid;grid-template-columns:repeat(7,1fr)}
+.semaine span{text-align:center;font-size:13px;font-weight:400;padding:6px 0;color:rgba(13,43,46,.62)}
+.jours button{aspect-ratio:1;border:0;background:none;cursor:pointer;font-size:16px;font-weight:400;padding:0}
+.jours button:hover:not(:disabled){box-shadow:inset 0 0 0 1px var(--bronze)}
+.jours button:disabled{color:rgba(13,43,46,.28);cursor:default}
+.jours button.entre{background:rgba(201,166,107,.26)}
+.jours button.bout{background:var(--lagune);color:var(--ivoire)}
+.fiche{background:var(--lagune);color:var(--ivoire);padding:clamp(22px,2.6vw,36px);display:grid;gap:20px;position:sticky;top:88px}
+.fiche h3{font-size:30px;font-style:italic}
+.dates{display:grid;grid-template-columns:1fr 1fr;border:1px solid rgba(245,240,230,.3)}
+.dates div{padding:12px 14px;font-size:13px;font-weight:400;letter-spacing:.04em}
+.dates div+div{border-left:1px solid rgba(245,240,230,.3)}
+.dates b{display:block;font-family:var(--titre);font-weight:400;font-size:21px;letter-spacing:0;margin-top:2px}
+.nuits{font-size:15px;font-weight:400;color:var(--dore);min-height:1.6em;margin-top:-8px}
+.ligne{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:400;font-size:16px}
+.pas{display:flex;align-items:center;gap:6px}
+.pas button{width:38px;height:38px;border:1px solid rgba(245,240,230,.4);background:none;cursor:pointer;font-size:20px;line-height:1}
+.pas button:hover:not(:disabled){border-color:var(--dore)}
+.pas button:disabled{opacity:.3;cursor:default}
+.pas output{min-width:1.6em;text-align:center;font-family:var(--titre);font-size:22px}
+.champ{display:grid;gap:6px;font-size:13px;font-weight:400;letter-spacing:.04em}
+.champ select,.champ input,.champ textarea{font:inherit;font-weight:400;font-size:17px;letter-spacing:0;color:var(--ivoire);background:transparent;border:0;border-bottom:1px solid rgba(245,240,230,.5);border-radius:0;padding:8px 0;width:100%}
+.champ select option{color:var(--lagune)}
+.champ textarea{min-height:56px;resize:vertical}
+.champ select:focus,.champ input:focus,.champ textarea:focus{outline:0;border-bottom-color:var(--dore);box-shadow:0 1px 0 var(--dore)}
+.envois{display:grid;gap:10px}
+.envois .bouton{text-align:center;width:100%}
 #etat{font-size:15px;font-weight:400;min-height:1.5em}
-#etat.erreur{color:#A1281F}
+#etat.erreur{color:#F2B8A6}
+.direct{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:clamp(40px,5vw,64px);border-top:1px solid rgba(13,43,46,.35);padding-top:24px}
+.direct p{font-size:15px;font-weight:400}
+.direct a,.direct b{display:block;font-family:var(--titre);font-weight:400;font-size:clamp(22px,2.3vw,32px);text-decoration:none;margin-top:4px}
+.direct a:hover{color:var(--bronze)}
 
-footer{position:relative;z-index:2;background:#081C1E;color:rgba(245,240,230,.75);padding:44px clamp(20px,6vw,96px);font-size:14px;font-weight:400}
+footer{position:relative;z-index:2;background:#081C1E;color:rgba(245,240,230,.75);padding:44px var(--bord);font-size:14px;font-weight:400}
 footer .dedans{display:flex;flex-wrap:wrap;gap:12px 48px;justify-content:space-between;align-items:baseline}
 footer strong{font-family:var(--titre);font-weight:400;font-size:22px;color:var(--ivoire)}
+.pouce{display:none}
 
 @media (max-width:900px){
   body{font-size:17px}
   .bandeau{grid-template-columns:1fr auto}
-  .bandeau nav{display:none}
-  .bandeau .droite .tel{display:none}
+  .bandeau nav,.bandeau .tel{display:none}
   .marque{font-size:21px}
-  .maison .grille,.chambres .tete,.table .grille,.autour .grille,.reserver .grille{grid-template-columns:1fr}
+  .bandeau .droite{gap:16px}
+  .bandeau .bouton{padding:10px 18px}
+  .maison .grille,.chambres .tete,.table .haut,.autour .grille,.reserver .haut,.sejour,.bassins .suite{grid-template-columns:1fr}
   .maison figure{max-width:300px;margin:0 auto}
   .reperes,.categories{grid-template-columns:1fr 1fr}
   .reperes div,.categories li{padding-bottom:8px}
-  .ruban figure{flex-basis:84vw}
-  .bassins .duo{grid-template-columns:1fr}
-  .soins,.adresses ul{grid-template-columns:1fr}
-  form{grid-template-columns:1fr;border-radius:170px 170px 0 0}
-  .seuil-coins .droite-coin{display:none}
+  .soins,.adresses ul,.direct{grid-template-columns:1fr}
+  .seuil-coins .droite-coin,.barre{display:none}
   .seuil-titre h1{font-size:23vw}
+  #journee{height:auto !important}
+  .jr-scene{position:relative;height:auto;overflow:visible;padding:clamp(84px,11vw,168px) var(--bord)}
+  .jr-tete{position:static;display:block}
+  .jr-tete h2{font-size:clamp(40px,10vw,60px)}
+  .jr-tete p,.jr-fil{display:none}
+  .jr-piste{position:static;display:grid;gap:56px;padding:0;margin-top:44px;transform:none !important}
+  .moment{grid-template-columns:1fr;gap:18px}
+  .moment .fen{width:100%;height:auto;aspect-ratio:4/5}
+  .cadre{aspect-ratio:4/3}
+  .vis-bas{flex-wrap:wrap}
+  .vignettes{order:3;flex-basis:100%}
+  .fleches{margin-left:auto}
+  .mosaique{grid-template-columns:1fr 1fr}
+  .mosaique figure:nth-child(1){grid-row:auto;grid-column:1/3;aspect-ratio:4/3}
+  .mosaique figure:nth-child(2){grid-column:1/3}
+  .mois{grid-template-columns:1fr}
+  .mois .m2{display:none}
+  .fiche{position:static}
+  .pouce{display:block;position:fixed;z-index:25;left:14px;right:14px;bottom:14px;text-align:center;background:var(--dore);color:var(--lagune);padding:15px;font-weight:400;font-size:16px;letter-spacing:.04em;text-decoration:none;box-shadow:0 10px 30px rgba(8,28,30,.35);transform:translateY(140%);transition:transform .35s}
+  .pouce.la{transform:none}
+  footer{padding-bottom:96px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   #seuil{height:auto}
   .scene{position:relative}
-  .ruban img,.bouton{transition:none}
+  .arrivee{opacity:1 !important;pointer-events:auto}
+  .cadre img,.bouton,.pouce,.jr-scene{transition:none}
 }
 </style>
 </head>
@@ -181,15 +280,16 @@ footer strong{font-family:var(--titre);font-weight:400;font-size:22px;color:var(
 
 <header class="bandeau">
   <nav aria-label="Sections">
-    <a href="#chambres">Chambres</a>
-    <a href="#bassins">Piscines</a>
-    <a href="#table">Table et spa</a>
+    <a href="#chambres" data-k="n1">Chambres</a>
+    <a href="#bassins" data-k="n2">Piscines</a>
+    <a href="#table" data-k="n3">Table et spa</a>
     <a href="#autour">Port El Kantaoui</a>
   </nav>
   <a class="marque" href="#seuil">Golf Résidence</a>
   <div class="droite">
-    <a class="tel" href="tel:+21658932000" style="text-decoration:none">+216 58 932 000</a>
-    <a class="bouton" href="#reserver">Réserver</a>
+    <a class="tel" href="tel:+21658932000">+216 58 932 000</a>
+    <button type="button" id="langue" aria-label="Read this page in English">EN</button>
+    <a class="bouton" href="#reserver" data-k="res">Réserver</a>
   </div>
 </header>
 
@@ -200,10 +300,18 @@ footer strong{font-family:var(--titre);font-weight:400;font-size:22px;color:var(
       <div class="arche" id="arche"><img src="photos/vue-piscine.jpg" alt="La piscine du Golf Résidence vue d'en haut, entourée de palmiers et de parasols bleus" fetchpriority="high"></div>
       <div class="seuil-titre" id="titre"><h1>Golf<br><i>Résidence</i></h1></div>
       <div class="seuil-coins" id="coins">
-        <span class="fil">Faites défiler pour entrer</span>
-        <span class="droite-coin">Hôtel quatre étoiles, Port El Kantaoui</span>
+        <span class="fil" data-k="h1">Faites défiler pour entrer</span>
+        <span class="droite-coin" data-k="h2">Hôtel quatre étoiles, Port El Kantaoui</span>
       </div>
-      <p class="legende" id="legende">233 chambres, trois piscines, un spa, et le golf d'El Kantaoui pour jardin.</p>
+      <div class="arrivee" id="arrivee">
+        <p class="legende" data-k="h3">233 chambres, trois piscines, un spa, et le golf d'El Kantaoui pour jardin.</p>
+        <a class="barre" href="#reserver" id="barre">
+          <span><span data-k="arr" style="display:inline;padding:0;border:0;min-width:0">Arrivée</span><b id="b-a">—</b></span>
+          <span><span data-k="dep" style="display:inline;padding:0;border:0;min-width:0">Départ</span><b id="b-d">—</b></span>
+          <span><span data-k="voy" style="display:inline;padding:0;border:0;min-width:0">Voyageurs</span><b id="b-v">2</b></span>
+          <em data-k="h4">Choisir mes dates</em>
+        </a>
+      </div>
     </div>
   </section>
 
@@ -211,117 +319,149 @@ footer strong{font-family:var(--titre);font-weight:400;font-size:22px;color:var(
     <div class="dedans">
       <div class="grille">
         <div>
-          <p class="sur">La maison</p>
-          <blockquote>Entre la marina et le parcours de golf, une adresse tout juste rénovée.</blockquote>
+          <blockquote data-k="m1">Entre la marina et le parcours de golf, une adresse tout juste rénovée.</blockquote>
           <div class="texte">
-            <p>On vient au Golf Résidence en famille ou à deux, pour le soleil de Sousse, la mer à quelques minutes à pied et le calme d'un jardin de palmiers. Les chambres viennent d'être refaites.</p>
+            <p data-k="m2">On vient au Golf Résidence en famille ou à deux, pour le soleil de Sousse, la mer à quelques minutes à pied et le calme d'un jardin de palmiers. Les chambres viennent d'être refaites.</p>
           </div>
         </div>
         <figure>
           <img src="photos/facade.jpg" alt="La façade blanche à arcades de l'hôtel, sous les palmiers" loading="lazy">
-          <figcaption>L'entrée, avenue de la Marina</figcaption>
+          <figcaption data-k="m3">L'entrée, avenue de la Marina</figcaption>
         </figure>
       </div>
       <dl class="reperes">
-        <div><dt>Quatre étoiles</dt><dd>À Port El Kantaoui, Sousse</dd></div>
-        <div><dt>233 chambres</dt><dd>Fraîchement rénovées</dd></div>
-        <div><dt>150 mètres</dt><dd>Jusqu'au port de plaisance</dd></div>
-        <div><dt>Familles et couples</dt><dd>La maison leur est réservée</dd></div>
+        <div><dt data-k="r1">Quatre étoiles</dt><dd data-k="r1b">À Port El Kantaoui, Sousse</dd></div>
+        <div><dt data-k="r2">233 chambres</dt><dd data-k="r2b">Fraîchement rénovées</dd></div>
+        <div><dt data-k="r3">150 mètres</dt><dd data-k="r3b">Jusqu'au port de plaisance</dd></div>
+        <div><dt data-k="r4">Familles et couples</dt><dd data-k="r4b">La maison leur est réservée</dd></div>
       </dl>
+    </div>
+  </section>
+
+  <section id="journee" aria-labelledby="jr-t">
+    <div class="jr-scene" id="jr-scene">
+      <div class="jr-tete">
+        <h2 id="jr-t" data-k="j0">Une journée au Golf Résidence</h2>
+        <p data-k="j0b">Du matin à la nuit, en faisant défiler</p>
+      </div>
+      <div class="jr-piste" id="jr-piste">
+        <article class="moment">
+          <div class="fen"><img src="photos/terrasse.jpg" alt="La terrasse couverte, tables dressées sous les suspensions en osier" loading="lazy"></div>
+          <div><h3 data-k="j1">Le matin</h3><p data-k="j1b">La terrasse couverte, ses tables dressées, la lumière qui passe entre les voilages.</p></div>
+        </article>
+        <article class="moment">
+          <div class="fen"><img src="photos/transats.jpg" alt="Transats blancs et parasols bleus au bord du grand bassin" loading="lazy"></div>
+          <div><h3 data-k="j2">À midi</h3><p data-k="j2b">Un transat, un parasol bleu, le grand bassin à deux pas.</p></div>
+        </article>
+        <article class="moment">
+          <div class="fen"><img src="photos/toboggans.jpg" alt="Les toboggans colorés derrière les palmiers" loading="lazy"></div>
+          <div><h3 data-k="j3">L'après-midi</h3><p data-k="j3b">Les enfants filent aux toboggans. Le hammam et le sauna attendent les parents.</p></div>
+        </article>
+        <article class="moment">
+          <div class="fen"><img src="photos/restaurant.jpg" alt="La salle du restaurant, fauteuils verts et lumières tamisées" loading="lazy"></div>
+          <div><h3 data-k="j4">Le soir</h3><p data-k="j4b">Au restaurant, la cuisine tunisienne côtoie les classiques du monde.</p></div>
+        </article>
+        <article class="moment">
+          <div class="fen"><img src="photos/chambre-06.jpg" alt="Chambre double éclairée par ses appliques" loading="lazy"></div>
+          <div><h3 data-k="j5">La nuit</h3><p data-k="j5b">Un dernier verre au bar, puis le calme de la chambre et de son balcon.</p></div>
+        </article>
+      </div>
+      <div class="jr-fil" id="jr-fil" aria-hidden="true"></div>
     </div>
   </section>
 
   <section class="pan sombre-fond chambres" id="chambres">
     <div class="dedans">
       <div class="tete">
-        <div>
-          <p class="sur">Les chambres</p>
-          <h2>Bois clair, tons sable, <i>un balcon à soi</i></h2>
+        <h2 data-k="c1">Bois clair, tons sable, un balcon à soi</h2>
+        <p data-k="c2">Les chambres rénovées donnent sur la piscine ou sur le jardin, selon leur orientation. Toutes ouvrent sur un balcon privé.</p>
+      </div>
+      <div class="visionneuse" id="visionneuse" tabindex="0" aria-label="Photos des chambres">
+        <div class="cadre"><img id="vue-a" class="vue" src="photos/chambre-05.jpg" alt="Chambre rénovée du Golf Résidence"><img id="vue-b" alt="" aria-hidden="true"></div>
+        <div class="vis-bas">
+          <p class="compte" aria-live="polite"><span id="num">01</span> <small>/ <span id="tot">13</span></small></p>
+          <div class="vignettes" id="vignettes"></div>
+          <div class="fleches">
+            <button type="button" id="avant" aria-label="Photo précédente">&#8592;</button>
+            <button type="button" id="apres" aria-label="Photo suivante">&#8594;</button>
+          </div>
         </div>
-        <p>Les chambres rénovées donnent sur la piscine ou sur le jardin, selon leur orientation. Toutes ouvrent sur un balcon privé.</p>
-      </div>
-      <div class="ruban" id="ruban" tabindex="0" aria-label="Photos des chambres">
-        <figure><img src="photos/chambre-lumiere.jpg" alt="Chambre claire, lit double et baie vitrée ouverte sur le balcon" loading="lazy"></figure>
-        <figure><img src="photos/chambre-balcon.jpg" alt="Chambre avec deux lits et balcon, tête de lit en bois clair" loading="lazy"></figure>
-        <figure><img src="photos/chambre-salon.jpg" alt="Chambre avec coin salon et rideaux beiges" loading="lazy"></figure>
-        <figure><img src="photos/chambre-fleurs.jpg" alt="Chambre triple, bouquet sur la table" loading="lazy"></figure>
-        <figure><img src="photos/chambre-soir.jpg" alt="Chambre double en lumière du soir" loading="lazy"></figure>
-        <figure><img src="photos/salle-de-bains.jpg" alt="Salle de bains, vasque posée et douche vitrée" loading="lazy"></figure>
-      </div>
-      <div class="ruban-nav">
-        <button type="button" id="avant" aria-label="Photo précédente">&#8592;</button>
-        <button type="button" id="apres" aria-label="Photo suivante">&#8594;</button>
       </div>
       <ul class="categories">
-        <li><h3>Chambre Standard</h3><p>Rénovée, vue piscine ou jardin.</p></li>
-        <li><h3>Chambre Deluxe</h3><p>Un cadre plus raffiné, pour un séjour à part.</p></li>
-        <li><h3>Chambre familiale</h3><p>Huit chambres pensées pour les familles.</p></li>
-        <li><h3>Suite Junior</h3><p>Six suites seulement.</p></li>
+        <li><h3 data-k="t1">Chambre Standard</h3><p data-k="t1b">Rénovée, vue piscine ou jardin.</p><button type="button" class="lien" data-chambre="std" data-k="dem">Demander cette chambre</button></li>
+        <li><h3 data-k="t2">Chambre Deluxe</h3><p data-k="t2b">Un cadre plus raffiné, pour un séjour à part.</p><button type="button" class="lien" data-chambre="dlx" data-k="dem">Demander cette chambre</button></li>
+        <li><h3 data-k="t3">Chambre familiale</h3><p data-k="t3b">Huit chambres pensées pour les familles.</p><button type="button" class="lien" data-chambre="fam" data-k="dem">Demander cette chambre</button></li>
+        <li><h3 data-k="t4">Suite Junior</h3><p data-k="t4b">Six suites seulement.</p><button type="button" class="lien" data-chambre="sj" data-k="dem">Demander cette chambre</button></li>
       </ul>
-      <p class="dotation"><b>Dans chaque chambre :</b> balcon privé, climatisation en saison, minibar, télévision par satellite, salle de bains avec baignoire ou douche, sèche-cheveux, Wi-Fi.</p>
+      <p class="dotation note" data-k="c3"><b>Dans chaque chambre :</b> balcon privé, climatisation en saison, minibar, télévision par satellite, salle de bains avec baignoire ou douche, sèche-cheveux, Wi-Fi.</p>
     </div>
   </section>
 
-  <section class="pan bassins" id="bassins">
-    <div class="grand">
-      <img src="photos/piscine-palmiers.jpg" alt="Le grand bassin extérieur, ses parasols bleus et ses palmiers" loading="lazy">
+  <section class="bassins" id="bassins" style="position:relative;z-index:2">
+    <div class="grand" id="grand">
+      <img src="photos/jardin-piscine.jpg" alt="Le grand bassin extérieur, ses parasols bleus et ses palmiers" loading="lazy">
       <div class="mot">
-        <p class="sur">Les piscines</p>
-        <h2>Trois bassins <i>sous les palmiers</i></h2>
-        <p>Un grand bassin extérieur bordé de transats, une piscine couverte pour les jours de vent, et des toboggans pour les enfants.</p>
+        <h2 style="font-size:clamp(42px,6.2vw,98px)" data-k="p1">Trois bassins sous les palmiers</h2>
+        <p data-k="p2">Le jardin tourne autour de l'eau. On y passe la journée, d'un bassin à l'autre.</p>
       </div>
     </div>
-    <div class="duo">
-      <figure><img src="photos/transats.jpg" alt="Transats blancs et parasols bleus au bord de l'eau" loading="lazy"><figcaption>Au bord de l'eau</figcaption></figure>
-      <figure><img src="photos/toboggans.jpg" alt="Les toboggans colorés derrière la terrasse" loading="lazy"><figcaption>Le bassin des enfants</figcaption></figure>
+    <div class="suite">
+      <img src="photos/parasols.jpg" alt="Parasols bleus et transats au bord de la piscine" loading="lazy">
+      <dl class="trois">
+        <div><dt data-k="p3">Le grand bassin</dt><dd data-k="p3b">En plein air, bordé de transats et de parasols.</dd></div>
+        <div><dt data-k="p4">La piscine couverte</dt><dd data-k="p4b">Pour les jours de vent.</dd></div>
+        <div><dt data-k="p5">Le bassin des enfants</dt><dd data-k="p5b">Avec ses toboggans.</dd></div>
+      </dl>
     </div>
   </section>
 
   <section class="pan clair table" id="table">
     <div class="dedans">
-      <p class="sur">La table</p>
-      <h2>Tunisienne <i>et du monde</i></h2>
-      <div class="grille">
-        <div class="texte">
-          <p>Le restaurant sert un buffet où la cuisine tunisienne côtoie les classiques internationaux.</p>
-          <p>On prend un verre au bar de la piscine dans la journée, au bar de nuit ensuite, ou les pieds dans le sable au bar de plage.</p>
-        </div>
-        <div class="photos">
-          <figure><img src="photos/restaurant.jpg" alt="Salle de restaurant chaleureuse, fauteuils verts et lumières tamisées" loading="lazy"><figcaption>Le restaurant</figcaption></figure>
-          <figure><img src="photos/terrasse.jpg" alt="Terrasse couverte, tables dressées sous les suspensions en osier" loading="lazy"><figcaption>La terrasse</figcaption></figure>
-          <figure><img src="photos/bar-plage.jpg" alt="Terrasse en bois du bar de plage, face à la mer" loading="lazy"><figcaption>Le bar de plage</figcaption></figure>
+      <div class="haut">
+        <h2 data-k="a1">Une table tunisienne et du monde</h2>
+        <div>
+          <p data-k="a2">Le restaurant sert un buffet où la cuisine tunisienne côtoie les classiques internationaux.</p>
+          <p data-k="a3">On prend un verre au bar de la piscine dans la journée, au bar de nuit ensuite, ou les pieds dans le sable au bar de plage.</p>
         </div>
       </div>
+      <div class="mosaique">
+        <figure><img src="photos/restaurant.jpg" alt="Salle de restaurant chaleureuse, fauteuils verts et lumières tamisées" loading="lazy"><figcaption data-k="f3">Le restaurant</figcaption></figure>
+        <figure><img src="photos/terrasse-2.jpg" alt="Terrasse couverte, tables dressées" loading="lazy" style="aspect-ratio:16/8"><figcaption data-k="f2">La terrasse</figcaption></figure>
+        <figure><img src="photos/bar-plage.jpg" alt="Terrasse en bois du bar de plage, face à la mer" loading="lazy" style="aspect-ratio:1"><figcaption data-k="f4">Le bar de plage</figcaption></figure>
+        <figure><img src="photos/jardin-jeux.jpg" alt="Jeux gonflables sur la pelouse du jardin" loading="lazy" style="aspect-ratio:1"><figcaption data-k="f1">Le jardin des enfants</figcaption></figure>
+      </div>
       <dl class="soins" id="spa">
-        <div><dt>Le spa</dt><dd>Hammam, sauna et piscine couverte.</dd></div>
-        <div><dt>Le sport</dt><dd>Un court de tennis dans l'hôtel, et le golf d'El Kantaoui en voisin.</dd></div>
-        <div><dt>Les enfants</dt><dd>Un mini-club pour les moins de 12 ans, des jeux au jardin.</dd></div>
-        <div><dt>Les soirées</dt><dd>Des animations pour toute la famille.</dd></div>
+        <div><dt data-k="s1">Le spa</dt><dd data-k="s1b">Hammam, sauna et piscine couverte.</dd></div>
+        <div><dt data-k="s2">Le sport</dt><dd data-k="s2b">Un court de tennis dans l'hôtel, et le golf d'El Kantaoui en voisin.</dd></div>
+        <div><dt data-k="s3">Les enfants</dt><dd data-k="s3b">Un mini-club pour les moins de 12 ans, des jeux au jardin.</dd></div>
+        <div><dt data-k="s4">Les soirées</dt><dd data-k="s4b">Des animations pour toute la famille.</dd></div>
       </dl>
     </div>
   </section>
 
   <section class="pan sombre-fond autour" id="autour">
     <div class="dedans">
-      <p class="sur">Autour</p>
-      <h2>Port El Kantaoui, <i>à pied</i></h2>
+      <h2 data-k="o1">Port El Kantaoui, à pied</h2>
       <div class="grille">
-        <ul class="distances">
-          <li><span>Le port de plaisance</span><b>150 m</b></li>
-          <li><span>La plage</span><b>quelques minutes à pied</b></li>
-          <li><span>Le golf d'El Kantaoui, 36 trous</span><b>en voisin</b></li>
-          <li><span>Le centre de Sousse</span><b>moins de 10 km</b></li>
-          <li><span>Aéroport de Monastir</span><b>23 km</b></li>
-          <li><span>Aéroport d'Enfidha</span><b>37 km</b></li>
-        </ul>
+        <div>
+          <ul class="distances">
+            <li><span data-k="d1">Le port de plaisance</span><b>150 m</b></li>
+            <li><span data-k="d2">La plage</span><b data-k="d2b">quelques minutes à pied</b></li>
+            <li><span data-k="d3">Le golf d'El Kantaoui, 36 trous</span><b data-k="d3b">en voisin</b></li>
+            <li><span data-k="d4">Le centre de Sousse</span><b data-k="d4b">moins de 10 km</b></li>
+            <li><span data-k="d5">Aéroport de Monastir</span><b>23 km</b></li>
+            <li><span data-k="d6">Aéroport d'Enfidha</span><b>37 km</b></li>
+          </ul>
+          <a class="lien" href="https://www.google.com/maps/dir/?api=1&destination=35.8901%2C10.5934" target="_blank" rel="noopener" data-k="o2">Ouvrir l'itinéraire dans Google Maps</a>
+        </div>
         <figure><img src="photos/plage.jpg" alt="Fauteuils posés sur le sable, face à la mer" loading="lazy"></figure>
       </div>
       <div class="adresses">
-        <h3>Les autres adresses de la maison</h3>
+        <h3 data-k="o3">Les autres adresses de la maison</h3>
         <ul>
-          <li><strong>Golf Bräu</strong><span>Brasserie le jour, scène le soir. À El Kantaoui depuis 1998.</span></li>
-          <li><strong>Le QG</strong><span>Le beach lounge, face à la mer.</span></li>
-          <li><strong>L'Artisto</strong><span>La table italienne, à Sousse.</span></li>
+          <li><strong>Golf Bräu</strong><span data-k="g1">Brasserie le jour, scène le soir. À El Kantaoui depuis 1998.</span></li>
+          <li><strong>Le QG</strong><span data-k="g2">Le beach lounge, face à la mer.</span></li>
+          <li><strong>L'Artisto</strong><span data-k="g3">La table italienne, à Sousse.</span></li>
         </ul>
       </div>
     </div>
@@ -329,28 +469,50 @@ footer strong{font-family:var(--titre);font-weight:400;font-size:22px;color:var(
 
   <section class="pan clair reserver" id="reserver">
     <div class="dedans">
-      <p class="sur">Réserver</p>
-      <h2>Votre séjour, <i>en direct</i></h2>
-      <div class="grille">
-        <div class="contact">
-          <p>Indiquez vos dates. L'équipe vous répond avec les disponibilités et le tarif, sans intermédiaire.</p>
-          <p>Par téléphone<a href="tel:+21658932000">+216 58 932 000</a></p>
-          <p>Par e-mail<a href="mailto:sales@gas.tn">sales@gas.tn</a></p>
-          <p style="font-size:16px">Arrivée à partir de 14 h, départ jusqu'à 12 h.</p>
-        </div>
-        <form id="formulaire" novalidate>
-          <label>Arrivée<input type="date" name="arrivee" required></label>
-          <label>Départ<input type="date" name="depart" required></label>
-          <label>Adultes<select name="adultes"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
-          <label>Enfants<select name="enfants"><option selected>0</option><option>1</option><option>2</option><option>3</option></select></label>
-          <label class="large">Chambre<select name="chambre"><option>Chambre Standard</option><option>Chambre Deluxe</option><option>Chambre familiale</option><option>Suite Junior</option><option>À voir ensemble</option></select></label>
-          <label class="large">Votre nom<input type="text" name="nom" autocomplete="name" required></label>
-          <label class="large">Une demande particulière (facultatif)<textarea name="message"></textarea></label>
-          <div class="bas">
-            <button class="bouton plein" type="submit">Envoyer la demande sur WhatsApp</button>
-            <span id="etat" role="status"></span>
+      <div class="haut">
+        <h2 data-k="e1">Votre séjour, en direct</h2>
+        <p data-k="e2">Choisissez vos dates. L'équipe vous répond avec les disponibilités et le tarif, sans intermédiaire.</p>
+      </div>
+      <div class="sejour">
+        <div class="cal">
+          <div class="cal-tete">
+            <button type="button" id="m-avant" aria-label="Mois précédent">&#8592;</button>
+            <p id="cal-aide" data-k="e3">Touchez votre jour d'arrivée, puis votre jour de départ.</p>
+            <button type="button" id="m-apres" aria-label="Mois suivant">&#8594;</button>
           </div>
+          <div class="mois" id="mois"></div>
+        </div>
+        <form class="fiche" id="fiche" novalidate>
+          <h3 data-k="e4">Votre demande</h3>
+          <div class="dates">
+            <div><span data-k="arr">Arrivée</span><b id="f-a">—</b></div>
+            <div><span data-k="dep">Départ</span><b id="f-d">—</b></div>
+          </div>
+          <p class="nuits" id="nuits" role="status"></p>
+          <div class="ligne"><span data-k="e5">Adultes</span><div class="pas"><button type="button" data-pas="ad,-1" aria-label="Un adulte de moins">&minus;</button><output id="o-ad">2</output><button type="button" data-pas="ad,1" aria-label="Un adulte de plus">+</button></div></div>
+          <div class="ligne"><span data-k="e6">Enfants</span><div class="pas"><button type="button" data-pas="en,-1" aria-label="Un enfant de moins">&minus;</button><output id="o-en">0</output><button type="button" data-pas="en,1" aria-label="Un enfant de plus">+</button></div></div>
+          <label class="champ"><span data-k="e7">Chambre</span>
+            <select id="chambre" name="chambre">
+              <option value="std" data-k="t1">Chambre Standard</option>
+              <option value="dlx" data-k="t2">Chambre Deluxe</option>
+              <option value="fam" data-k="t3">Chambre familiale</option>
+              <option value="sj" data-k="t4">Suite Junior</option>
+              <option value="voir" data-k="e8">À voir ensemble</option>
+            </select>
+          </label>
+          <label class="champ"><span data-k="e9">Votre nom</span><input type="text" id="nom" name="nom" autocomplete="name"></label>
+          <label class="champ"><span data-k="e10">Une demande particulière (facultatif)</span><textarea id="message" name="message"></textarea></label>
+          <div class="envois">
+            <button class="bouton plein" type="submit" data-k="e11">Envoyer sur WhatsApp</button>
+            <button class="bouton" type="button" id="par-mail" data-k="e12">Envoyer par e-mail</button>
+          </div>
+          <p id="etat" role="status"></p>
         </form>
+      </div>
+      <div class="direct">
+        <p><span data-k="x1">Par téléphone</span><a href="tel:+21658932000">+216 58 932 000</a></p>
+        <p><span data-k="x2">Par e-mail</span><a href="mailto:sales@gas.tn">sales@gas.tn</a></p>
+        <p><span data-k="x3">Arrivée et départ</span><b data-k="x4">Dès 14 h, jusqu'à 12 h</b></p>
       </div>
     </div>
   </section>
@@ -359,43 +521,138 @@ footer strong{font-family:var(--titre);font-weight:400;font-size:22px;color:var(
 <footer>
   <div class="dedans">
     <span><strong>Golf Résidence</strong> &nbsp; Avenue de la Marina, Port El Kantaoui, 4086 Hammam Sousse, Tunisie</span>
-    <span>Une adresse du groupe GAS</span>
-    <span>Maquette de site proposée à l'hôtel. Photos et informations issues de ses pages publiques.</span>
+    <span data-k="z1">Une adresse du groupe GAS</span>
+    <span data-k="z2">Maquette de site proposée à l'hôtel. Photos et informations issues de ses pages publiques.</span>
   </div>
 </footer>
+<a class="pouce" id="pouce" href="#reserver" data-k="z3">Réserver en direct</a>
 
 <script>
 (function(){
   const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const lisse = (a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t)};
+  const etroit = () => innerWidth <= 900;
+  const borne = x => Math.min(1,Math.max(0,x));
+  const lisse = (a,b,x)=>{const t=borne((x-a)/(b-a));return t*t*(3-2*t)};
   const mel = (a,b,t)=>a+(b-a)*t;
+  const $ = id => document.getElementById(id);
+
+  /* ----- textes : français dans la page, anglais ici ----- */
+  const EN={n1:'Rooms',n2:'Pools',n3:'Dining and spa',res:'Book',
+    h1:'Scroll to step inside',h2:'Four-star hotel, Port El Kantaoui',h3:'233 rooms, three pools, a spa, and the El Kantaoui golf course as a garden.',h4:'Choose my dates',
+    arr:'Check-in',dep:'Check-out',voy:'Guests',
+    m1:'Between the marina and the golf course, a freshly renovated address.',
+    m2:'People come to Golf Résidence as a family or as a couple, for the Sousse sun, the sea a few minutes away on foot and the quiet of a palm garden. The rooms have just been redone.',
+    m3:'The entrance, avenue de la Marina',
+    r1:'Four stars',r1b:'In Port El Kantaoui, Sousse',r2:'233 rooms',r2b:'Freshly renovated',r3:'150 metres',r3b:'To the marina',r4:'Families and couples',r4b:'The house is reserved for them',
+    j0:'A day at Golf Résidence',j0b:'From morning to night, as you scroll',
+    j1:'Morning',j1b:'The covered terrace, its laid tables, the light coming through the drapes.',
+    j2:'Noon',j2b:'A sunbed, a blue parasol, the main pool a few steps away.',
+    j3:'Afternoon',j3b:'The children run to the slides. The hammam and the sauna wait for the parents.',
+    j4:'Evening',j4b:'At the restaurant, Tunisian cooking sits next to international classics.',
+    j5:'Night',j5b:'A last drink at the bar, then the quiet of the room and its balcony.',
+    c1:'Pale wood, sand tones, a balcony of your own',c2:'The renovated rooms look onto the pool or the garden, depending on their side. Every one opens onto a private balcony.',
+    c3:'<b>In every room:</b> private balcony, air conditioning in season, minibar, satellite television, bathroom with bath or shower, hairdryer, Wi-Fi.',
+    t1:'Standard Room',t1b:'Renovated, pool or garden view.',t2:'Deluxe Room',t2b:'A more refined setting, for a stay apart.',t3:'Family Room',t3b:'Eight rooms designed for families.',t4:'Junior Suite',t4b:'Six suites only.',dem:'Ask for this room',
+    p1:'Three pools under the palms',p2:'The garden turns around the water. You spend the day there, from one pool to the next.',
+    p3:'The main pool',p3b:'Open air, lined with sunbeds and parasols.',p4:'The indoor pool',p4b:'For windy days.',p5:'The children\'s pool',p5b:'With its slides.',
+    a1:'A Tunisian and international table',a2:'The restaurant serves a buffet where Tunisian cooking sits next to international classics.',a3:'Have a drink at the pool bar during the day, at the night bar later, or with your feet in the sand at the beach bar.',
+    f1:'The children\'s garden',f2:'The terrace',f3:'The restaurant',f4:'The beach bar',
+    s1:'The spa',s1b:'Hammam, sauna and indoor pool.',s2:'Sport',s2b:'A tennis court in the hotel, and the El Kantaoui golf course next door.',s3:'Children',s3b:'A mini-club for under-12s, games in the garden.',s4:'Evenings',s4b:'Entertainment for the whole family.',
+    o1:'Port El Kantaoui, on foot',o2:'Open directions in Google Maps',o3:'The other addresses of the house',
+    d1:'The marina',d2:'The beach',d2b:'a few minutes on foot',d3:'El Kantaoui golf course, 36 holes',d3b:'next door',d4:'Sousse city centre',d4b:'under 10 km',d5:'Monastir airport',d6:'Enfidha airport',
+    g1:'Brewery by day, stage by night. In El Kantaoui since 1998.',g2:'The beach lounge, facing the sea.',g3:'The Italian table, in Sousse.',
+    e1:'Your stay, direct',e2:'Choose your dates. The team replies with availability and the rate, with no go-between.',e3:'Tap your check-in day, then your check-out day.',e4:'Your request',e5:'Adults',e6:'Children',e7:'Room',e8:'To decide together',e9:'Your name',e10:'A special request (optional)',e11:'Send on WhatsApp',e12:'Send by email',
+    x1:'By phone',x2:'By email',x3:'Check-in and check-out',x4:'From 2 pm, until 12 noon',
+    z1:'An address of the GAS group',z2:'Website mock-up proposed to the hotel. Photos and information taken from its public pages.',z3:'Book direct'};
+  const DIT={
+    fr:{loc:'fr-FR',nuit:n=>n+(n>1?' nuits':' nuit'),ad:n=>n+(n>1?' adultes':' adulte'),en:n=>n+(n>1?' enfants':' enfant'),
+        choisirDepart:'Choisissez maintenant votre jour de départ.',aide:'Touchez votre jour d\'arrivée, puis votre jour de départ.',
+        eDates:'Choisissez une date d\'arrivée et une date de départ dans le calendrier.',eNom:'Indiquez votre nom pour que l\'équipe puisse vous répondre.',
+        okWa:'WhatsApp s\'ouvre avec votre demande. Il reste à appuyer sur Envoyer.',okMail:'Votre messagerie s\'ouvre avec la demande. Il reste à l\'envoyer.',
+        bonjour:'Bonjour, je souhaite séjourner au Golf Résidence.',lArr:'Arrivée',lDep:'Départ',lVoy:'Voyageurs',lCh:'Chambre',lNom:'Nom',sujet:'Demande de séjour',
+        prec:'Mois précédent',suiv:'Mois suivant',bouton:'EN',boutonAide:'Read this page in English'},
+    en:{loc:'en-GB',nuit:n=>n+(n>1?' nights':' night'),ad:n=>n+(n>1?' adults':' adult'),en:n=>n+(n>1?' children':' child'),
+        choisirDepart:'Now choose your check-out day.',aide:'Tap your check-in day, then your check-out day.',
+        eDates:'Choose a check-in and a check-out date in the calendar.',eNom:'Add your name so the team can reply to you.',
+        okWa:'WhatsApp is opening with your request. You only need to press Send.',okMail:'Your mail app is opening with the request. You only need to send it.',
+        bonjour:'Hello, I would like to stay at Golf Résidence.',lArr:'Check-in',lDep:'Check-out',lVoy:'Guests',lCh:'Room',lNom:'Name',sujet:'Stay request',
+        prec:'Previous month',suiv:'Next month',bouton:'FR',boutonAide:'Lire cette page en français'}};
+  const FR={}; let L='fr'; const dit=()=>DIT[L];
+  function langue(l){
+    L=l; document.documentElement.lang=l;
+    document.querySelectorAll('[data-k]').forEach(el=>{const k=el.dataset.k; if(!(k in FR))FR[k]=el.innerHTML; el.innerHTML=(l==='en'&&EN[k]!=null)?EN[k]:FR[k]});
+    const b=$('langue'); b.textContent=dit().bouton; b.setAttribute('aria-label',dit().boutonAide);
+    $('m-avant').setAttribute('aria-label',dit().prec); $('m-apres').setAttribute('aria-label',dit().suiv);
+    try{localStorage.setItem('gr-langue',l)}catch(e){}
+    calendrier(); fiche(); mesurer();
+  }
 
   /* ----- l'arche qui s'ouvre ----- */
-  const seuil=document.getElementById('seuil'), arche=document.getElementById('arche'), img=arche.querySelector('img'),
-        titre=document.getElementById('titre'), coins=document.getElementById('coins'), legende=document.getElementById('legende');
+  const seuil=$('seuil'), arche=$('arche'), img=arche.querySelector('img'), titre=$('titre'), coins=$('coins'), arrivee=$('arrivee');
   let visibleSeuil=true;
   function ouvrir(){
     const vw=innerWidth, vh=innerHeight;
     const w0=Math.min(vw*(vw<900?0.72:0.33),520), h0=Math.min(vh*0.66,w0*1.55);
-    const p=calme?0:Math.min(1,Math.max(0,scrollY/Math.max(1,seuil.offsetHeight-vh)));
-    const e=lisse(0.02,0.72,p);
-    const w=mel(w0,vw,e), h=mel(h0,vh,e), r=mel(w0/2,0,lisse(0.25,0.72,p));
+    const p=calme?1:borne(scrollY/Math.max(1,seuil.offsetHeight-vh));
+    const e=lisse(0.02,0.68,p);
+    const w=mel(w0,vw,e), h=mel(h0,vh,e), r=mel(w0/2,0,lisse(0.25,0.68,p));
     arche.style.width=w+'px'; arche.style.height=h+'px';
     arche.style.top=mel(54,50,e)+'%';
     arche.style.borderRadius=r+'px '+r+'px 0 0';
-    arche.style.setProperty('--voile',lisse(0.55,0.85,p));
+    arche.style.setProperty('--voile',lisse(0.5,0.8,p));
     img.style.transform='scale('+mel(1.18,1,e)+')';
     titre.style.opacity=1-lisse(0.1,0.36,p);
     titre.style.transform='translateY('+mel(-58,-80,e)+'%) scale('+mel(1,0.9,e)+')';
     coins.style.opacity=1-lisse(0.05,0.3,p);
-    legende.style.opacity=lisse(0.74,0.9,p);
-    legende.style.transform='translateY('+mel(24,0,lisse(0.74,0.9,p))+'px)';
+    const f=lisse(0.7,0.86,p);
+    arrivee.style.opacity=f; arrivee.style.transform='translateY('+mel(24,0,f)+'px)';
+    arrivee.classList.toggle('la',f>0.6);
     visibleSeuil=scrollY<seuil.offsetHeight;
   }
-  addEventListener('scroll',ouvrir,{passive:true}); addEventListener('resize',ouvrir); ouvrir();
+
+  /* ----- la journée : la piste glisse, la lumière passe du matin à la nuit ----- */
+  const journee=$('journee'), jrScene=$('jr-scene'), piste=$('jr-piste'), fil=$('jr-fil');
+  const heures=[[0,[245,240,230]],[.3,[244,232,208]],[.56,[232,201,158]],[.74,[30,70,73]],[1,[13,43,46]]];
+  let course=0;
+  function mesurer(){
+    if(etroit()||calme){journee.style.height='';piste.style.transform='';jrScene.style.background='';jrScene.classList.remove('nuit');course=0;return}
+    course=Math.max(0,piste.scrollWidth-innerWidth);
+    journee.style.height=(innerHeight+course)+'px';
+  }
+  function avancer(){
+    if(!course)return;
+    const p=borne((scrollY-journee.offsetTop)/course);
+    piste.style.transform='translate3d('+(-p*course)+'px,0,0)';
+    let i=0; while(i<heures.length-2&&p>heures[i+1][0])i++;
+    const [a,ca]=heures[i],[b,cb]=heures[i+1], t=borne((p-a)/(b-a));
+    jrScene.style.background='rgb('+ca.map((v,k)=>Math.round(mel(v,cb[k],t))).join(',')+')';
+    jrScene.classList.toggle('nuit',p>0.66);
+    fil.style.setProperty('--p',p);
+  }
+
+  /* ----- le grand bassin : la photo glisse doucement ----- */
+  const grand=$('grand'), grandImg=grand.querySelector('img');
+  function glisser(){
+    if(calme)return;
+    const r=grand.getBoundingClientRect(); if(r.bottom<0||r.top>innerHeight)return;
+    const t=(r.top+r.height/2-innerHeight/2)/innerHeight;
+    grandImg.style.transform='translate3d(0,'+(t*-9)+'%,0)';
+  }
+
+  /* ----- bouton du pouce, sur téléphone ----- */
+  const pouce=$('pouce'), reserver=$('reserver');
+  function montrerPouce(){
+    const r=reserver.getBoundingClientRect();
+    pouce.classList.toggle('la',scrollY>innerHeight*1.2&&r.top>innerHeight*0.9);
+  }
+
+  let attente=false;
+  function defiler(){ if(attente)return; attente=true; requestAnimationFrame(()=>{attente=false;ouvrir();avancer();glisser();montrerPouce()}) }
+  addEventListener('scroll',defiler,{passive:true});
+  addEventListener('resize',()=>{mesurer();calendrier();defiler()});
 
   /* ----- la lumière de l'eau (WebGL) ----- */
-  const c=document.getElementById('eau'); let gl=null;
+  const c=$('eau'); let gl=null;
   try{gl=c.getContext('webgl',{antialias:false,alpha:false})}catch(e){}
   let dessiner=()=>{};
   if(gl){
@@ -427,28 +684,85 @@ footer strong{font-family:var(--titre);font-weight:400;font-size:22px;color:var(
       requestAnimationFrame(boucle);
     }
   }
-  window.__gr={ouvrir,dessiner:(ms)=>dessiner(ms)};
 
-  /* ----- ruban des chambres ----- */
-  const ruban=document.getElementById('ruban');
-  const pas=()=>ruban.querySelector('figure').getBoundingClientRect().width+18;
-  document.getElementById('avant').addEventListener('click',()=>ruban.scrollBy({left:-pas(),behavior:calme?'auto':'smooth'}));
-  document.getElementById('apres').addEventListener('click',()=>ruban.scrollBy({left:pas(),behavior:calme?'auto':'smooth'}));
+  /* ----- visionneuse des chambres ----- */
+  const photos=[['chambre-05','Chambre avec deux lits, coin salon et baie vitrée sur le balcon'],['chambre-07','Chambre claire, voilages et coin salon'],['chambre-09','Chambre ouverte sur son balcon'],['chambre-03','Bureau en bois clair et rideaux beiges'],['chambre-08','Chambre triple, bouquet sur la table'],['chambre-04','Chambre avec deux lits et canapé'],['chambre-06','Chambre double éclairée par ses appliques'],['chambre-01','Chambre double, tête de lit en bois clair'],['chambre-02','Chambre double et son coin bureau'],['bain-03','Salle de bains, vasque posée'],['bain-04','Douche à l\'italienne vitrée'],['bain-01','Salle de bains, miroir et douche'],['linge','Linge de bain brodé']];
+  const vueA=$('vue-a'), vueB=$('vue-b'), vignettes=$('vignettes'), num=$('num'); let rang=0, devant=vueA;
+  $('tot').textContent=String(photos.length).padStart(2,'0');
+  photos.forEach((p,i)=>{const b=document.createElement('button'); b.type='button'; b.setAttribute('aria-label','Photo '+(i+1)); b.innerHTML='<img src="photos/v/'+p[0]+'.jpg" alt="" loading="lazy">'; b.addEventListener('click',()=>voir(i)); vignettes.appendChild(b)});
+  function voir(i){
+    rang=(i+photos.length)%photos.length;
+    const derriere=devant===vueA?vueB:vueA, src='photos/'+photos[rang][0]+'.jpg';
+    const montrer=()=>{derriere.classList.add('vue');devant.classList.remove('vue');devant.setAttribute('aria-hidden','true');devant.alt='';derriere.removeAttribute('aria-hidden');derriere.alt=photos[rang][1];devant=derriere};
+    derriere.onload=montrer; derriere.src=src; if(derriere.complete&&derriere.naturalWidth){derriere.onload=null;montrer()}
+    num.textContent=String(rang+1).padStart(2,'0');
+    [...vignettes.children].forEach((b,k)=>b.setAttribute('aria-current',k===rang?'true':'false'));
+    const v=vignettes.children[rang]; vignettes.scrollTo({left:v.offsetLeft-vignettes.clientWidth/2+v.clientWidth/2,behavior:calme?'auto':'smooth'});
+  }
+  vignettes.children[0].setAttribute('aria-current','true');
+  $('avant').addEventListener('click',()=>voir(rang-1)); $('apres').addEventListener('click',()=>voir(rang+1));
+  $('visionneuse').addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){voir(rang-1)}else if(e.key==='ArrowRight'){voir(rang+1)}});
 
-  /* ----- demande de séjour : prépare un message WhatsApp, rien ne part sans le visiteur ----- */
-  const f=document.getElementById('formulaire'), etat=document.getElementById('etat');
-  const jour=d=>new Date(d+'T00:00').toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});
-  f.addEventListener('submit',e=>{
-    e.preventDefault();
-    const d=Object.fromEntries(new FormData(f)); etat.className='';
-    if(!d.arrivee||!d.depart){etat.className='erreur';etat.textContent='Choisissez une date d\'arrivée et une date de départ.';return}
-    if(d.depart<=d.arrivee){etat.className='erreur';etat.textContent='La date de départ doit être après la date d\'arrivée.';return}
-    if(!d.nom.trim()){etat.className='erreur';etat.textContent='Indiquez votre nom pour que l\'équipe puisse vous répondre.';return}
-    const t=['Bonjour, je souhaite séjourner au Golf Résidence.','Arrivée : '+jour(d.arrivee),'Départ : '+jour(d.depart),'Voyageurs : '+d.adultes+' adulte(s), '+d.enfants+' enfant(s)','Chambre : '+d.chambre,'Nom : '+d.nom.trim()];
-    if(d.message.trim())t.push(d.message.trim());
-    window.open('https://wa.me/21651487579?text='+encodeURIComponent(t.join('\n')),'_blank','noopener');
-    etat.textContent='WhatsApp s\'ouvre avec votre demande. Il reste à appuyer sur Envoyer.';
-  });
+  /* ----- le séjour : calendrier, voyageurs, demande ----- */
+  const J=864e5, jour0=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate());
+  const auj=jour0(new Date());
+  const S={a:null,d:null,ad:2,en:0,mois:new Date(auj.getFullYear(),auj.getMonth(),1),survol:null};
+  const moisEl=$('mois');
+  function calendrier(){
+    const loc=dit().loc, n=etroit()?1:2; let h='';
+    for(let m=0;m<n;m++){
+      const d0=new Date(S.mois.getFullYear(),S.mois.getMonth()+m,1), fin=new Date(d0.getFullYear(),d0.getMonth()+1,0).getDate(), vide=(d0.getDay()+6)%7;
+      h+='<div class="'+(m?'m2':'m1')+'"><h3>'+d0.toLocaleDateString(loc,{month:'long',year:'numeric'})+'</h3><div class="semaine" aria-hidden="true">';
+      for(let k=0;k<7;k++)h+='<span>'+new Date(2024,0,1+k).toLocaleDateString(loc,{weekday:'short'}).slice(0,2)+'</span>';
+      h+='</div><div class="jours">'+'<span></span>'.repeat(vide);
+      for(let j=1;j<=fin;j++){const d=new Date(d0.getFullYear(),d0.getMonth(),j), t=d.getTime();
+        h+='<button type="button" data-t="'+t+'"'+(d<auj?' disabled':'')+' aria-label="'+d.toLocaleDateString(loc,{weekday:'long',day:'numeric',month:'long',year:'numeric'})+'">'+j+'</button>'}
+      h+='</div></div>';
+    }
+    moisEl.innerHTML=h; $('m-avant').disabled=S.mois<=new Date(auj.getFullYear(),auj.getMonth(),1); teinter();
+  }
+  function teinter(){
+    const a=S.a&&S.a.getTime(), d=S.d?S.d.getTime():(S.a&&S.survol&&S.survol>a?S.survol:null);
+    moisEl.querySelectorAll('button[data-t]').forEach(b=>{const t=+b.dataset.t; b.classList.toggle('bout',t===a||(S.d&&t===d)); b.classList.toggle('entre',!!(a&&d&&t>a&&t<d)||(!S.d&&d&&t===d)); b.setAttribute('aria-pressed',t===a||(S.d&&t===d)?'true':'false')});
+  }
+  moisEl.addEventListener('click',e=>{const b=e.target.closest('button[data-t]'); if(!b||b.disabled)return; const d=new Date(+b.dataset.t);
+    if(!S.a||S.d||d<=S.a){S.a=d;S.d=null}else{S.d=d} S.survol=null; teinter(); fiche()});
+  moisEl.addEventListener('mouseover',e=>{const b=e.target.closest('button[data-t]'); if(!b||!S.a||S.d)return; S.survol=+b.dataset.t; teinter()});
+  $('m-avant').addEventListener('click',()=>{S.mois=new Date(S.mois.getFullYear(),S.mois.getMonth()-1,1);calendrier()});
+  $('m-apres').addEventListener('click',()=>{S.mois=new Date(S.mois.getFullYear(),S.mois.getMonth()+1,1);calendrier()});
+  const court=d=>d.toLocaleDateString(dit().loc,{day:'numeric',month:'short'}), long=d=>d.toLocaleDateString(dit().loc,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  const etat=$('etat');
+  function fiche(){
+    $('f-a').textContent=$('b-a').textContent=S.a?court(S.a):'—';
+    $('f-d').textContent=$('b-d').textContent=S.d?court(S.d):'—';
+    $('b-v').textContent=S.ad+S.en;
+    $('o-ad').textContent=S.ad; $('o-en').textContent=S.en;
+    const n=S.a&&S.d?Math.round((S.d-S.a)/J):0;
+    $('nuits').textContent=n?dit().nuit(n)+', '+dit().ad(S.ad)+(S.en?', '+dit().en(S.en):''):(S.a?dit().choisirDepart:'');
+    $('cal-aide').textContent=S.a&&!S.d?dit().choisirDepart:dit().aide;
+    document.querySelectorAll('[data-pas]').forEach(b=>{const [k,s]=b.dataset.pas.split(','); const v=S[k]+(+s); b.disabled=k==='ad'?(v<1||v>6):(v<0||v>4)});
+  }
+  document.querySelectorAll('[data-pas]').forEach(b=>b.addEventListener('click',()=>{const [k,s]=b.dataset.pas.split(','); S[k]+=+s; fiche()}));
+  document.querySelectorAll('[data-chambre]').forEach(b=>b.addEventListener('click',()=>{$('chambre').value=b.dataset.chambre; reserver.scrollIntoView({behavior:calme?'auto':'smooth'})}));
+  function demande(){
+    etat.className='';
+    if(!S.a||!S.d){etat.className='erreur';etat.textContent=dit().eDates;return null}
+    const nom=$('nom').value.trim(); if(!nom){etat.className='erreur';etat.textContent=dit().eNom;$('nom').focus();return null}
+    const ch=$('chambre'), t=[dit().bonjour,dit().lArr+' : '+long(S.a),dit().lDep+' : '+long(S.d)+' ('+dit().nuit(Math.round((S.d-S.a)/J))+')',dit().lVoy+' : '+dit().ad(S.ad)+(S.en?', '+dit().en(S.en):''),dit().lCh+' : '+ch.options[ch.selectedIndex].textContent,dit().lNom+' : '+nom];
+    const m=$('message').value.trim(); if(m)t.push(m); return t.join('\n');
+  }
+  /* rien ne part sans le visiteur : on prépare le message, il l'envoie lui-même */
+  $('fiche').addEventListener('submit',e=>{e.preventDefault(); const t=demande(); if(!t)return;
+    window.open('https://wa.me/21651487579?text='+encodeURIComponent(t),'_blank','noopener'); etat.textContent=dit().okWa});
+  $('par-mail').addEventListener('click',()=>{const t=demande(); if(!t)return;
+    location.href='mailto:sales@gas.tn?subject='+encodeURIComponent(dit().sujet+', Golf Résidence')+'&body='+encodeURIComponent(t); etat.textContent=dit().okMail});
+
+  $('langue').addEventListener('click',()=>langue(L==='fr'?'en':'fr'));
+  let depart='fr'; try{depart=new URLSearchParams(location.search).get('lang')||localStorage.getItem('gr-langue')||'fr'}catch(e){}
+  if(depart==='en')langue('en'); else {calendrier(); fiche(); mesurer()}
+  addEventListener('load',()=>{mesurer();defiler()});
+  ouvrir(); avancer(); montrerPouce();
+  window.__gr={ouvrir,avancer,dessiner:(ms)=>dessiner(ms),voir};
 })();
 </script>
 </body>
