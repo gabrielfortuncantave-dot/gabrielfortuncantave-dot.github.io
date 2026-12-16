@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La carte | Le Grand Café, Condom</title>
+<meta name="description" content="La carte du Grand Café à Condom : cafés, smoothies, bières artisanales du Gers, Floc de Gascogne, paninis, crêpes, gaufres et glaces artisanales.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1f3fa8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="carte">
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<main id="contenu">
+  <section class="bandeau bandeau--citron">
+    <div class="wrap">
+      <p class="bandeau__lieu">Au comptoir ou en terrasse</p>
+      <h1>La carte</h1>
+      <p class="lede">Du premier café de 7 h au dernier verre du soir. Les prix du jour sont affichés au café.</p>
+    </div>
+  </section>
+
+  <nav class="sommaire" aria-label="Rubriques de la carte">
+    <div class="wrap">
+      <ul>
+        <li><a href="#manger">À manger</a></li>
+        <li><a href="#chaud">Cafés et boissons chaudes</a></li>
+        <li><a href="#frais">Smoothies et boissons fraîches</a></li>
+        <li><a href="#bieres">Bières</a></li>
+        <li><a href="#gascogne">Apéritifs de Gascogne</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="wrap">
+
+    <section class="rubrique" id="manger">
+      <div class="rubrique__tete">
+        <h2>À manger</h2>
+        <p class="lede">Une cuisine simple et rapide, du salé au sucré, à toute heure de la journée.</p>
+      </div>
+      <!-- CONFIRM: petite restauration citée dans les avis Google de 2025 (paninis, crêpes, gaufres, glaces). Détail et prix à valider avec le gérant. -->
+      <div class="rubrique__grille">
+        <div class="famille">
+          <h3>Côté salé</h3>
+          <ul>
+            <li><b>Paninis</b><span>Chauds et croustillants, à manger sur le pouce.</span></li>
+            <li><b>Salades</b><span>Selon la saison et l'ardoise du jour.</span></li>
+          </ul>
+        </div>
+        <div class="famille">
+          <h3>Côté sucré</h3>
+          <ul>
+            <li><b>Crêpes</b><span>Au sucre ou garnies.</span></li>
+            <li><b>Gaufres</b><span>Abricot, framboise, fraise, myrtille, caramel au beurre salé, lemon curd, chocolat, crème de marron.</span></li>
+            <li><b>Glaces et sorbets artisanaux</b><span>Préparés au lait frais, servis par <a class="lien" href="glacier.html">Côté Glacier</a>.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- CONFIRM: formule en bocaux proposée à l'été 2020 (ardoises et réponse du propriétaire sur Tripadvisor). Vérifier si elle existe toujours avant mise en ligne. -->
+      <div class="encart" style="margin-top:2.5rem">
+        <img src="img/bocaux-2.jpg" alt="Salades de pâtes préparées en bocaux de verre" loading="lazy">
+        <div>
+          <h3 style="font-size:1.7rem;color:var(--bleu)">Les bocaux maison</h3>
+          <p style="margin-top:.6rem">En saison, le café prépare ses plats du jour en bocaux, avec des produits frais : salade gasconne, linguine à la bolognaise, sauté de dinde à l'estragon. À déguster en terrasse ou à emporter.</p>
+          <p class="note" style="margin-top:.8rem">Les recettes changent chaque jour. Demandez l'ardoise.</p>
+        </div>
+      </div>
+    </section>
+
+    <div data-carte></div>
+
+    <p class="moderation">L'abus d'alcool est dangereux pour la santé, à consommer avec modération. Carte donnée à titre indicatif, les prix et la disponibilité sont ceux affichés au café.</p>
+  </div>
+
+  <section class="section section--pistache" style="margin-top:clamp(3rem,6vw,5rem)">
+    <div class="wrap appel">
+      <h2>Une table en terrasse pour un groupe&nbsp;?</h2>
+      <div class="appel__actions">
+        <a class="btn btn--plein" href="tel:+33562281526">Appeler le 05 62 28 15 26</a>
+        <a class="btn btn--ligne" href="infos.html#contact">Écrire au café</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
